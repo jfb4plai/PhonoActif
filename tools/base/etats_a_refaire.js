@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { chargerLexique } from '../../src/node/chargerLexique.js';
 import { chargerCorrections } from '../../src/node/corrections.js';
-import { etatsDuMot, composants, SON_VERS_IPA, nomFichierAudio, syllabesPourCubes } from '../../src/core/index.js';
+import { etatsDuMot, composants, ipaDeSons, nomFichierAudio, syllabesPourCubes } from '../../src/core/index.js';
 
 const racine = fileURLToPath(new URL('../..', import.meta.url));
 const base = path.join(racine, 'data', 'base');
@@ -41,7 +41,7 @@ async function calculer() {
     if (neufs.length !== f.etats.length || neufs.some((e, i) => e.lettres !== f.etats[i].lettres)) { ignorees.push(`${f.mot} : lettres des états différentes`); continue; }
     const etats = neufs.map((e, i) => {
       const sons = e.cubes.flatMap(c => composants(c.son));
-      const ipa = sons.map(s => SON_VERS_IPA[s]).join('');
+      const ipa = ipaDeSons(sons);
       const vitesse = sons.length > 1 ? -30 : 0;
       const fichier = ipa ? `audio/${nomFichierAudio(ipa, vitesse)}.mp3` : null;
       return { lettres: e.lettres, ipa, vitesse, fichier, ancien: f.etats[i].fichier || null, ecartAvecRegles: e.ecartAvecRegles };

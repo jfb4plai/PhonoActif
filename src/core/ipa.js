@@ -5,3 +5,11 @@ export const SON_VERS_IPA = {
   g: '\u0261', gn: 'ɲ', i: 'i', in: 'ɛ' + T, j: 'ʒ', k: 'k', ks: 'ks', l: 'l', m: 'm', n: 'n', o_ferme: 'o', o_ouvert: 'ɔ',
   oi: 'wa', on: 'ɔ' + T, ou: 'u', p: 'p', r: 'ʁ', s: 's', t: 't', u: 'y', ui: 'ɥi', un: 'œ' + T, v: 'v', w: 'w', z: 'z', yod: 'j'
 };
+
+// Règle voix (Virginie, lot 3, 2026-11-28) : Charline rend un o ouvert pour /ko/, /so/, /to/ écrits avec o fermé ; écrits avec ɔ, elle le perd.
+// Portée testée : chaîne de DEUX sons exactement (k, s ou t + o ouvert). f, v, ʒ, ʁ, m, p gardent ɔ ; tor, kor, pol aussi (les deux écritures sont bonnes).
+const O_OUVERT_ECRIT_O = new Set(['k', 's', 't']);
+export function ipaDeSons(sons) {
+  if (sons.length === 2 && sons[1] === 'o_ouvert' && O_OUVERT_ECRIT_O.has(sons[0])) return SON_VERS_IPA[sons[0]] + 'o';
+  return sons.map(s => SON_VERS_IPA[s]).join('');
+}

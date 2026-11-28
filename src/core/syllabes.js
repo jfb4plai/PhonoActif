@@ -1,5 +1,5 @@
 import { VOYELLES_SONS, composants } from './sons.js';
-import { SON_VERS_IPA } from './ipa.js';
+import { ipaDeSons } from './ipa.js';
 
 const GLISSANTES = new Set(['yod', 'w']);
 const OBSTRUANTES = new Set(['p', 'b', 't', 'd', 'k', 'g', 'f', 'v', 'ch', 'j', 's', 'z']);
@@ -52,4 +52,4 @@ export function cubesParSyllabe(cubes) {
 }
 
 // Même découpage, en IPA : une chaîne par syllabe, prête pour la bibliothèque audio.
-export const syllabesIPA = sons => syllabesDeSons(sons).map(syl => syl.map(s => SON_VERS_IPA[s]).join(''));
+export const syllabesIPA = sons => syllabesDeSons(sons).map(syl => ipaDeSons(syl));

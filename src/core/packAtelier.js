@@ -1,6 +1,6 @@
 import { etatsDuMot } from './etats.js';
 import { composants } from './sons.js';
-import { SON_VERS_IPA } from './ipa.js';
+import { ipaDeSons } from './ipa.js';
 import { syllabesDeSons, cubesParSyllabe } from './syllabes.js';
 
 /* Pack « lettres » (mode A) fabriqué à partir d'un tableau rempli par un enseignant (voir tools/modele_pack_xlsx.py).
@@ -16,7 +16,7 @@ export async function empreinteCourriel(courriel) {
   return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-const ipaDe = sons => sons.map(s => SON_VERS_IPA[s]).join('');
+const ipaDe = ipaDeSons;
 // même nommage que la bibliothèque audio : codes Unicode de l'IPA + vitesse (-30 % au-delà d'un son)
 export const nomFichierAudio = (ipa, vitesse) => ipa.split('').map(c => c.codePointAt(0).toString(16)).join('_') + '_' + vitesse;
 // Même règle que la bibliothèque de syllabes (tools/liste_syllabes.js) : -30 % de vitesse au-delà d'un son, comptés sur l'IPA sans les diacritiques de nasalité et de liaison.
