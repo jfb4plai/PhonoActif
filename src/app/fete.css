@@ -64,3 +64,12 @@
 @keyframes image-bondit { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-18px) scale(1.06); } 70% { transform: translateY(0) scale(0.98); } }
 @keyframes lettre-saute { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-16px) scale(1.15); } 70% { transform: translateY(0) scale(0.97); } }
 @media (prefers-reduced-motion: reduce) { .bravo-grand span, .etoile-grande, .jeu-initiale .choix-initiale .cube.choisie, .jeu-initiale .carte-jeu.zone-juste > img { animation: none; } .jeu-initiale .carte-jeu.zone-juste::before { animation: none; opacity: 0.6; } .confettis-grands { display: none; } }
+
+/* Page de félicitation (maternelle, JF 2026-11-29) : écran dédié après la lettre et le mot. Image et lettre en grand, « Bravo » et étoiles réutilisés ci-dessus. */
+.page-felicitation { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 8px 12px 16px; }
+.felicitation-trouvaille { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.felicitation-trouvaille img { max-width: min(46vw, 380px); max-height: 38vh; width: auto; height: auto; border-radius: 16px; }
+.felicitation-lettre { font-size: clamp(88px, 18vw, 160px); line-height: 1; min-width: 1.4em; text-align: center; }
+.jeu-felicitation .actions { display: flex; gap: 24px; justify-content: center; }
+.jeu-felicitation .actions .principal { min-width: 120px; min-height: 96px; }
+@media (prefers-reduced-motion: reduce) { .page-felicitation .confettis { display: none; } }

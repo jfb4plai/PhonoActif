@@ -183,3 +183,15 @@ test("graine, nb et corrige : lus, graine et nb écrits en maternelle seulement,
   assert.ok(a.includes("graine=7") && a.includes("nb=6"));
   assert.ok(!ecrireAdresse("", "jeu", { ...REGLAGES_PAR_DEFAUT, pack: "p", graine: 7, nb: 6 }).includes("graine="));
 });
+
+test('felicitation : « carte » lu et écrit (maternelle), valeur inconnue ignorée, absent = page', async () => {
+  const { pageFelicitation } = await import('../../src/app/niveau.js');
+  assert.equal(lireAdresse('#/jeu?pack=p&felicitation=carte').tache.felicitation, 'carte');
+  assert.equal(lireAdresse('#/jeu?pack=p&felicitation=xyz').tache.felicitation, undefined);
+  assert.ok(ecrireAdresse('', 'jeu', { ...REGLAGES_PAR_DEFAUT, pack: 'p', niveau: 'maternelle', felicitation: 'carte' }).includes('felicitation=carte'));
+  assert.ok(!ecrireAdresse('', 'jeu', { ...REGLAGES_PAR_DEFAUT, pack: 'p', niveau: 'maternelle' }).includes('felicitation'));
+  assert.ok(!ecrireAdresse('', 'jeu', { ...REGLAGES_PAR_DEFAUT, pack: 'p', felicitation: 'carte' }).includes('felicitation'));
+  assert.equal(pageFelicitation({ niveau: 'maternelle' }), true);
+  assert.equal(pageFelicitation({ niveau: 'maternelle', felicitation: 'carte' }), false);
+  assert.equal(pageFelicitation({}), false);
+});

@@ -6,7 +6,8 @@ import { serieInitiale } from '../core/serieInitiale.js';
 import { etatFinal } from '../jeu/modeA.js';
 import { VALEURS_VITESSE } from './route.js';
 import { urlConsigne, consignesActives, choisirVariante } from './consignes.js';
-import { modeClasse } from './niveau.js';
+import { modeClasse, pageFelicitation } from './niveau.js';
+import PageFelicitation from './PageFelicitation.jsx';
 
 /* Maternelle (M1 à M3), exercice « première lettre » : l'élève voit l'image d'un mot qui commence par une voyelle et choisit cette voyelle parmi trois.
    Une fois la bonne lettre posée, il entend le son de la lettre, puis le mot entier. Pas de lecture demandée : image et voix seulement.
@@ -127,14 +128,33 @@ export default function Initiale({ pack, tache, code, stockage, deps, base = '/'
   const classeZone = statut === 'juste' && celebre ? ' zone-juste' : (ecartees.length > 0 && enCours ? ' zone-faux' : '');
   const fete = [...String(carte.id)].reduce((n, c) => n + c.charCodeAt(0), 0) % 4; // 4 fêtes, la même pour un même mot
 
+  // Page de félicitation (réglage, JF 2026-11-29) : après la lettre et le mot dits, un écran dédié remplace la carte ; « Suivant » de la carte reste désactivé jusqu'à là.
+  const page = pageFelicitation(tache);
+  const surPage = page && statut === 'juste' && celebre;
+  const barre = (
+    <div className="barre-haut">
+      <Bouton icone="maison" texte="Retour à l’accueil" className="discret" onClick={quitter} />
+      <div className="points" role="img" aria-label={`Carte ${index + 1} sur ${cartes.length}`}>
+        {cartes.slice(0, 30).map((c, k) => <span key={c.id} className={`point${k < index ? ' fait' : ''}${k === index ? ' courant' : ''}`} />)}
+      </div>
+    </div>
+  );
+
+  if (surPage) {
+    return (
+      <main className={`jeu jeu-epure jeu-initiale jeu-felicitation${modeClasse(tache) ? ' jeu-classe' : ''}${tache.casse === 'majuscules' ? ' jeu-maj' : ''}`}>
+        {barre}
+        <PageFelicitation image={urlFichier(base, pack, String(carte.image_sans_mot))} lettre={cible} fete={fete} onImageErreur={() => onSignalement('image', carte.id)}>
+          <Bouton icone="hautparleur" texte="Écouter" className="ecouter-image" onClick={() => { sequence.current++; lireMot(); }} />
+          <Bouton icone="fleche" texte="Suivant" className="principal guide" onClick={surSuivant} autoFocus />
+        </PageFelicitation>
+      </main>
+    );
+  }
+
   return (
     <main className={`jeu jeu-epure jeu-initiale${modeClasse(tache) ? ' jeu-classe' : ''}${tache.casse === 'majuscules' ? ' jeu-maj' : ''}`}>
-      <div className="barre-haut">
-        <Bouton icone="maison" texte="Retour à l’accueil" className="discret" onClick={quitter} />
-        <div className="points" role="img" aria-label={`Carte ${index + 1} sur ${cartes.length}`}>
-          {cartes.slice(0, 30).map((c, k) => <span key={c.id} className={`point${k < index ? ' fait' : ''}${k === index ? ' courant' : ''}`} />)}
-        </div>
-      </div>
+      {barre}
 
       <div className={`carte-jeu${classeZone}`}>
         {/* Fête de réussite en grand (maternelle) : gros confettis, grande étoile, lettre qui saute. Décoratif, une seule fois (fete.css). */}
@@ -170,7 +190,7 @@ export default function Initiale({ pack, tache, code, stockage, deps, base = '/'
       </div>
 
       <div className="actions actions-principales actions-epure" role="group" aria-label="Actions principales">
-        <Bouton icone="fleche" texte="Suivant" className={`principal${statut === 'en_cours' ? ' attente' : ' guide'}`} disabled={statut === 'en_cours'} onClick={surSuivant} />
+        <Bouton icone="fleche" texte="Suivant" className={`principal${statut === 'en_cours' ? ' attente' : ' guide'}`} disabled={statut === 'en_cours' || (page && !celebre)} onClick={surSuivant} />
       </div>
       <div className="actions actions-aides" role="group" aria-label="Aides">
         <Bouton icone="tortue" texte="Voix lente" aria-pressed={vitesse !== 100} className={vitesse !== 100 ? 'principal' : ''} onClick={() => setVitesse(v => (v === 100 ? 75 : 100))} />

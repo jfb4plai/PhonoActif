@@ -135,10 +135,64 @@ describe('Maternelle : exercice « première lettre »', () => {
       const noms = screen.getAllByRole('button', { name: /^Lettre / }).map(b => b.getAttribute('aria-label'));
       expect(noms.includes('Lettre a') && noms.includes('Lettre é'), noms.join()).toBe(false);
       await user.click(screen.getByRole('button', { name: `Lettre ${lettreInitiale(carteCourante())}` }));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Suivant' })).toBeEnabled(), { timeout: 4000 }); // « Suivant » n'est actif qu'à la page de félicitation (après la lettre et le mot)
       await user.click(screen.getByRole('button', { name: 'Suivant' }));
     }
     await screen.findByText(/Bravo, c’est fini/);
-  });
+  }, 120000); // chaque carte attend la séquence lettre, mot, page de félicitation (pauses de 500 ms)
+});
+
+describe('Maternelle : page de félicitation (JF 2026-11-29)', () => {
+  const lettreJuste = async user => { const c = carteCourante(); await user.click(screen.getByRole('button', { name: `Lettre ${lettreInitiale(c)}` })); return c; };
+
+  it('après la lettre et le mot : un écran dédié avec l’image, la lettre, « Bravo » et un seul « Suivant » ; la carte et les choix disparaissent', async () => {
+    const { user } = monter(LIEN);
+    await commencer(user);
+    const c = await lettreJuste(user);
+    expect(screen.queryByRole('region', { name: 'Félicitations' })).toBeNull(); // pas avant la fin de la lettre et du mot
+    const page = await screen.findByRole('region', { name: 'Félicitations' }, { timeout: 4000 });
+    expect(page.querySelector('img').getAttribute('src')).toContain(`images/${c.id}.png`);
+    expect(page).toHaveTextContent(/Bravo/);
+    expect(screen.getByLabelText(`Lettre ${lettreInitiale(c)}`)).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Choisir la première lettre du mot' })).toBeNull();
+    expect(screen.getAllByRole('button', { name: 'Suivant' })).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Suivant' })).toHaveFocus();
+  }, 20000);
+
+  it('« Suivant » de la page passe à la carte suivante : retour à la carte avec trois lettres', async () => {
+    const { user } = monter(LIEN);
+    await commencer(user);
+    await lettreJuste(user);
+    await user.click(await screen.findByRole('button', { name: 'Suivant' }, { timeout: 4000 }).then(async () => { await screen.findByRole('region', { name: 'Félicitations' }, { timeout: 4000 }); return screen.getByRole('button', { name: 'Suivant' }); }));
+    expect(await screen.findByRole('group', { name: 'Choisir la première lettre du mot' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Félicitations' })).toBeNull();
+  }, 20000);
+
+  it('« Suivant » de la carte reste désactivé tant que la page n’est pas affichée (l’enfant ne saute pas la séquence sonore)', async () => {
+    const { user } = monter(LIEN);
+    await commencer(user);
+    await lettreJuste(user);
+    expect(screen.getByRole('button', { name: 'Suivant' })).toBeDisabled();
+    await screen.findByRole('region', { name: 'Félicitations' }, { timeout: 4000 });
+  }, 20000);
+
+  it('un geste « Écouter » pendant la lecture coupe la suite et affiche la page', async () => {
+    const { user } = monter(LIEN);
+    await commencer(user);
+    await lettreJuste(user);
+    await user.click(screen.getByRole('button', { name: 'Écouter' }));
+    expect(screen.getByRole('region', { name: 'Félicitations' })).toBeInTheDocument();
+  }, 20000);
+
+  it('felicitation=carte : la fête reste sur la carte, comme avant (pas de page)', async () => {
+    const { user } = monter(`${LIEN}&felicitation=carte`);
+    await commencer(user);
+    await lettreJuste(user);
+    expect(await screen.findByText(/Bravo/, {}, { timeout: 4000 })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Félicitations' })).toBeNull();
+    expect(screen.getByRole('group', { name: 'Choisir la première lettre du mot' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Suivant' })).toBeEnabled();
+  }, 20000);
 });
 
 describe('Maternelle : mode classe (TBI) et mode élèves', () => {

@@ -61,10 +61,11 @@ describe('feuille à imprimer (maternelle)', () => {
       expect(document.querySelector('.carte-jeu img').getAttribute('src')).toContain(`/mots/images/${SERIE[k].carte.id}.png`);
       expect(screen.getAllByRole('button', { name: /^Lettre / }).map(b => b.getAttribute('aria-label').replace('Lettre ', ''))).toEqual(SERIE[k].lettres);
       await user.click(screen.getByRole('button', { name: `Lettre ${lettreInitiale(SERIE[k].carte)}` }));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Suivant' })).toBeEnabled(), { timeout: 4000 }); // « Suivant » n'est actif qu'à la page de félicitation (après la lettre et le mot)
       await user.click(screen.getByRole('button', { name: 'Suivant' }));
     }
     expect(await screen.findByText(/6 carte\(s\) vue\(s\)/)).toBeInTheDocument();
-  });
+  }, 60000);
 });
 
 describe('lien rapide : série et feuille', () => {

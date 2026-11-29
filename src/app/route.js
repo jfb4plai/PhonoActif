@@ -13,6 +13,8 @@ export const VALEURS_NIVEAU = ['primaire', 'maternelle'];
 export const VALEURS_COMMANDES = ['complet', 'epure'];
 // Consignes vocales (voix qui dit quoi faire, « Bravo », « Essayer encore ») : absent = automatique (oui avec les commandes épurées). Audit 2026-11-21.
 export const VALEURS_CONSIGNES = ['voix', 'non'];
+// Page de félicitation (maternelle, exercice « première lettre »), JF 2026-11-29 : « page » = écran dédié après la lettre et le mot (défaut, absent de l'adresse) ; « carte » = fête sur la carte comme avant.
+export const VALEURS_FELICITATION = ['page', 'carte'];
 // Vitesse de la voix en % (mots entiers et sons isolés, pas l'écoute par syllabes). Échelle retenue par JF le 2026-11-14 après écoute.
 export const VALEURS_VITESSE = [100, 75, 50];
 
@@ -59,6 +61,8 @@ function tacheDepuisRequete(requete) {
   if (VALEURS_COMMANDES.includes(commandes)) tache.commandes = commandes;
   const consignes = p.get('consignes');
   if (VALEURS_CONSIGNES.includes(consignes)) tache.consignes = consignes;
+  const felicitation = p.get('felicitation');
+  if (VALEURS_FELICITATION.includes(felicitation)) tache.felicitation = felicitation;
   const vitesse = Number(p.get('vitesse'));
   if (VALEURS_VITESSE.includes(vitesse)) tache.vitesse = vitesse;
   if (p.get('verrou') === '1') tache.vitesseVerrou = true;
@@ -109,6 +113,7 @@ export function ecrireAdresse(base, ecran, tache, carte) {
   if (tache.niveau === 'maternelle' && Number.isInteger(tache.nb) && tache.nb >= 1) reglages.push(`nb=${tache.nb}`);
   if (tache.casse === 'majuscules' || (tache.niveau === 'maternelle' && tache.casse === 'minuscules')) reglages.push(`casse=${tache.casse}`); // « minuscules » = défaut, absent de l'adresse sauf en maternelle (où le départ est « majuscules »)
   if (VALEURS_CONSIGNES.includes(tache.consignes)) reglages.push(`consignes=${tache.consignes}`); // absent = automatique
+  if (tache.niveau === 'maternelle' && tache.felicitation === 'carte') reglages.push('felicitation=carte'); // « page » = défaut, absent de l'adresse
   if (tache.commandes === 'epure') reglages.push('commandes=epure'); // « complet » = défaut, absent de l'adresse
   // Lien « tableau » d'une tâche de maternelle enregistrée : jeton + série, sans code d'élève (les mots viennent de la tâche).
   if (ecran === 'jeu' && tache.jeton && tache.classe === true && !tache.codeEleve && Number.isInteger(tache.graine)) return `${racine}#/jeu?t=${e(tache.jeton)}&classe=1&graine=${tache.graine}&nb=${Number.isInteger(tache.nb) && tache.nb >= 1 ? tache.nb : 8}`;

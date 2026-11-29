@@ -87,6 +87,7 @@ describe('tâche enregistrée de maternelle (côté élève)', () => {
     for (let k = 0; k < 2; k++) {
       const id = document.querySelector('.carte-jeu img').getAttribute('src').match(/images\/(.+)\.png$/)[1];
       await user.click(screen.getByRole('button', { name: `Lettre ${lettreInitiale(fiches.find(f => f.id === id))}` }));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Suivant' })).toBeEnabled(), { timeout: 4000 }); // « Suivant » n'est actif qu'à la page de félicitation (après la lettre et le mot)
       await user.click(screen.getByRole('button', { name: 'Suivant' }));
     }
     await screen.findByText(/carte\(s\) vue\(s\)/);
@@ -102,6 +103,7 @@ describe('tâche enregistrée de maternelle (côté élève)', () => {
     for (let k = 0; k < 2; k++) {
       const id = document.querySelector('.carte-jeu img').getAttribute('src').match(/images\/(.+)\.png$/)[1];
       await user.click(screen.getByRole('button', { name: `Lettre ${lettreInitiale(fiches.find(f => f.id === id))}` }));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Suivant' })).toBeEnabled(), { timeout: 4000 }); // « Suivant » n'est actif qu'à la page de félicitation (après la lettre et le mot)
       await user.click(screen.getByRole('button', { name: 'Suivant' }));
     }
     expect(await screen.findByRole('button', { name: 'Envoyer mes résultats' })).toBeInTheDocument();

@@ -15,6 +15,8 @@ const MASQUEES_MATERNELLE = new Set(['mode', 'habillage', 'intrus', 'accents', '
 export const niveauDe = tache => (tache && tache.niveau === 'maternelle' ? 'maternelle' : 'primaire');
 // Mode classe : seulement en maternelle, et jamais avec un lien personnel d'élève (code + clé). Une tâche enregistrée peut avoir un lien « tableau » (jeton + classe=1) : mêmes mots, sans code, rien n'est envoyé.
 export const modeClasse = tache => niveauDe(tache) === 'maternelle' && tache.classe === true && !tache.cle && !tache.codeEleve;
+// Page de félicitation : maternelle seulement, sauf réglage « carte » (fête sur la carte comme avant). JF 2026-11-29.
+export const pageFelicitation = tache => niveauDe(tache) === 'maternelle' && !(tache && tache.felicitation === 'carte');
 export const CODE_CLASSE = 'CLASSE';
 export const optionVisible = (tache, option) => !(niveauDe(tache) === 'maternelle' && MASQUEES_MATERNELLE.has(option));
 
