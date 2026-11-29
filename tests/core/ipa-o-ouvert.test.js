@@ -16,3 +16,12 @@ test('chaînes de trois sons inchangées (tor, kor, pol)', () => {
   assert.equal(ipaDeSons(['p', 'o_ouvert', 'l']), 'pɔl');
 });
 test('o fermé inchangé', () => assert.equal(ipaDeSons(['l', 'o_ferme']), 'lo'));
+
+import { eMuetApresGroupe } from '../../src/core/packAtelier.js';
+test('note e muet : arbre oui, petit et la non', () => {
+  assert.equal(eMuetApresGroupe('arbre', [{ g: 'r', son: 'r' }, { g: 'e', son: '' }]), true);
+  assert.equal(eMuetApresGroupe('table', [{ g: 'l', son: 'l' }, { g: 'e', son: '' }]), true);
+  assert.equal(eMuetApresGroupe('lune', [{ g: 'n', son: 'n' }, { g: 'e', son: '' }]), false);
+  assert.equal(eMuetApresGroupe('mer', [{ g: 'r', son: 'r' }]), false);
+  assert.equal(eMuetApresGroupe('le', [{ g: 'e', son: 'schwa' }]), false);
+});
