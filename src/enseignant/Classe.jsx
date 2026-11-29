@@ -329,6 +329,12 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
               </select>
               <label htmlFor="ens-verrou"><input id="ens-verrou" type="checkbox" checked={tache.vitesseVerrou} onChange={e => setTache(t => ({ ...t, vitesseVerrou: e.target.checked }))} /> Verrouiller cette vitesse</label>
               <p className="aide">Vitesse de départ pour les mots et les sons lus. Case vide : l’élève voit trois boutons (normale, lente, très lente) et peut en changer. Case cochée : pas de boutons, tous les élèves entendent cette vitesse. L’écoute par syllabes garde ses réglages propres (500 ms, dernière syllabe à 75 %).</p>
+              <label htmlFor="ens-felicitation">Page de félicitation</label>
+              <select id="ens-felicitation" value={tache.felicitation === 'carte' ? 'carte' : 'page'} onChange={e => setTache(t => ({ ...t, felicitation: e.target.value }))}>
+                <option value="page">Oui : un écran de félicitation après le son de la lettre et le mot</option>
+                <option value="carte">Non : la fête reste sur la carte</option>
+              </select>
+              <p className="aide">Avec la page : après la bonne lettre, l’enfant entend la lettre puis le mot, et seulement ensuite un écran avec l’image, la lettre, les étoiles et « Bravo ». Le bouton « Suivant » n’y est actif qu’à ce moment. Sans la page : la fête s’affiche sur la carte et « Suivant » est disponible dès la bonne lettre. À essayer avec votre classe : choisissez « Non » si l’écran dérange.</p>
                           </>) : (<>
             <label htmlFor="ens-mode">Cartes avec ou sans le mot écrit</label>
             <select id="ens-mode" value={tache.modeMot} onChange={e => setTache(t => ({ ...t, modeMot: e.target.value }))}>

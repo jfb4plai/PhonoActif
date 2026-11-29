@@ -49,3 +49,23 @@ test('chargerTache : niveau maternelle lu ; absent, primaire ou inconnu = pas de
   assert.equal((await chargerTache('a'.repeat(24), rpc(tacheServeur({ niveau: 'maternelle' })))).niveau, 'maternelle');
   for (const v of [{}, { niveau: 'primaire' }, { niveau: 'secondaire' }]) assert.equal((await chargerTache('a'.repeat(24), rpc(tacheServeur(v)))).niveau, undefined, JSON.stringify(v));
 });
+
+test('felicitation : « carte » envoyé seulement en maternelle, « page » ou absent n’envoie rien, lecture « page » par défaut', async () => {
+  const c = client();
+  await creerTache(c, 'c1', { ...base, niveau: 'maternelle', felicitation: 'carte' }, MASTER, 'https://x.test/');
+  await creerTache(c, 'c1', { ...base, niveau: 'maternelle', felicitation: 'page' }, MASTER, 'https://x.test/');
+  await creerTache(c, 'c1', { ...base, niveau: 'primaire', felicitation: 'carte' }, MASTER, 'https://x.test/');
+  assert.equal(c.tables.phono_tasks[0].felicitation, 'carte');
+  assert.equal('felicitation' in c.tables.phono_tasks[1], false);
+  assert.equal('felicitation' in c.tables.phono_tasks[2], false);
+  c.tables.phono_tasks.forEach((t, i) => { t.created_at = `2026-11-24T1${i}:00:00Z`; });
+  const l = await listerTaches(c, 'c1', 'https://x.test/');
+  assert.deepEqual(l.map(t => t.felicitation), ['page', 'page', 'carte']);
+  assert.ok(resumeTache({ niveau: 'maternelle', felicitation: 'carte' }).includes('sans page de félicitation'));
+});
+
+test('felicitation : serveur sans la colonne -> message clair', async () => {
+  const c = client();
+  const faux = { from: t => (t === 'phono_tasks' ? { insert: () => ({ select: () => ({ single: async () => ({ data: null, error: { message: 'column "felicitation" of relation "phono_tasks" does not exist' } }) }) }) } : c.from(t)) };
+  await assert.rejects(creerTache(faux, 'c1', { ...base, niveau: 'maternelle', felicitation: 'carte' }, MASTER, 'https://x.test/'), /page de félicitation n’est pas encore activée/);
+});

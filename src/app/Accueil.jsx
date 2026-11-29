@@ -116,6 +116,14 @@ export default function Accueil({
                   {lien && <a className="plai-btn-ghost" href={`${lien.replace('#/jeu?', '#/feuille?')}&corrige=1`} target="_blank" rel="noopener noreferrer">Voir le corrigé</a>}
                 </div>
                 <p className="aide">« Nouvelle série » change l’ordre et les lettres : la feuille imprimée et le lien du tableau doivent venir de la même série (ils la partagent tant qu’on garde le lien).</p>
+              <div className="plai-field">
+                <label className="plai-label" htmlFor="felicitation">Page de félicitation</label>
+                <select id="felicitation" className="plai-input" value={tache.felicitation === 'carte' ? 'carte' : 'page'} onChange={e => onTache({ felicitation: e.target.value })}>
+                  <option value="page">Oui : un écran de félicitation après la lettre et le mot</option>
+                  <option value="carte">Non : la fête reste sur la carte</option>
+                </select>
+                <p className="aide">Avec la page : après la bonne lettre, la voix dit la lettre puis le mot, et seulement ensuite un écran avec l’image, la lettre et « Bravo » s’affiche. « Suivant » n’y est actif qu’à ce moment.</p>
+              </div>
               </fieldset>
             )}
               {optionVisible(tache, 'mode') && (

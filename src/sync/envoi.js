@@ -37,6 +37,7 @@ export async function chargerTache(token, supabase) {
     vitesse: [100, 75, 50].includes(j.vitesse) ? j.vitesse : 100, vitesseVerrou: j.vitesse_verrou === true,
     mots: Array.isArray(j.mots) ? j.mots.filter(m => typeof m === 'string') : [],
     ...(j.niveau === 'maternelle' ? { niveau: 'maternelle' } : {}), // absent ou inconnu = primaire (serveur sans la colonne niveau)
+    ...(j.felicitation === 'carte' ? { felicitation: 'carte' } : {}), // absent ou inconnu = page (serveur sans la colonne)
     ...(['voix', 'non'].includes(j.consignes) ? { consignes: j.consignes } : {}) }; // serveur sans les champs : comportement d'avant ; « auto » = pas de valeur (la règle automatique s'applique)
 }
 

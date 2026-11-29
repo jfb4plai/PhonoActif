@@ -32,7 +32,7 @@ const nb = async db => (await db.query('select count(*)::int as n from phono_att
 
 test('phono_lire_tache : les réglages, sans nom de classe ni identifiant', async () => {
   const { db } = await monde();
-  assert.deepEqual(await lire(db, T1), { pack: 'demo', mode_mot: 'avec', habillage: 'sobre', nb_intrus: 2, exiger_accents: true, syllabes: 'toujours', vitesse: 100, vitesse_verrou: false, mots: [], consignes: 'auto', niveau: 'primaire' });
+  assert.deepEqual(await lire(db, T1), { pack: 'demo', mode_mot: 'avec', habillage: 'sobre', nb_intrus: 2, exiger_accents: true, syllabes: 'toujours', vitesse: 100, vitesse_verrou: false, mots: [], consignes: 'auto', niveau: 'primaire', felicitation: 'page' });
 });
 
 test('phono_lire_tache : jeton inconnu, révoqué ou mal formé', async () => {
@@ -278,4 +278,15 @@ test('niveau : primaire par défaut, maternelle accepté, autre refusé, la lect
     assert.equal((await lire(db, T1)).niveau, v);
   }
   await assert.rejects(db.query("update phono_tasks set niveau = 'secondaire' where token = $1", [T1]), /niveau_valeurs|check/);
+});
+
+// ---- Réglage de tâche « felicitation » (migration 20261129000000) ----
+test('felicitation : page par défaut, carte accepté, autre refusé, la lecture de la tâche le rend', async () => {
+  const { db } = await monde();
+  assert.equal((await lire(db, T1)).felicitation, 'page');
+  for (const v of ['carte', 'page']) {
+    await db.query('update phono_tasks set felicitation = $1 where token = $2', [v, T1]);
+    assert.equal((await lire(db, T1)).felicitation, v);
+  }
+  await assert.rejects(db.query("update phono_tasks set felicitation = 'ecran' where token = $1", [T1]), /felicitation_valeurs|check/);
 });

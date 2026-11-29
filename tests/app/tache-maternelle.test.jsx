@@ -45,6 +45,27 @@ describe('tâche enregistrée de maternelle (côté élève)', () => {
     expect(essai).toMatchObject({ juste: true, jeton: TOKEN, cle: '0123456789abcdef0123', positions: [{ pose: cible, juste: true }] });
   });
 
+  const apresBonneLettre = async serveurTache => {
+    const { user } = monter(serveur(serveurTache));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer' })).toBeEnabled());
+    await user.click(screen.getByRole('button', { name: 'Commencer' }));
+    await screen.findByRole('group', { name: 'Choisir la première lettre du mot' });
+    const id = document.querySelector('.carte-jeu img').getAttribute('src').match(/images\/(.+)\.png$/)[1];
+    await user.click(screen.getByRole('button', { name: `Lettre ${lettreInitiale(fiches.find(f => f.id === id))}` }));
+    await screen.findByText(/Bravo/, {}, { timeout: 4000 });
+  };
+
+  it('serveur sans felicitation (avant la migration) ou « page » : écran de félicitation', async () => {
+    await apresBonneLettre({ niveau: 'maternelle' });
+    expect(screen.getByRole('region', { name: 'Félicitations' })).toBeInTheDocument();
+  }, 20000);
+
+  it('felicitation « carte » reçue du serveur : la fête reste sur la carte', async () => {
+    await apresBonneLettre({ niveau: 'maternelle', felicitation: 'carte' });
+    expect(screen.queryByRole('region', { name: 'Félicitations' })).toBeNull();
+    expect(screen.getByRole('group', { name: 'Choisir la première lettre du mot' })).toBeInTheDocument();
+  }, 20000);
+
   it('serveur sans niveau (avant la migration) : le jeu de construction habituel', async () => {
     monter(serveur({}));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer' })).toBeEnabled());
