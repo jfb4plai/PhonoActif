@@ -20,7 +20,8 @@ const ipaDe = ipaDeSons;
 // Note d'attention (JF, 2026-11-27) : mot dont le e final est muet après consonne + r ou l (arbre, livre, table, tigre, ogre, zèbre, chambre...).
 export const eMuetApresGroupe = (mot, cubes) => {
   const dernier = cubes[cubes.length - 1];
-  return !!dernier && dernier.g === 'e' && dernier.son === '' && /[^aeiouyàâäéèêëîïôöûùüœ\s'-][lr]e$/iu.test(mot);
+  const m = /([^aeiouyàâäéèêëîïôöûùüœ\s'-])([lr])e$/iu.exec(mot);
+  return !!dernier && dernier.g === 'e' && dernier.son === '' && !!m && m[1].toLowerCase() !== m[2].toLowerCase(); // « elle », « terre » : consonne doublée, pas un groupe
 };
 // même nommage que la bibliothèque audio : codes Unicode de l'IPA + vitesse (-30 % au-delà d'un son)
 export const nomFichierAudio = (ipa, vitesse) => ipa.split('').map(c => c.codePointAt(0).toString(16)).join('_') + '_' + vitesse;
@@ -32,9 +33,15 @@ export const identifiantCarte = mot => sansAccent(mot).replace(/œ/g, 'oe').repl
 // Syllabes d'un mot à partir de ses cubes finaux (graphème, son) : IPA, vitesse, nom du fichier audio et nombre de cubes couverts.
 // Utilisé à la fabrication d'un pack et pour ajouter les syllabes à un pack déjà fabriqué (tools/ajouter_syllabes_pack.js).
 export function syllabesPourCubes(cubes) {
+  // e final muet après consonne + r ou l (arbre, livre, table) : deux syllabes gardées (décision de JF 2026-11-27, anticipée pour les nouveaux mots le 2026-11-29).
+  // On découpe comme si le e était un schwa, puis on retire le schwa de l'IPA de la dernière syllabe (la voix lit le mot sans e).
+  const n = cubes.length;
+  const muetGroupe = n >= 3 && cubes[n - 1].son === '' && /^[lr]$/.test(cubes[n - 2].g) && eMuetApresGroupe(cubes.map(x => x.g).join(''), cubes);
+  if (muetGroupe) cubes = cubes.map((x, k) => (k === n - 1 ? { ...x, son: 'schwa' } : x));
   const nbCubes = cubesParSyllabe(cubes);
-  return syllabesDeSons(cubes.flatMap(x => composants(x.son))).map((s, i) => {
-    const ipa = ipaDe(s);
+  return syllabesDeSons(cubes.flatMap(x => composants(x.son))).map((s, i, tout) => {
+    let ipa = ipaDe(s);
+    if (muetGroupe && i === tout.length - 1) ipa = ipa.replace(/ə$/u, '');
     const vitesse = nbSonsIpa(ipa) > 1 ? -30 : 0;
     return { ipa, vitesse, fichier: nomFichierAudio(ipa, vitesse), ...(nbCubes ? { cubes: nbCubes[i] } : {}) };
   });
@@ -63,7 +70,7 @@ export function construirePackLettres({ pack, lexique, corrections = null, inclu
     if (!id || ids.has(id)) { exclus.push({ mot: c.mot, raison: 'identifiant déjà utilisé par un autre mot' }); continue; }
     ids.add(id);
     if (dernier.aVerifier) avertissements.push(`« ${c.mot} » : lecture par règles non vérifiée, à écouter avant diffusion.`);
-    if (eMuetApresGroupe(c.mot, dernier.cubes)) avertissements.push(`« ${c.mot} » : e final muet après consonne + r ou l (comme arbre, livre, table ; décision de JF 2026-11-27). La voix lit le mot sans e, mais le découpage automatique donne UNE seule syllabe : l'écoute par syllabes jouera le mot entier. À écouter, et à corriger comme arbre (deux syllabes gardées) si besoin.`);
+    if (eMuetApresGroupe(c.mot, dernier.cubes)) avertissements.push(`« ${c.mot} » : e final muet après consonne + r ou l (comme arbre, livre, table ; décision de JF 2026-11-27). La voix lit le mot sans e, deux syllabes gardées automatiquement (comme arbre). À écouter : le dernier état et la syllabe finale, qui peuvent demander un audio à générer.`);
     if (dernier.ecartAvecRegles) avertissements.push(`« ${c.mot} » : la lecture finale (lexique) diffère de la lecture par règles : l'élève entendra un changement à la dernière lettre.`);
     const carte = {
       id, mot: c.mot, lettres: [...c.mot], cubes: dernier.cubes.map(x => ({ g: x.g, son: x.son })),
