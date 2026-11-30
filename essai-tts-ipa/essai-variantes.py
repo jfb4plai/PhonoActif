@@ -100,6 +100,22 @@ VARIANTES_LOT3 += [
 if LOT == "3":
     VARIANTES = VARIANTES_LOT3
 
+# Lot 4 (2026-11-30) : « ba ». JF : à la pose de « a » dans ballon et bateau, on entend « a » et plus le « b » (état « ba » = /ba/ à -30 %, partagé par tous les mots en « ba »).
+# Mesure : l'attaque du « b » dure ~15-20 ms dans /ba/, contre ~60 ms pour /b/ seul. Chaque variante est une HYPOTHÈSE à écouter ; rien n'est appliqué.
+VARIANTES_LOT4 = [
+    ("ballon / bateau", "état « ba » : /ba/ à -30 %", "ba-A", "ba", -30, "actuel (témoin)"),
+    ("ballon / bateau", "état « ba »", "ba-B", "ba", 0, "même chaîne, vitesse normale"),
+    ("ballon / bateau", "état « ba »", "ba-C", "@deux:b|a", -30, "deux balises : /b/ puis /a/"),
+    ("ballon / bateau", "état « ba »", "ba-D", "@collage:62_0+61_0", -30, "collage local : fichier « b » + fichier « a » de la base"),
+    ("ballon / bateau", "état « ba »", "ba-E", "b.a", -30, "coupure de syllabe entre b et a"),
+    ("ballon / bateau", "état « ba »", "ba-F", "bba", -30, "b doublé (renforce l'attaque)"),
+    ("ballon / bateau", "état « ba »", "ba-G", "bɑ", -30, "a postérieur"),
+    ("ballon / bateau", "état « ba »", "ba-H", "ˈba", -30, "accent tonique sur la syllabe"),
+]
+if LOT == "4":
+    VARIANTES = VARIANTES_LOT4
+
+
 
 def collage(spec, dest):
     import subprocess
