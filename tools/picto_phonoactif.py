@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Picto de PhonoActif (tablette, écran d'accueil, onglet) : bulle de parole blanche sur fond teal, « a » à une seule boucle (comme à l'écriture scolaire) en teal,
-deux arcs orange = le son. Couleurs de la charte PLAI : teal #0f6e56, orange #f97316. Une seule géométrie, dessinée à 4096 px puis réduite.
+deux arcs orange = le son, placés AVANT le a (passage de l'oral à l'écrit, sens de lecture). Couleurs de la charte PLAI : teal #0f6e56, orange #f97316. Une seule géométrie, dessinée à 4096 px puis réduite.
 Sortie : public/icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png (plein cadre, contenu dans la zone sûre de 80 %), apple-touch-icon.png (180), favicon-32.png.
 Usage : python -I tools/picto_phonoactif.py"""
 import pathlib
@@ -11,9 +11,9 @@ PUB = pathlib.Path(__file__).resolve().parent.parent / "public"
 # Géométrie sur 1024 : (bulle x0,y0,x1,y1, rayon), queue, anneau du a (centre, rayon moyen, épaisseur), hampe, arcs (centre, rayons, épaisseur, angle)
 BULLE = (172, 200, 852, 700, 150)
 QUEUE = [(300, 680), (300, 830), (440, 690)]
-A_C, A_R, A_E = (430, 450), 112, 72
+A_C, A_R, A_E = (592, 450), 112, 72
 HAMPE = (A_C[0] + A_R - A_E // 2, 300, A_C[0] + A_R + A_E // 2, 600)
-ARCS_C, ARCS_R, ARCS_E = (A_C[0] + A_R + A_E // 2 + 40, 450), (84, 150), 32
+ARCS_C, ARCS_R, ARCS_E = (238, 450), (84, 150), 32  # le son (oral) à gauche, le a (écrit) à droite : sens de lecture, de l'oral vers l'écrit (demande de JF)
 
 
 def dessiner(n):
