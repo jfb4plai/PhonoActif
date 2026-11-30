@@ -116,6 +116,21 @@ if LOT == "4":
     VARIANTES = VARIANTES_LOT4
 
 
+# Lot 5 (2026-11-30) : suite du lot 4. « bba » a été jugé bon pour « ba » ; mesure : 11 autres fichiers commençant par « ba » + l ou n ont la même attaque trop brève (<= 10 ms).
+# Pour chacun : A = chaîne actuelle (témoin), F = même chaîne avec b doublé en tête (bba…).
+VARIANTES_LOT5 = []
+for _nom, _mot, _fich in [("bal", "balle", "62_61_6c"), ("ballon", "ballon", "62_61_6c_254_303"), ("bale", "bal(e)", "62_61_6c_259"), ("ballo", "ballo(n)", "62_61_6c_6f"),
+                          ("ban", "banane", "62_61_6e"), ("bana", "bana(ne)", "62_61_6e_61"), ("balai", "balai", "62_61_6c_25b"), ("balein", "baleine", "62_61_6c_25b_6e"),
+                          ("banan", "banane", "62_61_6e_61_6e")]:
+    _ipa = "".join(chr(int(c, 16)) for c in _fich.split("_"))
+    VARIANTES_LOT5 += [
+        (_mot, f"état « {_nom} » : /{_ipa}/ à -30 %", f"{_nom}-A", _ipa, -30, "actuel (témoin)"),
+        (_mot, f"état « {_nom} »", f"{_nom}-F", "b" + _ipa, -30, "b doublé en tête (comme ba-F, jugé bon)"),
+    ]
+if LOT == "5":
+    VARIANTES = VARIANTES_LOT5
+
+
 
 def collage(spec, dest):
     import subprocess
