@@ -13,3 +13,12 @@ export function ipaDeSons(sons) {
   if (sons.length === 2 && sons[1] === 'o_ouvert' && O_OUVERT_ECRIT_O.has(sons[0])) return SON_VERS_IPA[sons[0]] + 'o';
   return sons.map(s => SON_VERS_IPA[s]).join('');
 }
+
+// Lettre w ou groupe wh joué SEUL (premier état de wapiti, western, whisky) : le /w/ seul s'entendait « ou » (écoute de JF, 2026-11-30).
+// Décision de JF : /wœ/ (« eu » ouvert, candidat B2), comme dans TracActif. Le groupe « ou » de oui et jouet (son w) garde /w/ : il se prononce « ou ».
+// Dans une suite de sons (kiwi, wapiti entier), le /w/ reste /w/. Wagon : le lexique donne v, rien à faire ici.
+export const IPA_W_LETTRE_SEUL = 'wœ';
+export function ipaDeCubes(cubes, sons) {
+  if (cubes.length === 1 && /^w/i.test(cubes[0].g) && cubes[0].son === 'w') return IPA_W_LETTRE_SEUL;
+  return ipaDeSons(sons);
+}

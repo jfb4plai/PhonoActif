@@ -1,6 +1,6 @@
 import { etatsDuMot } from './etats.js';
 import { composants } from './sons.js';
-import { ipaDeSons } from './ipa.js';
+import { ipaDeSons, ipaDeCubes } from './ipa.js';
 import { syllabesDeSons, cubesParSyllabe } from './syllabes.js';
 
 /* Pack « lettres » (mode A) fabriqué à partir d'un tableau rempli par un enseignant (voir tools/modele_pack_xlsx.py).
@@ -76,7 +76,7 @@ export function construirePackLettres({ pack, lexique, corrections = null, inclu
       id, mot: c.mot, lettres: [...c.mot], cubes: dernier.cubes.map(x => ({ g: x.g, son: x.son })),
       etats: etats.map(e => {
         const sons = e.cubes.flatMap(x => composants(x.son));
-        const ipa = ipaDe(sons);
+        const ipa = ipaDeCubes(e.cubes, sons);
         const vitesse = sons.length > 1 ? -30 : 0;
         const fichier = ipa ? nomFichierAudio(ipa, vitesse) : null;
         if (fichier && !distincts.has(fichier)) distincts.set(fichier, { ipa, vitesse, fichier });
