@@ -2,7 +2,7 @@ data/lexique.json
 data/lexique-rejets.json
 .superpowers/
 node_modules/
-revue/
+/revue/
 data/listes/
 /packs/
 data/vob-brut.json
