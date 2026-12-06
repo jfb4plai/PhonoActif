@@ -36,3 +36,8 @@ essai-tts-ipa/cle-comparaison-aveugle.json
 !public/packs/p1-illustre-3/
 !public/packs/p1-illustre-4/
 !public/packs/p1-illustre-5/
+
+# Ajoute 2026-12-06
+.env
+.env.*
+!.env*.example
