@@ -93,3 +93,9 @@
 .ens-bloc { border: 1px solid #c8c8c8; border-radius: 6px; padding: 0.4rem 1rem 0.9rem; margin: 0.6rem 0; }
 .ens-puces { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .ens-puces li { background: #f6fbf9; border: 1px solid #0f6e56; border-radius: 14px; padding: 0.15rem 0.7rem; }
+
+/* Banque de mots (consultation sans connexion, 2026-12-08) */
+.ens-banque h2 { margin-top: 1.4rem; }
+.ens-banque .ens-catalogue-liste { max-height: 32rem; }
+.ens-banque-modele { border: 1px solid #ddd; border-radius: 6px; padding: 0.5rem 0.7rem; margin: 0.4rem 0; }
+.ens-banque-modele summary { cursor: pointer; }

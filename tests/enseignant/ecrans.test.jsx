@@ -33,6 +33,24 @@ const classeTables = role => ({
 });
 
 describe('espace enseignant', () => {
+  it('Banque de mots : consultable sans connexion, retour à la connexion, puis visible une fois connecté', async () => {
+    const client = avecAuth(fauxClient({ tables: classeTables('master') }));
+    monter(client);
+    await userEvent.click(await screen.findByRole('button', { name: 'Banque de mots' }));
+    expect(screen.getByRole('heading', { name: 'Banque de mots' })).toBeTruthy();
+    expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
+    expect(screen.getByText('Pack second')).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
+    await userEvent.type(screen.getByLabelText('E-mail du compte PLAI'), 'jf@ecole.be');
+    await userEvent.type(screen.getByLabelText('Mot de passe'), 'secret');
+    await userEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
+    expect(await screen.findByRole('button', { name: '3P A' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Banque de mots' }));
+    expect(screen.getByRole('heading', { name: 'Banque de mots' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Mes classes' }));
+    expect(screen.getByRole('button', { name: '3P A' })).toBeTruthy();
+  });
+
   it('sans session : formulaire de connexion avec aide, puis liste des classes après connexion', async () => {
     const client = avecAuth(fauxClient({ tables: classeTables('master') }));
     monter(client);

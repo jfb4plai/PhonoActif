@@ -3,8 +3,9 @@ import React, { useMemo, useState } from 'react';
 const normaliser = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 /* Catalogue des mots publiés (public/mots/catalogue.json) : recherche, filtres, écoute, choix par case à cocher.
-   catalogue = [{ id, mot, ipa, nbSyllabes, cubes, image, phrase, syllabes, audio }] ; choisis = Set d'identifiants ; onBasculer(id) ; onEcouter(entree). */
-export default function Catalogue({ catalogue, choisis, onBasculer, onEcouter }) {
+   catalogue = [{ id, mot, ipa, nbSyllabes, cubes, image, phrase, syllabes, audio }] ; choisis = Set d'identifiants ; onBasculer(id) ; onEcouter(entree).
+   Sans onBasculer : consultation seule (Banque de mots), pas de case à cocher. */
+export default function Catalogue({ catalogue, choisis = new Set(), onBasculer, onEcouter }) {
   const [q, setQ] = useState('');
   const [syll, setSyll] = useState('toutes');
   const [image, setImage] = useState('toutes');
@@ -52,7 +53,7 @@ export default function Catalogue({ catalogue, choisis, onBasculer, onEcouter })
       <ul className="ens-catalogue-liste">
         {visibles.map(e => (
           <li key={e.id}>
-            <input type="checkbox" aria-label={`Choisir ${e.mot}`} checked={choisis.has(e.id)} onChange={() => onBasculer(e.id)} />
+            {onBasculer && <input type="checkbox" aria-label={`Choisir ${e.mot}`} checked={choisis.has(e.id)} onChange={() => onBasculer(e.id)} />}
             <strong>{e.mot}</strong>
             <span className="aide"> {e.nbSyllabes} syll. · {e.image ? 'image' : 'sans image'} · {e.phrase ? 'phrase' : 'sans phrase'}{e.syllabes ? ' · syllabes' : ''}{e.lecture ? (e.lecture.niveau === 'finale' ? ' · muette finale' : e.lecture.reguliere ? ' · lettre par lettre' : ' · à mémoriser') : ''}</span>
             {e.audio && <button type="button" aria-label={`Écouter ${e.mot}`} onClick={() => onEcouter(e)}>Écouter</button>}

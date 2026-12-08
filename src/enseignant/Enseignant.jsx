@@ -5,6 +5,7 @@ import { creerClasse, lister, supprimerClasse, resultats, listerTaches } from '.
 import { lectureDuMot } from '../core/transparence.js';
 import Connexion from './Connexion.jsx';
 import Classe from './Classe.jsx';
+import BanqueMots from './BanqueMots.jsx';
 import './enseignant.css';
 
 // deps : client (Supabase injecté pour les tests), base, catalogue, modeles, jouer, fetch
@@ -17,6 +18,8 @@ export default function Enseignant({ deps = {} }) {
   const base = deps.base ?? (typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '/');
   const [utilisateur, setUtilisateur] = useState(null);
   const [pret, setPret] = useState(false);
+  // « espace » = connexion ou classes ; « banque » = Banque de mots, consultable sans connexion.
+  const [vue, setVue] = useState('espace');
   const [classes, setClasses] = useState([]);
   const [aSupprimer, setASupprimer] = useState(null); // { classe, nbEleves, nbEssais, nbTaches } : avertissement en attente de confirmation
   const [courante, setCourante] = useState(null);
@@ -54,9 +57,20 @@ export default function Enseignant({ deps = {} }) {
   };
   useEffect(() => { if (client && utilisateur) charger(); }, [client, utilisateur]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!client) return <main className="ens"><p>Espace enseignant indisponible : service non configuré.</p></main>;
+  // Choix entre l'espace (connexion ou classes) et la Banque de mots, visible connecté ou non.
+  const choixVue = (
+    <div className="ens-onglets" aria-label="Espace enseignant">
+      <button type="button" className={vue === 'espace' ? 'ens-onglet actif' : 'ens-onglet'} aria-pressed={vue === 'espace'} onClick={() => setVue('espace')}>{utilisateur ? 'Mes classes' : 'Connexion'}</button>
+      <button type="button" className={vue === 'banque' ? 'ens-onglet actif' : 'ens-onglet'} aria-pressed={vue === 'banque'} onClick={() => setVue('banque')}>Banque de mots</button>
+    </div>
+  );
+  if (vue === 'banque') {
+    if (catalogue === null || modeles === null) return <main className="ens">{choixVue}<p>Chargement…</p></main>;
+    return <main className="ens">{choixVue}<BanqueMots catalogue={catalogue} modeles={modeles} jouer={jouer} base={base} connecte={!!utilisateur} onSeConnecter={client ? () => setVue('espace') : undefined} /></main>;
+  }
+  if (!client) return <main className="ens">{choixVue}<p>Espace enseignant indisponible : service non configuré.</p></main>;
   if (!pret || catalogue === null || modeles === null) return <main className="ens"><p>Chargement…</p></main>;
-  if (!utilisateur) return <main className="ens"><Connexion auth={client.auth} redirection={base} /></main>;
+  if (!utilisateur) return <main className="ens">{choixVue}<Connexion auth={client.auth} redirection={base} /></main>;
 
   async function ajouterClasse() {
     setMessage('');
@@ -95,6 +109,7 @@ export default function Enseignant({ deps = {} }) {
       <p>
         {utilisateur.email} <button type="button" onClick={() => client.auth.signOut()}>Se déconnecter</button>
       </p>
+      {!courante && choixVue}
       {courante ? (
         <Classe client={client} userId={utilisateur.id} classe={courante} base={base} catalogue={catalogue} modeles={modeles} jouer={jouer}
           onRetour={() => setCourante(null)} onSupprimer={supprimer} />
