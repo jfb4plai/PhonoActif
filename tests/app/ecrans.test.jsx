@@ -257,3 +257,26 @@ describe('Jeu', () => {
     expect(screen.getByRole('button', { name: /Retour à l.accueil/ })).toBeInTheDocument();
   });
 });
+
+describe('Lien rapide : choix de l\'entrée et essai', () => {
+  it('deux grandes tuiles (entendre ou copier), « Essayer » reprend les réglages, les réglages secondaires sont repliés', async () => {
+    const { user, container } = monter({ deps: { hash: '#/lien?pack=essai' } });
+    expect(screen.getByRole('radiogroup', { name: 'Entrée première' })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: /J’entends le mot/ }).checked).toBe(true);
+    expect(screen.queryByLabelText('Mot visible pendant la copie')).toBeNull(); // durée : seulement en entrée écrite
+    expect(screen.getByRole('link', { name: 'Essayer maintenant' }).getAttribute('href')).toMatch(/#\/jeu\?pack=essai.*&e=ESSAI$/);
+    await user.click(screen.getByRole('radio', { name: /Je copie le mot/ }));
+    expect(screen.getByLabelText(/Lien de la tâche/).value).toContain('entree=ecrite');
+    expect(screen.getByRole('link', { name: 'Essayer maintenant' }).getAttribute('href')).toContain('entree=ecrite');
+    expect(screen.getByLabelText('Mot visible pendant la copie')).toBeTruthy();
+    const plus = container.querySelector('details.plus-reglages');
+    expect(plus).toBeTruthy();
+    expect(plus.hasAttribute('open')).toBe(false); // repliés par défaut
+    expect(plus.querySelector('#habillage')).toBeTruthy();
+  });
+
+  it('sans liste choisie : pas de bouton « Essayer »', () => {
+    monter({ deps: { hash: '#/lien' } });
+    expect(screen.queryByRole('link', { name: 'Essayer maintenant' })).toBeNull();
+  });
+});

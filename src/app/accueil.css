@@ -105,3 +105,8 @@
 .accueil-page .bloc > summary::marker { color: var(--encre); font-size: 1.2em; }
 .accueil-page .bloc[open] > summary { margin-bottom: 10px; }
 .accueil-page .bloc-outils { margin: 10px 0; }
+
+/* Page « Lien rapide » : les réglages secondaires sont repliés sous « Plus de réglages ». */
+.plus-reglages { margin: 16px 0; }
+.plus-reglages > summary { cursor: pointer; min-height: 44px; padding: 8px 0; font-weight: bold; display: list-item; }
+.plus-reglages[open] > summary { margin-bottom: 10px; }

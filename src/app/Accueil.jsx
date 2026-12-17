@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { codeValide } from './code.js';
 import Cadre from './Cadre.jsx';
-import ChoixNiveau, { ChoixQui } from './ChoixNiveau.jsx';
+import ChoixNiveau, { ChoixQui, ChoixTuiles } from './ChoixNiveau.jsx';
 import { niveauDe, optionVisible, listesDuNiveau, modeClasse } from './niveau.js';
 import { VALEURS_COPIE } from './route.js';
 
@@ -96,7 +96,7 @@ export default function Accueil({
       <Cadre base={base} actif="enseignant">
         <main className="plai-container page">
           <h1 className="page-titre">Lien rapide, sans compte</h1>
-          <p className="page-chapo">Pour un essai : choisir une liste de mots et des réglages, puis copier le lien ou faire scanner le QR-code.</p>
+          <p className="page-chapo">En trois temps : 1. le niveau et la liste de mots ; 2. comment l’élève entre dans le mot (l’entendre ou le copier) ; 3. le lien à copier, le QR-code, ou un bouton pour essayer tout de suite.</p>
           <p className="aide">Avec ce lien, <strong>rien n’est envoyé</strong> : les essais restent sur l’appareil de l’élève et s’exportent en fichier. Pour recevoir les résultats d’une classe, utiliser l’<a href="#/enseignant">espace enseignant</a> (<a href="#/mode-d-emploi">mode d’emploi</a>).</p>
           <section className="plai-section" aria-label="Réglages du lien">
             <h2>Réglages</h2>
@@ -128,14 +128,15 @@ export default function Accueil({
               </fieldset>
             )}
               {optionVisible(tache, 'entree') && (
-              <div className="plai-field">
-                <label className="plai-label" htmlFor="entree">Entrée première</label>
-                <select id="entree" className="plai-input" value={tache.entree === 'ecrite' ? 'ecrite' : 'audio'} onChange={e => onTache({ entree: e.target.value })}>
-                  <option value="audio">audio : le mot est dit, l’élève le construit</option>
-                  <option value="ecrite">écrite : l’élève voit l’image et le mot, et le copie</option>
-                </select>
-                <p className="aide">Audio : la voix dit le mot, l’élève le retrouve à l’oreille. Écrite : le mot reste affiché et l’élève le copie lettre par lettre ; la voix ne dit rien toute seule. Chaque lettre posée est lue comme un mot complet, sans tenir compte de la suite (« mai » se dit « mè » pour « maison ») ; le mot entier est dit quand il est juste. Les mots dont les sons des lettres ne mènent pas au mot final (comme « femme ») sont à écouter avant la séance.</p>
-              </div>
+              <fieldset className="plai-field">
+                <legend className="plai-label">Comment l’élève entre dans le mot ?</legend>
+                <ChoixTuiles nom="entree" idPrefixe="entree" libelle="Entrée première" valeur={tache.entree === 'ecrite' ? 'ecrite' : 'audio'} onChoisir={v => onTache({ entree: v })}
+                  options={[
+                    ['audio', 'J’entends le mot', 'La voix dit le mot. L’élève le retrouve à l’oreille, puis pose les lettres.'],
+                    ['ecrite', 'Je copie le mot', 'L’élève voit l’image et le mot, et le copie. La voix lit chaque lettre posée comme un mot complet (« mai » se dit « mè » pour « maison »), puis dit le mot entier quand il est juste.']
+                  ]} />
+                <p className="aide">Ce choix change ce que l’élève voit et entend au départ, pas les mots. Avec « Je copie le mot », la voix ne dit rien toute seule ; « Écouter » dit le mot à la demande. Les mots dont les sons des lettres ne mènent pas au mot final (comme « femme ») sont à écouter avant la séance.</p>
+              </fieldset>
               )}
               {optionVisible(tache, 'copie') && tache.entree === 'ecrite' && (
               <div className="plai-field">
@@ -146,9 +147,23 @@ export default function Accueil({
                   <option value={3}>3 secondes par lettre</option>
                   <option value={2}>2 secondes par lettre</option>
                 </select>
-                <p className="aide">Toujours visible : l’élève copie avec le modèle sous les yeux. Avec une durée, le mot se cache après cette durée multipliée par le nombre de lettres (« maison » à 5 secondes : 30 secondes) et l’élève écrit de mémoire. Le bouton « Revoir le mot » le montre de nouveau, sans pénalité ; chaque usage est enregistré. Ces durées sont un choix de conception, pas une valeur issue de la recherche. Pour un élève lent ou en difficulté : « Toujours visible » ou la durée la plus longue.</p>
+                <p className="aide">Toujours visible : l’élève copie avec le modèle sous les yeux. Avec une durée, le mot se cache ensuite (durée par lettre × nombre de lettres) et l’élève écrit de mémoire ; « Revoir le mot » le montre de nouveau, sans pénalité, et chaque usage est enregistré. Élève lent ou en difficulté : « Toujours visible » ou la durée la plus longue. Ces durées sont un choix de conception, hors corpus RISS.</p>
               </div>
               )}
+              {lien ? (
+                <div className="actions">
+                  <a className="plai-btn" href={`${lien}${modeClasse(tache) ? '' : '&e=ESSAI'}`} target="_blank" rel="noopener noreferrer">Essayer maintenant</a>
+                  <span className="aide">S’ouvre dans un nouvel onglet avec ces réglages{modeClasse(tache) ? '' : ' ; le code ESSAI est déjà rempli, il reste à appuyer sur « Commencer »'}.</span>
+                </div>
+              ) : <p className="aide">Choisir une liste de mots pour pouvoir essayer ou obtenir le lien.</p>}
+              <div className="plai-field">
+                <label className="plai-label" htmlFor="lien">Lien de la tâche</label>
+                <input id="lien" className="plai-input" type="text" readOnly value={lien} placeholder="Choisir une liste pour obtenir le lien" onFocus={e => e.target.select()} />
+                {qr && <img src={qr} alt="QR-code du lien de la tâche" width="200" height="200" className="qr-accueil" />}
+                <p className="aide">À copier ou à scanner : il ouvre cette liste avec ces réglages. Chaque élève saisit ensuite son code.</p>
+                            </div>
+              <details className="plus-reglages">
+                <summary>Plus de réglages (cartes, habillage, cubes en trop, accents, blocs, voix, commandes…)</summary>
               {optionVisible(tache, 'mode') && tache.entree !== 'ecrite' && ( /* entrée écrite : l'image sans mot et le mot sont montrés à part, ce réglage n'agit pas */
               <div className="plai-field">
                 <label className="plai-label" htmlFor="mode">Cartes</label>
@@ -256,12 +271,7 @@ export default function Accueil({
                 <p className="aide">Pour P1 à P3 : la voix dit la consigne au départ (« Écoute le mot. Puis pose les lettres dans l’ordre. »), puis, quand le mot est juste, un encouragement tiré au hasard (« Bravo ! », « Super ! », « Bien joué ! »…) ; quand il est faux, une phrase d’aide (« Presque ! On regarde ensemble. »…) puis le mot est rejoué ; enfin « Remplir toutes les cases, puis vérifier. » et « C’est fini. » au bon moment. L’élève qui ne lit pas encore n’a ainsi pas besoin des messages écrits. Les fichiers sont à générer une fois avec la voix (python essai-tts-ipa/generer-bibliotheque.py consignes) ; sans eux, la consigne reste silencieuse et le jeu continue. Ce réglage est dans le lien rapide ; il n’est pas encore dans les tâches enregistrées de l’espace enseignant.</p>
               </div>
               )}
-              <div className="plai-field">
-                <label className="plai-label" htmlFor="lien">Lien de la tâche</label>
-                <input id="lien" className="plai-input" type="text" readOnly value={lien} placeholder="Choisir une liste pour obtenir le lien" onFocus={e => e.target.select()} />
-                {qr && <img src={qr} alt="QR-code du lien de la tâche" width="200" height="200" className="qr-accueil" />}
-                <p className="aide">À copier ou à scanner : il ouvre cette liste avec ces réglages. Chaque élève saisit ensuite son code.</p>
-              </div>
+              </details>
           </section>
         </main>
       </Cadre>
