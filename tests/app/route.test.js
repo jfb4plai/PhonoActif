@@ -6,7 +6,7 @@ const TACHE = { pack: 'été', modeMot: 'avec', habillage: 'sobre', nbIntrus: 2,
 const hashDe = url => new URL(url).hash;
 
 test('réglages par défaut', () => {
-  assert.deepEqual(REGLAGES_PAR_DEFAUT, { modeMot: 'sans', habillage: 'album', nbIntrus: 3, exigerAccents: false, essaisMax: 3, syllabes: 'toujours', vitesse: 100, vitesseVerrou: false, muet: 'origine', digraphes: [2, 3, 4] });
+  assert.deepEqual(REGLAGES_PAR_DEFAUT, { modeMot: 'sans', habillage: 'album', nbIntrus: 3, exigerAccents: false, essaisMax: 3, syllabes: 'toujours', vitesse: 100, vitesseVerrou: false, entree: 'audio', copie: 0, muet: 'origine', digraphes: [2, 3, 4] });
 });
 
 test('aller-retour jeu avec un nom de pack accentué', () => {
@@ -194,4 +194,16 @@ test('felicitation : « carte » lu et écrit (maternelle), valeur inconnue igno
   assert.equal(pageFelicitation({ niveau: 'maternelle' }), true);
   assert.equal(pageFelicitation({ niveau: 'maternelle', felicitation: 'carte' }), false);
   assert.equal(pageFelicitation({}), false);
+});
+
+test('entrée écrite : absente de l\'adresse par défaut, aller-retour avec la durée par lettre', () => {
+  assert.ok(!ecrireAdresse('https://exemple.test/', 'jeu', { ...TACHE, entree: 'audio', copie: 0 }).includes('entree'));
+  const url = ecrireAdresse('https://exemple.test/', 'jeu', { ...TACHE, entree: 'ecrite', copie: 3 });
+  assert.ok(url.includes('entree=ecrite&copie=3'));
+  const t = lireAdresse(hashDe(url)).tache;
+  assert.equal(t.entree, 'ecrite'); assert.equal(t.copie, 3);
+  // « toujours visible » (0) n'est pas écrit ; une valeur hors liste est ignorée
+  assert.ok(!ecrireAdresse('https://exemple.test/', 'jeu', { ...TACHE, entree: 'ecrite', copie: 0 }).includes('copie'));
+  const hors = lireAdresse('#/jeu?pack=x&entree=autre&copie=7').tache;
+  assert.equal(hors.entree, undefined); assert.equal(hors.copie, undefined);
 });

@@ -34,7 +34,7 @@ test('bonne réponse : juste, une ligne d\'essai complète', () => {
   assert.equal(etat.essais.length, 1);
   const l = etat.essais[0];
   assert.deepEqual({ ...l, positions: undefined, id: undefined }, {
-    session: etat.session, code: 'E07', pack: 'essai', carte: 'chat', mot: 'chat', modeMot: 'sans',
+    session: etat.session, code: 'E07', pack: 'essai', carte: 'chat', mot: 'chat', modeMot: 'sans', entree: 'audio',
     tentative: 1, juste: true, aide: 'aucune', positions: undefined, id: undefined, jeton: null, date: '2026-11-11T10:00:00.000Z'
   });
   assert.deepEqual(l.positions, [

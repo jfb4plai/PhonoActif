@@ -36,7 +36,7 @@ function positionsDe(etat) {
 function ligneEssai(etat, positions, juste) {
   const carte = carteCourante(etat);
   return {
-    id: etat.outils.nouvelId(), jeton: etat.jeton, ...(etat.cle ? { cle: etat.cle } : {}), session: etat.session, code: etat.code, pack: etat.pack, carte: carte.id, mot: carte.mot, modeMot: etat.reglages.modeMot,
+    id: etat.outils.nouvelId(), jeton: etat.jeton, ...(etat.cle ? { cle: etat.cle } : {}), session: etat.session, code: etat.code, pack: etat.pack, carte: carte.id, mot: carte.mot, modeMot: etat.reglages.modeMot, entree: etat.reglages.entree || 'audio',
     tentative: etat.tentative, juste, aide: etat.aide, positions, date: etat.outils.maintenant()
   };
 }

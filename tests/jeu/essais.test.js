@@ -73,13 +73,13 @@ test('exporterCsv : BOM, en-tête exact, une ligne par essai', () => {
   assert.ok(csv.startsWith('﻿'));
   const l = csv.slice(1).split('\r\n');
   assert.equal(l.length, 3);
-  assert.equal(l[0], 'date;code;pack;carte;mot;mode;tentative;juste;aide;positions;image');
-  assert.equal(l[1], '2026-11-11T10:00:00.000Z;E07;essai;chat;chat;sans;1;oui;aucune;ch=ch:ch:ok|a=a:a:ok|t=:t:ok;');
-  assert.equal(l[2], '2026-11-11T10:00:00.000Z;E07;essai;chat;chat;sans;2;non;aucune;ch=ch:ch:ok|a=a:o:ko|t=::ko;');
+  assert.equal(l[0], 'date;code;pack;carte;mot;mode;tentative;juste;aide;positions;image;entree');
+  assert.equal(l[1], '2026-11-11T10:00:00.000Z;E07;essai;chat;chat;sans;1;oui;aucune;ch=ch:ch:ok|a=a:a:ok|t=:t:ok;;audio');
+  assert.equal(l[2], '2026-11-11T10:00:00.000Z;E07;essai;chat;chat;sans;2;non;aucune;ch=ch:ch:ok|a=a:o:ko|t=::ko;;audio');
 });
 
 test('exporterCsv : liste vide, juste l\'en-tête', () => {
-  assert.equal(exporterCsv([]), '﻿date;code;pack;carte;mot;mode;tentative;juste;aide;positions;image');
+  assert.equal(exporterCsv([]), '﻿date;code;pack;carte;mot;mode;tentative;juste;aide;positions;image;entree');
 });
 
 test('résumé par liaison : premier coup, reprises et confusions', () => {
@@ -114,7 +114,8 @@ test('exporterJson : la clé personnelle de l’élève n’est jamais exportée
 
 test('exporterCsv : la colonne image reprend le champ de l’essai', () => {
   const l = exporterCsv([ligne({ image: 'vue' }), ligne({ image: 'non_vue' })]).slice(1).split('\r\n');
-  assert.ok(l[1].endsWith(';vue')); assert.ok(l[2].endsWith(';non_vue'));
+  assert.ok(l[1].endsWith(';vue;audio')); assert.ok(l[2].endsWith(';non_vue;audio'));
+  assert.ok(exporterCsv([ligne({ entree: 'ecrite' })]).endsWith(';ecrite')); // colonne entree : audio (défaut) ou ecrite
 });
 
 test('usageImage : par carte jouée, ouverte avant le premier essai, après une erreur, jamais ; « sans » et anciens essais ignorés', () => {

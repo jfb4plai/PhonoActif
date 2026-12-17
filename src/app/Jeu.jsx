@@ -4,7 +4,7 @@ import { urlConsigne, consignesActives, choisirVariante } from './consignes.js';
 import React, { useState, useEffect, useRef } from 'react';
 import { classeCube } from '../core/index.js';
 import { demarrerJeu, poser, retirer, vider, verifier, aider, suivant, sonsDuMot } from '../jeu/session.js';
-import { REGLAGES_PAR_DEFAUT, VALEURS_VITESSE } from './route.js';
+import { REGLAGES_PAR_DEFAUT, VALEURS_VITESSE, VALEURS_COPIE } from './route.js';
 import PausePalier, { MessageEleve } from './PausePalier.jsx';
 import { estFinDePalier, numeroDePalier } from '../core/paliers.js';
 import { continuerPalier, passerPalier, arreterApresPalier } from '../jeu/paliers.js';
@@ -38,12 +38,17 @@ function Commande({ icone, texte, label, epure, className = '', parle, ...reste 
 
 export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onFin, onAccueil, onSignalement }) {
   const lettres = estPackLettres(pack); // mode A : l'élève pose des lettres, l'app lit la chaîne posée
+  const ecrite = lettres && tache.entree === 'ecrite'; // entrée écrite (JF 2026-12-17) : image + mot visibles, l'élève copie ; chaque dépôt est lu comme un mot complet, le mot entier est dit à la fin
+  const copieSec = ecrite && VALEURS_COPIE.includes(tache.copie) ? tache.copie : 0; // secondes de visibilité du mot par lettre ; 0 = le mot reste visible
   const [etat, setEtat] = useState(() => demarrerJeu({
     pack: lettres ? packDeSession(pack) : pack, code, jeton: tache.jeton || null, cle: tache.cle || null, rng: deps.rng, maintenant: deps.maintenant,
-    reglages: { ...REGLAGES_PAR_DEFAUT, modeMot: tache.modeMot, habillage: tache.habillage, nbIntrus: tache.nbIntrus, exigerAccents: tache.exigerAccents, ...(lettres ? { construirePlateau: construirePlateauLettres, parLettres: true, digraphes: tache.digraphes || [] } : {}) }
+    reglages: { ...REGLAGES_PAR_DEFAUT, modeMot: tache.modeMot, habillage: tache.habillage, nbIntrus: tache.nbIntrus, exigerAccents: tache.exigerAccents, entree: ecrite ? 'ecrite' : 'audio', copie: copieSec, ...(lettres ? { construirePlateau: construirePlateauLettres, parLettres: true, digraphes: tache.digraphes || [] } : {}) }
   }));
   const [message, setMessage] = useState(null);
   const [imagesAbsentes, setImagesAbsentes] = useState({});
+  const [motVu, setMotVu] = useState(true); // entrée écrite : le mot modèle est-il affiché (copie différée : il se cache après `copieSec` s par lettre)
+  const [reVoir, setReVoir] = useState(0); // relance l'affichage du mot (« Revoir le mot »)
+  const revoirs = useRef(0); // nombre de « Revoir le mot » sur la carte courante, enregistré dans les essais (mesure d'usage, sans pénalité)
 
   const carte = etat.cartes[etat.index];
   const modeAvec = etat.reglages.modeMot === 'avec';
@@ -56,7 +61,14 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
   const [aEcoute, setAEcoute] = useState(false); // guidage par étapes : « Écouter » reste agrandi tant que l'élève n'a pas écouté le mot (remis à faux après une erreur)
   const [imageOuverte, setImageOuverte] = useState(false); // mesure d'usage : l'élève a ouvert l'image au moins une fois sur cette carte (reste vrai s'il la recache)
   const [imageVue, setImageVue] = useState(false); // mode A : l'image existe mais reste cachée tant que l'élève n'appuie pas sur « Voir l'image » (décision de JF 2026-11-14)
-  useEffect(() => { setSyllabeActive(null); setCesures(false); setImageVue(false); setImageOuverte(false); setAEcoute(false); }, [carte.id]);
+  useEffect(() => { setSyllabeActive(null); setCesures(false); setImageVue(false); setImageOuverte(false); setAEcoute(false); revoirs.current = 0; setReVoir(0); }, [carte.id]);
+  // Copie différée (hors corpus RISS pour la durée) : le mot reste visible copieSec secondes par lettre, puis se cache ; « Revoir le mot » le ré-affiche pour la même durée.
+  useEffect(() => {
+    setMotVu(true);
+    if (!ecrite || copieSec === 0) return undefined;
+    const minuterie = setTimeout(() => setMotVu(false), copieSec * 1000 * carte.cubes.length);
+    return () => clearTimeout(minuterie);
+  }, [carte.id, reVoir, ecrite, copieSec]); // eslint-disable-line react-hooks/exhaustive-deps
   const signalerSons = r => {
     const manquants = r && r.manquants ? r.manquants : [];
     manquants.forEach(id => onSignalement('son', id));
@@ -118,13 +130,13 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
     if (!enCours) return;
     const g = geste.current;
     // Silence de 1,5 s entre la consigne et le mot : sinon le mot semble faire partie de la phrase.
-    if (voix && etat.index === 0) jouerConsigne('debut').then(() => new Promise(r => setTimeout(r, 1500))).then(() => { if (epure && geste.current === g) jouerMot(carte); });
-    else if (epure) jouerMot(carte);
+    if (voix && etat.index === 0) jouerConsigne('debut').then(() => new Promise(r => setTimeout(r, 1500))).then(() => { if (epure && !ecrite && geste.current === g) jouerMot(carte); });
+    else if (epure && !ecrite) jouerMot(carte); // entrée écrite : le mot n'est jamais dit tout seul (décision de JF 2026-12-17)
   }, [carte.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const lettresPosees = e => [...e.poses.map(id => e.plateau.find(p => p.id === id).g).join('')];
   // Mode A : le suivi reste en graphèmes-sons (liaisons), calculé à partir des lettres posées.
   const enregistrer = (avant, apres) => apres.essais.slice(avant.essais.length).forEach(l => stockage.ajouter(
-    lettres ? { ...l, positions: positionsGraphemes(avant.cartes[avant.index], lettresPosees(avant), avant.reglages.exigerAccents), image: etatImage } : l));
+    lettres ? { ...l, positions: positionsGraphemes(avant.cartes[avant.index], lettresPosees(avant), avant.reglages.exigerAccents), image: etatImage, entree: ecrite ? 'ecrite' : 'audio', ...(ecrite ? { revoirs: revoirs.current } : {}) } : l));
 
   const surPiece = piece => {
     const apres = poser(etat, piece.id);
@@ -134,7 +146,9 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
     if (lettres) {
       // Mode A : lecture de ce qui est posé. Chaîne hors du mot (lettre en trop, ordre autre) : lecture en direct, non construite.
       const chaine = apres.poses.map(id => apres.plateau.find(x => x.id === id).g).join('');
-      jouerEtat(etatPourChaine(carte, chaine));
+      // Entrée écrite : états « lus comme un mot complet » ; une carte sans eux ne dit rien au dépôt (le mot entier est dit à la fin).
+      if (!ecrite) jouerEtat(etatPourChaine(carte, chaine));
+      else if (carte.etatsEcrit) jouerEtat(etatPourChaine({ etats: carte.etatsEcrit }, chaine));
     }
     // Mode graphèmes : aucun son au dépôt (les sons isolés enchaînés donnent « che-a »).
   };
@@ -144,7 +158,12 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
     geste.current++;
     setEtat(apres); setMessage({ type: resultat });
     if (resultat === 'faux') setAEcoute(false);
-    if (resultat === 'juste') jouerConsigne(varianteDe('juste'));
+    if (resultat === 'juste' && ecrite) {
+      // Entrée écrite : le mot est dit quand il est juste, puis la consigne (« Bravo ») ; sans fichier du mot, la consigne seule.
+      const fin = etatFinal(carte);
+      const dit = fin && fin.fichier && deps.jouerFichier ? Promise.resolve(deps.jouerFichier(urlFichier(base, pack, fin.fichier), ...optsVitesse)).then(signalerSons).catch(() => {}) : Promise.resolve();
+      dit.then(() => jouerConsigne(varianteDe('juste')));
+    } else if (resultat === 'juste') jouerConsigne(varianteDe('juste'));
     else if (resultat === 'faux') {
       // Après l'erreur : consigne (« Presque ! … »), pause, puis le mot est rejoué pour que l'élève compare. Un geste de l'élève entre-temps annule le rejeu.
       const g0 = geste.current;
@@ -174,11 +193,11 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
     if (apres.statut === 'fini') { jouerConsigne('fin'); onFin(apres); }
   };
 
-  const fichierImage = modeAvec ? carte.image_avec_mot : carte.image_sans_mot;
+  const fichierImage = modeAvec && !ecrite ? carte.image_avec_mot : carte.image_sans_mot; // entrée écrite : image sans mot, le mot s'affiche à part (il peut se cacher)
   const sansImage = !fichierImage; // pack sans image (mode A) : le mot s'affiche ou se dit, selon le réglage
   const urlImage = urlFichier(base, pack, String(fichierImage)); // sous-dossier images/ autorisé
   const imageDisponible = !sansImage && !imagesAbsentes[carte.id];
-  const imageCachee = lettres && imageDisponible && !imageVue && !(epure && etat.statut === 'juste'); // commandes épurées : l'image apparaît en récompense quand le mot est juste ; image non montrée : le fichier n'est pas chargé tant que le bouton n'est pas pressé
+  const imageCachee = lettres && imageDisponible && !ecrite && !imageVue && !(epure && etat.statut === 'juste'); // entrée écrite : l'image est toujours montrée avec le mot // commandes épurées : l'image apparaît en récompense quand le mot est juste ; image non montrée : le fichier n'est pas chargé tant que le bouton n'est pas pressé
   const imageAbsente = !imageDisponible || imageCachee;
   const etatImage = !(lettres && imageDisponible) ? 'sans' : imageOuverte ? 'vue' : 'non_vue'; // enregistré dans chaque essai (mesure d'usage de « Voir l'image »)
   const muets = lettres ? lettresMuettes(carte) : null; // mode lettres : quelle lettre est muette (t de chat)
@@ -194,7 +213,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
   const guide = suivantPret ? 'suivant'
     : !enCours ? null
       : toutesCases ? 'verifier'
-        : !aEcoute ? 'ecouter'
+        : (!aEcoute && !ecrite) ? 'ecouter'
           : (etat.tentative >= 3 && etat.aide === 'aucune' ? 'aide' : null);
   const g = nom => (guide === nom ? ' guide' : '');
   const retirerPossible = enCours && etat.poses.length > verrous; // les pièces verrouillées (cadenas) ne se retirent pas
@@ -203,7 +222,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
   const classeZone = etat.statut === 'juste' ? ` zone-juste fete-${feteDeCarte}` : (message && message.type === 'faux' ? ' zone-faux' : '');
   const quitter = () => { let ok = true; try { ok = window.confirm('Quitter la liste de mots ?'); } catch (e) { ok = true; } if (ok) onAccueil(); };
   const aideSyllabes = lettres && boutonSyllabesVisible(carte, tache.syllabes || 'toujours', etat);
-  const btnImage = lettres && imageDisponible && <Commande parle={parle} icone="oeil" texte={imageVue ? 'Cacher l’image' : 'Voir l’image'} epure={epure} aria-pressed={imageVue} onClick={() => { if (!imageVue) setImageOuverte(true); setImageVue(v => !v); }} />;
+  const btnImage = lettres && !ecrite && imageDisponible && <Commande parle={parle} icone="oeil" texte={imageVue ? 'Cacher l’image' : 'Voir l’image'} epure={epure} aria-pressed={imageVue} onClick={() => { if (!imageVue) setImageOuverte(true); setImageVue(v => !v); }} />;
   const btnPhrase = lettres && phraseDeCarte(carte) && <Commande parle={parle} icone="bulle" texte="Écouter une phrase" label="Écouter le mot dans une phrase" epure={epure} onClick={() => jouerPhrase(carte)} />;
   const btnSyllabes = aideSyllabes && <Commande parle={parle} icone="syllabes" texte="Écouter par syllabes" label="Écouter le mot par syllabes" epure={epure} onClick={() => jouerSyllabes(carte)} />;
 
@@ -249,11 +268,20 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
         : <p className="compteur">Carte {etat.index + 1} sur {etat.cartes.length}</p>}
       <div className="carte-jeu">
         {imageAbsente
-          ? (modeAvec ? <p className="image-absente mot-affiche">{carte.mot}</p> : <p className="image-absente">{sansImage || imageCachee ? (epure ? '' : 'Écouter le mot, puis le construire.') : 'Image absente'}</p>)
-          : <img src={urlImage} alt={modeAvec ? carte.mot : 'Image du mot à écrire'}
+          ? (modeAvec && !ecrite ? <p className="image-absente mot-affiche">{carte.mot}</p> : <p className="image-absente">{sansImage || imageCachee ? (epure || ecrite ? '' : 'Écouter le mot, puis le construire.') : 'Image absente'}</p>)
+          : <img src={urlImage} alt={ecrite ? 'Image du mot à copier' : modeAvec ? carte.mot : 'Image du mot à écrire'}
               onError={() => { setImagesAbsentes(m => ({ ...m, [carte.id]: true })); onSignalement('image', carte.id); }} />}
         {epure && <Commande parle={parle} icone="hautparleur" texte="Écouter" epure className={`principal ecouter-image${g('ecouter')}`} onClick={ecouter} />}
       </div>
+
+      {ecrite && (
+        <div className="modele-mot" role="group" aria-label="Mot à copier">
+          {motVu || !enCours
+            ? <p className="mot-modele" lang="fr">{carte.mot}</p>
+            : <p className="mot-modele cache">Le mot est caché.</p>}
+          {copieSec > 0 && enCours && <Commande parle={parle} icone="oeil" texte="Revoir le mot" epure={epure} onClick={() => { revoirs.current += 1; setReVoir(n => n + 1); }} />}
+        </div>
+      )}
 
       <div className={`zone${classeZone}`} role="group" aria-label="Mot à construire">
         {(() => {
@@ -343,6 +371,8 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
             {lettres && cesures && <button type="button" onClick={() => setCesures(false)}>Masquer les césures</button>}
             {sonAbsent && <span role="status" className="son-absent">Pas de son pour le moment.</span>}
           </div>
+
+          {ecrite && <p className="aide aide-prononciation">Entrée écrite : à chaque lettre posée, la voix lit les lettres posées comme un mot complet. Elle peut dire autre chose que le mot final (« mai » se dit « mè », comme dans « maison »). Le mot entier est dit quand il est juste. « Écouter », « par syllabes » et « une phrase » disent le vrai mot.</p>}
 
           {lettres && (tache.syllabes || 'toujours') !== 'non' && (
             aideSyllabes

@@ -3,6 +3,7 @@ import { codeValide } from './code.js';
 import Cadre from './Cadre.jsx';
 import ChoixNiveau, { ChoixQui } from './ChoixNiveau.jsx';
 import { niveauDe, optionVisible, listesDuNiveau, modeClasse } from './niveau.js';
+import { VALEURS_COPIE } from './route.js';
 
 const MESSAGES_TACHE = {
   inconnue: 'Cette tâche n’existe plus. Demander un nouveau lien à l’enseignant.',
@@ -126,7 +127,29 @@ export default function Accueil({
               </div>
               </fieldset>
             )}
-              {optionVisible(tache, 'mode') && (
+              {optionVisible(tache, 'entree') && (
+              <div className="plai-field">
+                <label className="plai-label" htmlFor="entree">Entrée première</label>
+                <select id="entree" className="plai-input" value={tache.entree === 'ecrite' ? 'ecrite' : 'audio'} onChange={e => onTache({ entree: e.target.value })}>
+                  <option value="audio">audio : le mot est dit, l’élève le construit</option>
+                  <option value="ecrite">écrite : l’élève voit l’image et le mot, et le copie</option>
+                </select>
+                <p className="aide">Audio : la voix dit le mot, l’élève le retrouve à l’oreille. Écrite : le mot reste affiché et l’élève le copie lettre par lettre ; la voix ne dit rien toute seule. Chaque lettre posée est lue comme un mot complet, sans tenir compte de la suite (« mai » se dit « mè » pour « maison ») ; le mot entier est dit quand il est juste. Les mots dont les sons des lettres ne mènent pas au mot final (comme « femme ») sont à écouter avant la séance.</p>
+              </div>
+              )}
+              {optionVisible(tache, 'copie') && tache.entree === 'ecrite' && (
+              <div className="plai-field">
+                <label className="plai-label" htmlFor="copie">Mot visible pendant la copie</label>
+                <select id="copie" className="plai-input" value={VALEURS_COPIE.includes(tache.copie) ? tache.copie : 0} onChange={e => onTache({ copie: Number(e.target.value) })}>
+                  <option value={0}>Toujours visible</option>
+                  <option value={5}>5 secondes par lettre</option>
+                  <option value={3}>3 secondes par lettre</option>
+                  <option value={2}>2 secondes par lettre</option>
+                </select>
+                <p className="aide">Toujours visible : l’élève copie avec le modèle sous les yeux. Avec une durée, le mot se cache après cette durée multipliée par le nombre de lettres (« maison » à 5 secondes : 30 secondes) et l’élève écrit de mémoire. Le bouton « Revoir le mot » le montre de nouveau, sans pénalité ; chaque usage est enregistré. Ces durées sont un choix de conception, pas une valeur issue de la recherche. Pour un élève lent ou en difficulté : « Toujours visible » ou la durée la plus longue.</p>
+              </div>
+              )}
+              {optionVisible(tache, 'mode') && tache.entree !== 'ecrite' && ( /* entrée écrite : l'image sans mot et le mot sont montrés à part, ce réglage n'agit pas */
               <div className="plai-field">
                 <label className="plai-label" htmlFor="mode">Cartes</label>
                 <select id="mode" className="plai-input" value={tache.modeMot} onChange={e => onTache({ modeMot: e.target.value })}>

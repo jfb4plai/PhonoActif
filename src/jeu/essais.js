@@ -48,11 +48,12 @@ export const exporterJson = lignes => JSON.stringify(lignes.map(({ cle, ...reste
 const champ = v => (/[;"\r\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 
 export function exporterCsv(lignes) {
-  const entete = 'date;code;pack;carte;mot;mode;tentative;juste;aide;positions;image';
+  const entete = 'date;code;pack;carte;mot;mode;tentative;juste;aide;positions;image;entree';
   const corps = lignes.map(l => [
     l.date, l.code, l.pack, l.carte, l.mot, l.modeMot, l.tentative, l.juste ? 'oui' : 'non', l.aide,
     l.positions.map(p => `${p.liaison}:${p.pose === null ? '' : p.pose}:${p.juste ? 'ok' : 'ko'}`).join('|'),
-    l.image || ''
+    l.image || '',
+    l.entree || 'audio'
   ].map(champ).join(';'));
   return '\uFEFF' + [entete, ...corps].join('\r\n');
 }

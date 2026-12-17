@@ -1,4 +1,4 @@
-import { etatsDuMot } from './etats.js';
+import { etatsDuMot, etatsEcritsDuMot } from './etats.js';
 import { composants } from './sons.js';
 import { ipaDeSons, ipaDeCubes } from './ipa.js';
 import { syllabesDeSons, cubesParSyllabe } from './syllabes.js';
@@ -89,6 +89,13 @@ export function construirePackLettres({ pack, lexique, corrections = null, inclu
       if (!distincts.has(fichier)) distincts.set(fichier, { ipa, vitesse, fichier });
       return { ipa, fichier: `audio/${fichier}.mp3`, ...(cubes !== undefined ? { cubes } : {}) };
     });
+    // Entrée écrite (JF 2026-12-17) : états lus comme des mots complets ; absent si un état n'a pas de son connu (l'option est alors indisponible pour ce mot).
+    const ecrit = etatsEcritsDeCarte(c.mot, lexique, corrections);
+    if (ecrit) {
+      carte.etatsEcrit = ecrit.etatsEcrit;
+      ecrit.fichiers.forEach(f => { if (!distincts.has(f.fichier)) distincts.set(f.fichier, f); });
+      if (ecrit.aVerifier) carte.ecritAVerifier = true;
+    }
     if (c.niveau) carte.niveau = c.niveau;
     if (c.image) { carte.image_sans_mot = c.image; carte.source = c.source; carte.licence = c.licence; }
     if (c.image_mot) carte.image_avec_mot = c.image_mot;
@@ -109,4 +116,21 @@ export function construirePackLettres({ pack, lexique, corrections = null, inclu
 export function packsVisibles(packs, empreinte) {
   const moi = typeof empreinte === 'string' ? empreinte : '';
   return (Array.isArray(packs) ? packs : []).filter(p => p && p.id && p.label && (p.visibilite !== 'prive' || (moi !== '' && p.proprietaire === moi)));
+}
+
+// États « entrée écrite » d'un mot : un par lettre, lus comme des mots complets (voir etatsEcritsDuMot). Rend null si un état a un son inconnu.
+// aVerifier : lecture par règles instable, ou lecture du mot entier qui diffère des règles (mot irrégulier : l'élève entend des sons qui ne mènent pas au mot final).
+export function etatsEcritsDeCarte(mot, lexique, corrections = null) {
+  const etats = etatsEcritsDuMot(mot, lexique, corrections ? { corrections } : {});
+  if (!etats.length || etats.some(e => e.cubes.some(x => x.son === null))) return null;
+  const fichiers = [];
+  const etatsEcrit = etats.map(e => {
+    const sons = e.cubes.flatMap(x => composants(x.son));
+    const ipa = ipaDeCubes(e.cubes, sons);
+    const vitesse = sons.length > 1 ? -30 : 0;
+    const fichier = ipa ? nomFichierAudio(ipa, vitesse) : null;
+    if (fichier) fichiers.push({ ipa, vitesse, fichier });
+    return { lettres: e.lettres, fichier: fichier ? `audio/${fichier}.mp3` : null };
+  });
+  return { etatsEcrit, fichiers, aVerifier: etats.some(e => e.aVerifier || e.ecartAvecRegles) };
 }

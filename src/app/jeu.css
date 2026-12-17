@@ -22,13 +22,17 @@ body { font-family: Arial, Helvetica, sans-serif; font-size: 18px; }
 .carte-jeu img { max-height: 220px; max-width: 100%; border-radius: var(--rayon-carte); }
 .image-absente { font-size: 18px; margin: 0; }
 .mot-affiche { font-size: 36px; font-weight: bold; }
+/* Entrée écrite : le mot à copier, sous l'image ; caché (copie différée), un texte le dit, sans animation ni compte à rebours. */
+.modele-mot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 8px 0; }
+.mot-modele { font-size: 40px; font-weight: bold; margin: 0; letter-spacing: 0.04em; }
+.mot-modele.cache { font-size: 18px; font-weight: normal; letter-spacing: 0; }
 
 .zone { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-height: 72px; margin: 12px 0; padding: 12px; border: 3px dashed var(--zone); border-radius: var(--rayon); background: var(--fond-zone); }
 .zone .vide { display: inline-block; min-width: 72px; height: 72px; border: 2px dashed var(--zone); border-radius: var(--rayon-cube); opacity: 0.6; }
 .plateau { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; min-height: 72px; }
 
 .cube { min-width: 72px; height: 72px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; font-family: Arial, Helvetica, sans-serif; font-size: 34px; font-weight: bold; border: var(--bord-cube); border-radius: var(--rayon-cube); box-shadow: var(--ombre-cube); color: var(--texte-cube); cursor: pointer; }
-.jeu-maj .cube, .jeu-maj .mot-affiche, .jeu-maj strong { text-transform: uppercase; } /* réglage « casse=majuscules » : affichage seulement */
+.jeu-maj .cube, .jeu-maj .mot-affiche, .jeu-maj .mot-modele, .jeu-maj strong { text-transform: uppercase; } /* réglage « casse=majuscules » : affichage seulement */
 .cube.v { background: var(--v); }
 .cube.c { background: var(--c); }
 .cube.m { background: var(--m); }

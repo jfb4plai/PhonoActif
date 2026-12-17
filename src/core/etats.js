@@ -51,3 +51,21 @@ export function etatsDuMot(mot, lexique, options = {}) {
   }
   return etats;
 }
+
+/* Entrée écrite (JF, 2026-12-17) : l'élève copie un mot qu'il voit ; chaque dépôt est lu comme si la chaîne posée était un mot COMPLET,
+   sans tenir compte de la lettre suivante (« mai » et « mais » se disent /mɛ/, « maiso » /mɛzo/). Lecture par règles (lireRegles) pour tous les
+   états sauf le dernier : le mot entier garde sa vraie lecture (ManuLemme et corrections), car il est dit quand le mot est juste.
+   Même forme que etatsDuMot. aVerifier : un choix de règle instable (e interne, -ent final) dans un état intermédiaire ; au dernier état, aVerifier
+   et ecartAvecRegles viennent de etatsDuMot (mot irrégulier : les sons des lettres seules ne mènent pas au mot final). */
+export function etatsEcritsDuMot(mot, lexique, options = {}) {
+  const lettres = normaliserChaine(mot);
+  if (!lettres) return [];
+  const mixtes = etatsDuMot(mot, lexique, options);
+  const dernier = mixtes[mixtes.length - 1];
+  return [...lettres].map((_, k) => {
+    if (k === lettres.length - 1) return { ...dernier, cubes: dernier.cubes.map(c => ({ ...c })) };
+    const posees = lettres.slice(0, k + 1);
+    const cubes = lireRegles(posees);
+    return { lettres: posees, cubes, source: 'regles', aVerifier: cubes.some(c => c.ambigu === true), ecartAvecRegles: false };
+  });
+}

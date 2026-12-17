@@ -452,3 +452,75 @@ describe('Mode A : réglage « casse » (majuscules en maternelle)', () => {
     expect(document.querySelector('main.jeu').className).not.toContain('jeu-maj');
   });
 });
+
+// Entrée écrite (JF 2026-12-17) : image + mot affichés, chaque dépôt lu comme un mot complet, mot entier dit à la fin, rien de dit tout seul.
+const MANIFEST_ECRIT = {
+  ...MANIFEST,
+  cartes: [{
+    ...MANIFEST.cartes[0],
+    etatsEcrit: [
+      { lettres: 'c', fichier: 'audio/e-c.mp3' }, { lettres: 'ch', fichier: 'audio/e-ch.mp3' },
+      { lettres: 'cha', fichier: 'audio/e-cha.mp3' }, { lettres: 'chat', fichier: 'audio/chat.mp3' }
+    ]
+  }, MANIFEST.cartes[1]]
+};
+
+describe('Entrée écrite', () => {
+  it('le mot est affiché, la lecture ne part pas à l\'arrivée de la carte, chaque dépôt joue l\'état « mot complet »', async () => {
+    const { user, jouerFichier } = monter(MANIFEST_ECRIT, '&entree=ecrite&commandes=epure');
+    await commencer(user);
+    expect(screen.getByRole('group', { name: 'Mot à copier' })).toHaveTextContent('chat');
+    const sons = () => jouerFichier.mock.calls.map(c => c[0]).filter(u => u.startsWith('/packs/')); // la consigne vocale de départ n'est pas le mot
+    expect(sons()).toEqual([]);
+    await lettre(user, 'c'); await lettre(user, 'h');
+    expect(sons()).toEqual(['/packs/essai-a/audio/e-c.mp3', '/packs/essai-a/audio/e-ch.mp3']);
+  });
+
+  it('« Écouter » dit le mot entier, à la demande seulement', async () => {
+    const { user, jouerFichier } = monter(MANIFEST_ECRIT, '&entree=ecrite');
+    await commencer(user);
+    await user.click(screen.getByRole('button', { name: 'Écouter' }));
+    expect(jouerFichier).toHaveBeenLastCalledWith('/packs/essai-a/audio/chat.mp3');
+  });
+
+  it('carte sans états « écrite » : aucun son au dépôt, ni message d\'erreur', async () => {
+    const { user, jouerFichier } = monter(MANIFEST, '&entree=ecrite');
+    await commencer(user);
+    await lettre(user, 'c');
+    expect(jouerFichier.mock.calls.map(c => c[0]).filter(u => u.startsWith('/packs/'))).toEqual([]);
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('mot juste : le mot entier est dit', async () => {
+    const { user, jouerFichier, stockage } = monter(MANIFEST_ECRIT, '&entree=ecrite');
+    await commencer(user);
+    await lettre(user, 'c'); await lettre(user, 'h'); await lettre(user, 'a'); await lettre(user, 't');
+    jouerFichier.mockClear();
+    await user.click(screen.getByRole('button', { name: 'Vérifier' }));
+    expect(jouerFichier.mock.calls[0][0]).toBe('/packs/essai-a/audio/chat.mp3');
+    expect(stockage.lire().at(-1)).toMatchObject({ juste: true, entree: 'ecrite' });
+  });
+
+  it('durée choisie : le mot se cache, « Revoir le mot » le montre de nouveau et se compte', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const { user, stockage } = monter(MANIFEST_ECRIT, '&entree=ecrite&copie=2');
+      await commencer(user);
+      expect(screen.getByRole('group', { name: 'Mot à copier' })).toHaveTextContent('chat');
+      await vi.advanceTimersByTimeAsync(2 * 1000 * 3 + 100); // 2 s x 3 cubes (ch, a, t sont 4 lettres : voir carteDeSession)
+      await vi.advanceTimersByTimeAsync(2 * 1000 + 100);
+      expect(screen.getByRole('group', { name: 'Mot à copier' })).toHaveTextContent('Le mot est caché.');
+      await user.click(screen.getByRole('button', { name: 'Revoir le mot' }));
+      expect(screen.getByRole('group', { name: 'Mot à copier' })).toHaveTextContent('chat');
+      await lettre(user, 'c'); await lettre(user, 'h'); await lettre(user, 'a'); await lettre(user, 't');
+      await user.click(screen.getByRole('button', { name: 'Vérifier' }));
+      expect(stockage.lire().at(-1)).toMatchObject({ entree: 'ecrite', revoirs: 1 });
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('entrée audio (défaut) : pas de mot affiché', async () => {
+    const { user } = monter();
+    await commencer(user);
+    expect(screen.queryByRole('group', { name: 'Mot à copier' })).toBeNull();
+  });
+});

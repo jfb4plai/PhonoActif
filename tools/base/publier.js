@@ -8,7 +8,7 @@ import { composants } from '../../src/core/sons.js';
 import { SON_VERS_IPA } from '../../src/core/ipa.js';
 
 const fichiersDe = f => [f.image_sans_mot, f.image_avec_mot, f.phraseAudio, f.audio_mot,
-  ...(f.etats || []).map(e => e.fichier), ...(f.syllabes || []).map(s => s.fichier)].filter(Boolean);
+  ...(f.etats || []).map(e => e.fichier), ...(f.etatsEcrit || []).map(e => e.fichier), ...(f.syllabes || []).map(s => s.fichier)].filter(Boolean);
 
 // Un mot sans `syllabes` dans le manifeste est un monosyllabe (constat du 2026-11-14 sur p1-100 : les 27 mots à `syllabes` ont 2 syllabes ou plus).
 export const entreeCatalogue = f => ({

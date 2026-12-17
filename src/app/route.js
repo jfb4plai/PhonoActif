@@ -1,8 +1,12 @@
 /* Adresses des tâches et des cartes : un lien ou un QR ouvre un pack avec ses réglages (#/jeu?...) ou une seule carte
    (#/carte/<pack>/<id>?...), sans compte. Les valeurs hors liste sont ignorées champ par champ, jamais corrigées. */
 
-export const REGLAGES_PAR_DEFAUT = { modeMot: 'sans', habillage: 'album', nbIntrus: 3, exigerAccents: false, essaisMax: 3, syllabes: 'toujours', vitesse: 100, vitesseVerrou: false, muet: 'origine', digraphes: [2, 3, 4] }; // blocs : tous par défaut (P1, décision de JF 2026-11-21) ; aucun niveau P2+ n'existe encore dans les packs
+export const REGLAGES_PAR_DEFAUT = { modeMot: 'sans', habillage: 'album', nbIntrus: 3, exigerAccents: false, essaisMax: 3, syllabes: 'toujours', vitesse: 100, vitesseVerrou: false, entree: 'audio', copie: 0, muet: 'origine', digraphes: [2, 3, 4] }; // blocs : tous par défaut (P1, décision de JF 2026-11-21) ; aucun niveau P2+ n'existe encore dans les packs
 export const VALEURS_SYLLABES = ['non', 'toujours', 'aide'];
+// Entrée première (JF 2026-12-17) : « audio » = le mot est dit, l'élève le construit (défaut, absent de l'adresse) ; « ecrite » = l'élève voit l'image et le mot et le copie ; chaque dépôt est lu comme un mot complet, le mot entier est dit à la fin.
+export const VALEURS_ENTREE = ['audio', 'ecrite'];
+// Entrée écrite : secondes de visibilité du mot par lettre (copie différée). 0 = le mot reste visible (défaut, absent de l'adresse). Valeurs de conception, hors corpus RISS.
+export const VALEURS_COPIE = [0, 5, 3, 2];
 // Lettre muette grisée dès le plateau (origine, comportement historique) ou seulement une fois posée (depot).
 export const VALEURS_MUET = ['origine', 'depot'];
 // Casse des lettres affichées (pièces, mot révélé, indice) : « minuscules » = défaut (absent de l'adresse) ; « majuscules » = affichage seulement, les audios ne changent pas. Demande de Virginie, maternelle (2026-11-20).
@@ -36,6 +40,10 @@ function tacheDepuisRequete(requete) {
   if (habillage === 'album' || habillage === 'sobre') tache.habillage = habillage;
   const intrus = p.get('intrus');
   if (intrus !== null && /^\d$/.test(intrus) && Number(intrus) <= 5) tache.nbIntrus = Number(intrus);
+  const entree = p.get('entree');
+  if (VALEURS_ENTREE.includes(entree)) tache.entree = entree;
+  const copie = Number(p.get('copie'));
+  if (p.get('copie') !== null && VALEURS_COPIE.includes(copie)) tache.copie = copie;
   const syllabes = p.get('syllabes');
   if (VALEURS_SYLLABES.includes(syllabes)) tache.syllabes = syllabes;
   // Blocs de lettres (ch, ou, eau, ouil…) : longueurs 2, 3, 4 séparées par un tiret (digraphes=2-3) ; « 0 » ou absent = aucun bloc.
@@ -107,6 +115,7 @@ export function ecrireAdresse(base, ecran, tache, carte) {
   const reglages = [`mode=${e(tache.modeMot)}`, `habillage=${e(tache.habillage)}`, `intrus=${e(tache.nbIntrus)}`, `accents=${tache.exigerAccents ? 1 : 0}`, `syllabes=${e(tache.syllabes || REGLAGES_PAR_DEFAUT.syllabes)}`,
     `vitesse=${e(tache.vitesse || REGLAGES_PAR_DEFAUT.vitesse)}`, `verrou=${tache.vitesseVerrou ? 1 : 0}`];
   if (Array.isArray(tache.digraphes) && tache.digraphes.join('-') !== REGLAGES_PAR_DEFAUT.digraphes.join('-')) reglages.push(`digraphes=${tache.digraphes.length > 0 ? tache.digraphes.join('-') : '0'}`); // « 0 » = aucun bloc
+  if (tache.entree === 'ecrite') reglages.push('entree=ecrite', ...(VALEURS_COPIE.includes(tache.copie) && tache.copie > 0 ? [`copie=${tache.copie}`] : [])); // « audio » = défaut, absent de l'adresse
   if (tache.muet === 'depot') reglages.push('muet=depot'); // « origine » = défaut, absent de l'adresse
   if (tache.niveau === 'maternelle') reglages.push('niveau=maternelle', `classe=${tache.classe === false ? 0 : 1}`); // « primaire » = défaut, absent de l'adresse ; en maternelle le mode classe vaut 1 par défaut, toujours écrit pour que le lien ne dépende pas d'un défaut
   if (tache.niveau === 'maternelle' && Number.isInteger(tache.graine)) reglages.push(`graine=${tache.graine}`);
