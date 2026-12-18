@@ -19,7 +19,8 @@ export const entreeCatalogue = f => ({
   sons: f.cubes.flatMap(c => composants(c.son)),
   image: !!(f.image_sans_mot || f.image_avec_mot), phrase: !!f.phrase, syllabes: !!(f.syllabes && f.syllabes.length),
   audio: (f.etats && f.etats.length ? f.etats[f.etats.length - 1].fichier : '') || '',
-  packs: f.origine || []
+  packs: f.origine || [],
+  ecrit: !!(f.etatsEcrit && f.etatsEcrit.length), ecritAVerifier: f.ecritAVerifier === true // entrée écrite : la fiche a-t-elle ses états de lecture, et sont-ils à vérifier ?
 });
 
 export async function publier({ racine, base = path.join(racine, 'data', 'base'), sortie = path.join(racine, 'public', 'mots') }) {

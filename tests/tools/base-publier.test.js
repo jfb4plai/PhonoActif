@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { publier } from '../../tools/base/publier.js';
+import { publier, entreeCatalogue } from '../../tools/base/publier.js';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const lire = async f => JSON.parse(await readFile(f, 'utf8'));
@@ -26,6 +26,14 @@ test('publier : seules les fiches au statut « valide » sont servies, avec leur
   await assert.rejects(access(path.join(sortie, 'audio', 'cd.mp3')));
 });
 
+test('catalogue : « ecrit » = la fiche a des états de lecture écrite ; « ecritAVerifier » suit le drapeau de la fiche', () => {
+  const f = plus => ({ id: 'ab', mot: 'ab', cubes: [{ g: 'a', son: 'a' }], etats: [{ fichier: 'audio/ab.mp3' }], ...plus });
+  assert.deepEqual([entreeCatalogue(f({})).ecrit, entreeCatalogue(f({})).ecritAVerifier], [false, false]);
+  assert.deepEqual([entreeCatalogue(f({ etatsEcrit: [] })).ecrit, entreeCatalogue(f({ etatsEcrit: [] })).ecritAVerifier], [false, false]);
+  const e = entreeCatalogue(f({ etatsEcrit: [{ lettres: 'a', fichier: 'audio/a.mp3' }], ecritAVerifier: true }));
+  assert.deepEqual([e.ecrit, e.ecritAVerifier], [true, true]);
+});
+
 test('publier sur la vraie base : au moins 156 mots triés, fiches < 600 Ko, tout fichier cité présent, modèle p1-100 de 101 mots', async () => {
   const sortie = await mkdtemp(path.join(tmpdir(), 'phono-mots-'));
   const r = await publier({ racine: RACINE, sortie });
@@ -33,7 +41,7 @@ test('publier sur la vraie base : au moins 156 mots triés, fiches < 600 Ko, tou
   const catalogue = await lire(path.join(sortie, 'catalogue.json'));
   assert.deepEqual(catalogue.map(c => c.mot), [...catalogue.map(c => c.mot)].sort((a, b) => a.localeCompare(b, 'fr')));
   const chat = catalogue.find(c => c.id === 'chat');
-  assert.deepEqual({ ...chat, packs: undefined }, { id: 'chat', mot: 'chat', ipa: 'ʃa', nbSyllabes: 1, cubes: ['ch', 'a', 't'], sons: ['ch', 'a'], image: true, phrase: true, syllabes: true, audio: chat.audio, packs: undefined });
+  assert.deepEqual({ ...chat, packs: undefined }, { id: 'chat', mot: 'chat', ipa: 'ʃa', nbSyllabes: 1, cubes: ['ch', 'a', 't'], sons: ['ch', 'a'], image: true, phrase: true, syllabes: true, audio: chat.audio, packs: undefined, ecrit: false, ecritAVerifier: false });
   assert.match(chat.audio, /^audio\/.+\.mp3$/); // fichier du mot entier (dernier état), pour le bouton « Écouter » du catalogue
   assert.ok((await stat(path.join(sortie, 'fiches.json'))).size < 600 * 1024);
   const fiches = await lire(path.join(sortie, 'fiches.json'));
