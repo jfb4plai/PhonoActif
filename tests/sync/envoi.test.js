@@ -37,6 +37,22 @@ test('chargerTache : adresse, en-têtes et corps exacts, réponse en camelCase',
   assert.deepEqual(a.corps, { p_token: TOKEN });
 });
 
+test('chargerTache : stats_anonymes vrai donne statsAnonymes ; absent ou autre valeur : champ absent (serveur sans la migration)', async () => {
+  const base = { pack: 'demo', mode_mot: 'avec', habillage: 'sobre', nb_intrus: 2, exiger_accents: true };
+  assert.equal((await chargerTache(TOKEN, supa(() => ({ status: 200, corps: { ...base, stats_anonymes: true } })))).statsAnonymes, true);
+  for (const v of [false, 'true', 1, undefined]) assert.ok(!('statsAnonymes' in await chargerTache(TOKEN, supa(() => ({ status: 200, corps: { ...base, stats_anonymes: v } })))));
+});
+
+test('chargerTache : entrée écrite et durée de copie ; absent, inconnu ou durée invalide : champs absents', async () => {
+  const base = { pack: 'demo', mode_mot: 'avec', habillage: 'sobre', nb_intrus: 2, exiger_accents: true };
+  const lire = corps => chargerTache(TOKEN, supa(() => ({ status: 200, corps: { ...base, ...corps } })));
+  const e = await lire({ entree: 'ecrite', copie: 3 });
+  assert.deepEqual([e.entree, e.copie], ['ecrite', 3]);
+  const sans = await lire({ entree: 'ecrite', copie: 4 });
+  assert.deepEqual([sans.entree, sans.copie], ['ecrite', 0]);
+  for (const c of [{}, { entree: 'audio', copie: 3 }, { entree: 'x' }]) { const t = await lire(c); assert.ok(!('entree' in t) && !('copie' in t)); }
+});
+
 test('chargerTache : les mots de la tâche (identifiants texte seulement) sont lus ; absents → liste vide', async () => {
   const corps = mots => ({ pack: 'S3', mode_mot: 'sans', habillage: 'album', nb_intrus: 3, exiger_accents: false, mots });
   assert.deepEqual((await chargerTache(TOKEN, supa(() => ({ status: 200, corps: corps(['chat', 'lune', 3, null]) })))).mots, ['chat', 'lune']);

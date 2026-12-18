@@ -91,6 +91,23 @@ describe('pages du site', () => {
     expect(screen.getByText(/purge annuelle est prévue/)).toBeInTheDocument();
   });
 
+  it('données : statistiques anonymes (option de classe, désactivée par défaut, sans identifiant) et mesure de visites', () => {
+    monter('#/donnees');
+    expect(screen.getByRole('heading', { level: 2, name: 'Statistiques anonymes (facultatif)' })).toBeInTheDocument();
+    expect(screen.getByText(/désactivées par défaut/)).toBeInTheDocument();
+    expect(screen.getByText(/choisies par l’enseignant responsable de la classe/)).toBeInTheDocument();
+    expect(screen.getByText(/lien rapide n’envoie rien/)).toBeInTheDocument();
+    expect(screen.getByText(/ne peut plus être retiré/)).toBeInTheDocument();
+    expect(screen.getByText(/aucune mesure de visites/)).toBeInTheDocument();
+  });
+
+  it('mode d’emploi, étape 4 : l’entrée dans le mot (entendre ou copier) et la durée de visibilité sont expliquées', () => {
+    monter('#/mode-d-emploi');
+    expect(screen.getByText(/Entrée dans le mot/)).toBeInTheDocument();
+    expect(screen.getByText(/Je copie le mot/)).toBeInTheDocument();
+    expect(screen.getByText(/hors corpus RISS/)).toBeInTheDocument();
+  });
+
   it('un clic sur un lien du site change de page sans recharger (hashchange)', async () => {
     window.location.hash = '#/';
     render(<App deps={{ base: '/', supabase: null, fetch: async () => ({ ok: true, json: async () => [] }) }} />);

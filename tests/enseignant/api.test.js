@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   genererJeton, genererCodes, prochainDebut, creerCodesAuto, listerTaches, resumeTache, decouperCodes, lienDeTache, qrDeLien, creerClasse, lister, ajouterEleves, creerTache, revoquerTache,
-  resultats, inviter, supprimerEleve, supprimerClasse, lienEleve, liensEleves, genererCle, nouvelleCleEleve
+  resultats, inviter, supprimerEleve, supprimerClasse, lienEleve, liensEleves, genererCle, nouvelleCleEleve, changerStatsClasse, NIVEAUX_CLASSE
 } from '../../src/enseignant/api.js';
 import { fauxClient } from './fauxClient.js';
 
@@ -64,6 +64,31 @@ test('creerClasse : nom valide, créateur inscrit ; nom vide ou trop long refus�
   assert.equal(c.tables.phono_classes[0].created_by, MASTER);
   await assert.rejects(creerClasse(c, '  ', MASTER), /nom/);
   await assert.rejects(creerClasse(c, 'x'.repeat(61), MASTER), /nom/);
+});
+
+test('lister : réglage des statistiques anonymes lu quand les colonnes existent, absent sinon', async () => {
+  const c = fauxClient({ tables: {
+    phono_classes: [{ id: 'c1', name: '3P A', stats_anonymes: true, niveau_classe: 'p2' }, { id: 'c2', name: '5P B', stats_anonymes: false, niveau_classe: null }],
+    phono_class_members: [{ class_id: 'c1', user_id: MASTER, role: 'master' }, { class_id: 'c2', user_id: MASTER, role: 'master' }]
+  } });
+  assert.deepEqual(await lister(c, MASTER), [{ id: 'c1', name: '3P A', role: 'master', statsAnonymes: true, niveauClasse: 'p2' }, { id: 'c2', name: '5P B', role: 'master', statsAnonymes: false, niveauClasse: null }]);
+});
+
+test('NIVEAUX_CLASSE : les neuf valeurs, avec libellés', () => {
+  assert.deepEqual(NIVEAUX_CLASSE.map(n => n[0]), ['m1-m2', 'm3', 'p1', 'p2', 'p3', 'p4', 'p5-p6', 'specialise', 'autre']);
+  assert.ok(NIVEAUX_CLASSE.every(n => typeof n[1] === 'string' && n[1].length > 0));
+});
+
+test('changerStatsClasse : enregistre réglage et niveau ; activer sans niveau valide est refusé ; désactiver ne l’exige pas', async () => {
+  const c = fauxClient({ tables: { phono_classes: [{ id: 'c1', name: '3P A' }] } });
+  await changerStatsClasse(c, 'c1', { actif: true, niveau: 'p2' });
+  assert.deepEqual([c.tables.phono_classes[0].stats_anonymes, c.tables.phono_classes[0].niveau_classe], [true, 'p2']);
+  await assert.rejects(changerStatsClasse(c, 'c1', { actif: true, niveau: '' }), /niveau/);
+  await assert.rejects(changerStatsClasse(c, 'c1', { actif: true, niveau: 'cm2' }), /niveau/);
+  await changerStatsClasse(c, 'c1', { actif: false, niveau: 'p2' });
+  assert.equal(c.tables.phono_classes[0].stats_anonymes, false);
+  await changerStatsClasse(c, 'c1', { actif: false, niveau: '' });
+  assert.equal(c.tables.phono_classes[0].niveau_classe, null);
 });
 
 test('lister : mes classes avec mon rôle, sans les adhésions des autres', async () => {

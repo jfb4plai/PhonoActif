@@ -15,6 +15,9 @@ const CLE = '0123456789abcdef0123';
 const PERSO = `#/jeu?t=${TOKEN}&e=E07&k=${CLE}`; // lien personnel d'un élève : code et clé dans l'adresse
 const lex = creerLexique(fixture);
 const MANIFEST = preparerPack({ nom: 'essai', mots: ['chat'], source: 's', licence: 'l', lexique: lex }).manifest;
+// Pack « lettres » minimal (mode A, entrée écrite) : chat = c, h, a, t ; graphèmes finaux ch, a, t.
+const LETTRES = { nom: 'essai-a', mode: 'lettres', cartes: [{ id: 'chat', mot: 'chat', lettres: ['c', 'h', 'a', 't'], cubes: [{ g: 'ch', son: 'ch' }, { g: 'a', son: 'a' }, { g: 't', son: '' }],
+  etats: ['c', 'ch', 'cha', 'chat'].map(l => ({ lettres: l, fichier: `audio/${l}.mp3` })) }] };
 const graine = (g = 1) => () => (g = (g * 16807) % 2147483647) / 2147483647;
 const TACHE = { pack: 'essai', mode_mot: 'avec', habillage: 'sobre', nb_intrus: 2, exiger_accents: false };
 
@@ -34,10 +37,10 @@ function fauxSupabase({ tache = reponse(200, TACHE), envoi } = {}) {
   return { appels, config: { url: 'https://x.supabase.co', anonKey: 'cle', fetch } };
 }
 
-function monter({ hash = PERSO, supa = fauxSupabase(), stockage = stockageMemoire(), envoyes } = {}) {
+function monter({ hash = PERSO, supa = fauxSupabase(), stockage = stockageMemoire(), envoyes, manifeste = MANIFEST } = {}) {
   const user = userEvent.setup();
   const deps = {
-    fetch: async () => ({ ok: true, json: async () => MANIFEST }), stockage, supabase: supa.config, stockageEnvoyes: envoyes || stockageEnvoyes({ storage: undefined }),
+    fetch: async () => ({ ok: true, json: async () => manifeste }), stockage, supabase: supa.config, stockageEnvoyes: envoyes || stockageEnvoyes({ storage: undefined }),
     jouerSons: vi.fn(async () => ({ manquants: [] })), rng: graine(5), maintenant: () => '2026-11-11T10:00:00.000Z', hash, base: '/'
   };
   return { user, stockage, supa, ...render(<App deps={deps} />) };
@@ -113,6 +116,81 @@ describe('tâche en ligne', () => {
     expect(c.p_lignes[0]).toMatchObject({ carte: 'chat', mot: 'chat', juste: true, tentative: 1, aide: 'aucune' });
     expect(c.p_lignes[0].code).toBeUndefined();
     expect(c.p_lignes[0].jeton).toBeUndefined();
+  });
+
+  const envoiStats = (corps) => (corps.p_evenements ? reponse(200, { recus: corps.p_evenements.length }) : reponse(200, { recus: corps.p_lignes.length, ignores: 0 }));
+  const appelsStats = supa => supa.config.fetch.mock.calls.filter(([u]) => u.endsWith('/phono_envoyer_stats')).map(([, init]) => JSON.parse(init.body));
+
+  it('statistiques anonymes activées par la classe : un envoi séparé, sans code ni clé, une seule fois', async () => {
+    const supa = fauxSupabase({ tache: reponse(200, { ...TACHE, stats_anonymes: true }), envoi: envoiStats });
+    const { user } = monter({ supa });
+    await jouerChat(user);
+    await user.click(screen.getByRole('button', { name: 'Envoyer mes résultats' }));
+    await screen.findByText('Résultats envoyés');
+    await waitFor(() => expect(appelsStats(supa)).toHaveLength(1));
+    const c = appelsStats(supa)[0];
+    expect(Object.keys(c).sort()).toEqual(['p_evenements', 'p_token']);
+    expect(c.p_token).toBe(TOKEN);
+    expect(c.p_evenements).toEqual([{ mot: 'chat', entree: 'audio', vitesse: 100, syllabes: 'toujours', tentative: 1, juste: true, aide: 'aucune', erreur: null }]);
+    expect(JSON.stringify(c)).not.toMatch(/E07|0123456789abcdef0123/);
+    await user.click(screen.getByRole('button', { name: 'Envoyer mes résultats' }));
+    expect(appelsStats(supa)).toHaveLength(1); // déjà traité : ne repart pas
+  });
+
+  const LIEN_LETTRES = `${PERSO}&digraphes=0`;
+  const commencerLettres = async (user, supa) => {
+    const monte = monter({ supa, hash: LIEN_LETTRES, manifeste: LETTRES });
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer' })).toBeEnabled());
+    await user.click(screen.getByRole('button', { name: 'Commencer' }));
+    return monte;
+  };
+
+  it('tâche écrite : le mot modèle est affiché, la durée de copie vient du serveur', async () => {
+    const supa = fauxSupabase({ tache: reponse(200, { ...TACHE, nb_intrus: 0, entree: 'ecrite', copie: 0 }) });
+    const user = userEvent.setup();
+    await commencerLettres(user, supa);
+    expect(await screen.findByRole('group', { name: 'Mot à copier' })).toBeInTheDocument();
+  });
+
+  it('adresse forgée : « &entree=ecrite » ajouté à un lien de tâche que le serveur dit audio reste en audio', async () => {
+    const supa = fauxSupabase({ tache: reponse(200, { ...TACHE, nb_intrus: 0 }) });
+    const user = userEvent.setup();
+    const m = monter({ supa, hash: `${LIEN_LETTRES}&entree=ecrite&copie=3`, manifeste: LETTRES });
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer' })).toBeEnabled());
+    await m.user.click(screen.getByRole('button', { name: 'Commencer' }));
+    await screen.findByRole('group', { name: 'Mot à construire' });
+    expect(screen.queryByRole('group', { name: 'Mot à copier' })).toBeNull();
+    expect(user).toBeTruthy();
+  });
+
+  it('statistiques d\'une tâche écrite : entrée « ecrite » dans les événements', async () => {
+    const supa = fauxSupabase({ tache: reponse(200, { ...TACHE, nb_intrus: 0, entree: 'ecrite', copie: 0, stats_anonymes: true }), envoi: envoiStats });
+    const user = userEvent.setup();
+    await commencerLettres(user, supa);
+    await screen.findByRole('group', { name: 'Mot à copier' });
+    for (const l of ['c', 'h', 'a', 't']) await user.click(screen.getByRole('button', { name: l }));
+    await user.click(screen.getByRole('button', { name: 'Vérifier' }));
+    await user.click(screen.getByRole('button', { name: 'Suivant' }));
+    await user.click(await screen.findByRole('button', { name: 'Envoyer mes résultats' }));
+    await waitFor(() => expect(appelsStats(supa)).toHaveLength(1));
+    expect(appelsStats(supa)[0].p_evenements[0].entree).toBe('ecrite');
+  });
+
+  it('classe sans l\'option : aucun envoi de statistiques', async () => {
+    const supa = fauxSupabase({ envoi: envoiStats });
+    const { user } = monter({ supa });
+    await jouerChat(user);
+    await user.click(screen.getByRole('button', { name: 'Envoyer mes résultats' }));
+    await screen.findByText('Résultats envoyés');
+    expect(appelsStats(supa)).toHaveLength(0);
+  });
+
+  it('serveur sans la fonction de statistiques (404) : le suivi par code n\'est pas gêné', async () => {
+    const supa = fauxSupabase({ tache: reponse(200, { ...TACHE, stats_anonymes: true }), envoi: corps => (corps.p_evenements ? reponse(404, { message: 'Could not find the function' }) : reponse(200, { recus: corps.p_lignes.length, ignores: 0 })) });
+    const { user } = monter({ supa });
+    await jouerChat(user);
+    await user.click(screen.getByRole('button', { name: 'Envoyer mes résultats' }));
+    expect(await screen.findByText('Résultats envoyés')).toBeInTheDocument();
   });
 
   it('réseau coupé à l\'envoi : message doux, essais conservés, puis renvoi sans doublon', async () => {

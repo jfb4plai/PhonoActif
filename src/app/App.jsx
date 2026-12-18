@@ -6,6 +6,7 @@ import { chargerMots } from './chargerMots.js';
 import { jouerSons, jouerFichier, jouerSerie } from './audio.js';
 import { stockageLocal, exporterJson, exporterCsv, usageImage } from '../jeu/essais.js';
 import { chargerTache, envoyerEssais, stockageEnvoyes } from '../sync/envoi.js';
+import { envoyerStats } from '../sync/envoiStats.js';
 import { configurationSupabase } from '../lib/supabase.js';
 import Accueil from './Accueil.jsx';
 import Cadre from './Cadre.jsx';
@@ -82,6 +83,7 @@ function AppEleve({ deps, hash, partie }) {
   const adresse = useRef(lireAdresse(hash)).current;
   const stockage = useRef(deps.stockage || stockageLocal()).current;
   const envoyes = useRef(deps.stockageEnvoyes || stockageEnvoyes()).current;
+  const statsTraitees = useRef(deps.stockageStats || stockageEnvoyes({ cle: 'phonoactif-stats-traitees-v1' })).current;
   const config = useRef(deps.supabase !== undefined ? deps.supabase : configurationSupabase(import.meta.env)).current;
   const jouer = deps.jouerSons || ((ids, o) => jouerSons(ids, { base: `${base}sons/`, ...o }));
 
@@ -120,7 +122,7 @@ function AppEleve({ deps, hash, partie }) {
       .then(t => {
         if (!actif) return;
         // Tâche de maternelle : les valeurs de départ du niveau (majuscules, commandes épurées) s'appliquent après celles du serveur.
-        setTache(x => ({ ...x, pack: t.pack, modeMot: t.modeMot, habillage: t.habillage, nbIntrus: t.nbIntrus, exigerAccents: t.exigerAccents, syllabes: t.syllabes, vitesse: t.vitesse, vitesseVerrou: t.vitesseVerrou, mots: t.mots, consignes: t.consignes, ...(t.felicitation ? { felicitation: t.felicitation } : {}),
+        setTache(x => ({ ...x, pack: t.pack, modeMot: t.modeMot, habillage: t.habillage, nbIntrus: t.nbIntrus, exigerAccents: t.exigerAccents, syllabes: t.syllabes, vitesse: t.vitesse, vitesseVerrou: t.vitesseVerrou, mots: t.mots, consignes: t.consignes, ...(t.felicitation ? { felicitation: t.felicitation } : {}), statsAnonymes: t.statsAnonymes === true, entree: t.entree === 'ecrite' ? 'ecrite' : 'audio', copie: t.copie || 0, // tâche en ligne : le serveur fait foi, l'adresse ne change ni l'entrée ni la durée
           ...(t.niveau === 'maternelle' ? { ...REGLAGES_DU_NIVEAU.maternelle, classe: !!(adresse.tache && adresse.tache.classe === true && !adresse.tache.cle && !adresse.tache.codeEleve), niveau: 'maternelle' } : {}) })); // tâche enregistrée : codes d'élèves, sauf lien « tableau » (classe=1 explicite, sans code personnel)
         setEtatTache('ok');
       })
@@ -147,9 +149,24 @@ function AppEleve({ deps, hash, partie }) {
       resume.envoyes += r.envoyes; resume.restants += r.restants;
       if (r.erreur && !resume.erreur) resume.erreur = r.erreur;
     }
+    // Statistiques anonymes (option de classe) : flux séparé, sans code ni clé ; jamais bloquant, jamais compté dans le résumé du suivi.
+    try {
+      const traitees = statsTraitees.lire();
+      const parJeton = new Map();
+      for (const l of stockage.lire()) {
+        if (l.stats !== true || !l.jeton || traitees.has(l.id)) continue;
+        if (!parJeton.has(l.jeton)) parJeton.set(l.jeton, []);
+        parJeton.get(l.jeton).push(l);
+      }
+      for (const [token, lignes] of parJeton) {
+        const r = await envoyerStats({ lignes, dejaTraites: traitees, token, supabase: config });
+        statsTraitees.ajouter(r.ids);
+        r.ids.forEach(i => traitees.add(i));
+      }
+    } catch (e) { /* les statistiques n'empêchent jamais le jeu ni le suivi */ }
     rafraichir(n => n + 1);
     return resume;
-  }, [config, envoyes, stockage]);
+  }, [config, envoyes, statsTraitees, stockage]);
 
   // Envoi silencieux à l'ouverture et au retour du réseau
   useEffect(() => {

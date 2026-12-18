@@ -37,7 +37,8 @@ function ligneEssai(etat, positions, juste) {
   const carte = carteCourante(etat);
   return {
     id: etat.outils.nouvelId(), jeton: etat.jeton, ...(etat.cle ? { cle: etat.cle } : {}), session: etat.session, code: etat.code, pack: etat.pack, carte: carte.id, mot: carte.mot, modeMot: etat.reglages.modeMot, entree: etat.reglages.entree || 'audio',
-    tentative: etat.tentative, juste, aide: etat.aide, positions, date: etat.outils.maintenant()
+    tentative: etat.tentative, juste, aide: etat.aide, positions, date: etat.outils.maintenant(),
+    vitesse: etat.reglages.vitesse ?? 100, syllabes: etat.reglages.syllabes ?? 'toujours', stats: etat.reglages.statsAnonymes === true // contexte du flux anonyme ; jamais envoyés au suivi par code élève (liste blanche versServeur)
   };
 }
 

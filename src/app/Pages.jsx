@@ -63,6 +63,7 @@ export function ModeEmploi({ base = '/' }) {
           <p>Une tâche = une ou plusieurs listes de mots et des réglages. Dans la classe :</p>
           <ul>
             <li><strong>Mots de la tâche</strong> : cochez une de vos listes ou un modèle prêt. Cochez-en plusieurs pour une révision : les mots en double sont retirés. Pour fabriquer une liste, « Composer une liste » : on cherche dans le catalogue (par morceau de mot, par son, par nombre de syllabes, avec ou sans image), on écoute chaque mot avant de l’ajouter, on choisit l’ordre. Une liste contient de 1 à 50 mots, une tâche au plus 200 mots. Les mots sont copiés dans la tâche à sa création : modifier la liste ensuite ne change pas les tâches déjà données.</li>
+            <li><strong>Entrée dans le mot</strong> (primaire) : « J’entends le mot » (la voix dit le mot, l’élève le retrouve à l’oreille) ou « Je copie le mot » (l’élève voit l’image et le mot et le copie ; la voix lit chaque lettre posée comme un mot complet, puis dit le mot entier quand il est juste). Avec la copie, vous choisissez la durée de visibilité du mot : toujours visible, ou 5, 3 ou 2 secondes par lettre, après quoi l’élève écrit de mémoire (« Revoir le mot » le montre de nouveau, sans pénalité). Un avertissement signale les mots qui n’ont pas encore de lecture pour la copie. Ces durées sont un choix de conception, hors corpus RISS.</li>
             <li><strong>Cartes sans le mot</strong> : l’élève trouve le mot à l’oreille et avec l’image. <strong>Avec le mot</strong> : il recopie le modèle.</li>
             <li><strong>Habillage</strong> : « album » (P1 à P3) ou « sobre » (P4 et au-delà). Les mots restent en Arial.</li>
             <li><strong>Nombre de cubes en trop</strong> : 0 est le plus facile.</li>
@@ -143,8 +144,21 @@ export function Donnees({ base = '/' }) {
           <ul>
             <li><strong>Aucun nom, aucun prénom.</strong> L’élève est repéré par un code choisi par l’enseignant (E07, par exemple). La correspondance entre le code et l’élève reste sur papier chez l’enseignant.</li>
             <li><strong>Ce qui est enregistré</strong>, quand l’élève utilise son lien ou son QR-code personnel : son code, le mot joué, le numéro de l’essai, juste ou faux, l’aide demandée, les liaisons son-lettre posées et la date.</li>
-            <li><strong>Sans lien personnel</strong> (lien général ou lien rapide), rien n’est envoyé : les essais restent sur l’appareil.</li>
+            <li><strong>Sans lien personnel</strong> (lien général ou lien rapide), aucun suivi par code n’est envoyé : les essais restent sur l’appareil. Seul le lien général d’une tâche enregistrée peut envoyer les statistiques anonymes, si l’enseignant les a activées (voir plus bas).</li>
             <li><strong>Sur l’appareil :</strong> une copie des essais est gardée dans le navigateur, jusqu’à ce que le navigateur soit vidé. Elle peut être exportée en fichier (JSON ou CSV).</li>
+          </ul>
+        </section>
+
+        <section className="plai-section">
+          <h2>Statistiques anonymes (facultatif)</h2>
+          <ul>
+            <li>Elles sont <strong>désactivées par défaut</strong>. Elles sont choisies par l’enseignant responsable de la classe, qui indique aussi le niveau de la classe.</li>
+            <li><strong>À quoi elles servent :</strong> repérer les mots difficiles et les confusions fréquentes, pour améliorer les listes de mots et les aides de PhonoActif.</li>
+            <li><strong>Ce qui est compté :</strong> le mot, l’entrée (audio ou écrite), la vitesse, les syllabes, le numéro de la tentative, juste ou faux, l’aide demandée, le type de la première erreur avec la lettre attendue et la lettre posée, le niveau de la classe et le mois.</li>
+            <li><strong>Ce qui n’est jamais compté :</strong> le code ou le nom d’un élève, la classe, la tâche, la séance, la date précise. Rien ne relie un compteur à un élève.</li>
+            <li>Seules les tâches enregistrées participent : le lien rapide n’envoie rien.</li>
+            <li>Une fois envoyé, un compteur ne peut plus être retiré, puisque rien ne le relie à une classe. L’enseignant peut arrêter l’envoi à tout moment.</li>
+            <li>Les types d’erreur sont un choix de conception, hors corpus RISS.</li>
           </ul>
         </section>
 
@@ -162,7 +176,7 @@ export function Donnees({ base = '/' }) {
             <li>Les essais, les classes et les comptes enseignants sont dans une base Supabase partagée par les outils PLAI, située en Europe (Irlande).</li>
             <li>Le site est hébergé par Vercel.</li>
             <li><strong>Aucune IA</strong> ne reçoit de donnée d’élève. La voix est faite de fichiers audio préparés à l’avance : l’application n’envoie rien à Microsoft pendant le jeu.</li>
-            <li>Pas de publicité, pas de mesure d’audience, pas de service tiers chargé dans les pages (ni police, ni script externe).</li>
+            <li>Pas de publicité, aucune mesure de visites, pas de service tiers chargé dans les pages (ni police, ni script externe).</li>
           </ul>
         </section>
 

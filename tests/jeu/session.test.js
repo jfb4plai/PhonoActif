@@ -27,6 +27,14 @@ test('démarrage : première carte, plateau, état neuf', () => {
   assert.match(e.session, /^s-\d{14}-[0-9a-z]{4}$/);
 });
 
+test('ligne d\'essai : vitesse, syllabes et marque stats viennent des réglages de la tâche', () => {
+  const { etat } = verifier(poserMot(demarrer({ reglages: { statsAnonymes: true, vitesse: 50, syllabes: 'aide' } }), ['ch', 'a', 't']));
+  const l = etat.essais[0];
+  assert.deepEqual([l.vitesse, l.syllabes, l.stats], [50, 'aide', true]);
+  const sans = verifier(poserMot(demarrer({ reglages: { statsAnonymes: 'oui' } }), ['ch', 'a', 't'])).etat.essais[0];
+  assert.equal(sans.stats, false); // seule la valeur booléenne vraie active l'envoi
+});
+
 test('bonne réponse : juste, une ligne d\'essai complète', () => {
   const { etat, resultat } = verifier(poserMot(demarrer(), ['ch', 'a', 't']));
   assert.equal(resultat, 'juste');
@@ -35,7 +43,8 @@ test('bonne réponse : juste, une ligne d\'essai complète', () => {
   const l = etat.essais[0];
   assert.deepEqual({ ...l, positions: undefined, id: undefined }, {
     session: etat.session, code: 'E07', pack: 'essai', carte: 'chat', mot: 'chat', modeMot: 'sans', entree: 'audio',
-    tentative: 1, juste: true, aide: 'aucune', positions: undefined, id: undefined, jeton: null, date: '2026-11-11T10:00:00.000Z'
+    tentative: 1, juste: true, aide: 'aucune', positions: undefined, id: undefined, jeton: null, date: '2026-11-11T10:00:00.000Z',
+    vitesse: 100, syllabes: 'toujours', stats: false
   });
   assert.deepEqual(l.positions, [
     { liaison: 'ch=ch', pose: 'ch', juste: true }, { liaison: 'a=a', pose: 'a', juste: true }, { liaison: 't=', pose: 't', juste: true }

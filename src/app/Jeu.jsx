@@ -42,7 +42,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
   const copieSec = ecrite && VALEURS_COPIE.includes(tache.copie) ? tache.copie : 0; // secondes de visibilité du mot par lettre ; 0 = le mot reste visible
   const [etat, setEtat] = useState(() => demarrerJeu({
     pack: lettres ? packDeSession(pack) : pack, code, jeton: tache.jeton || null, cle: tache.cle || null, rng: deps.rng, maintenant: deps.maintenant,
-    reglages: { ...REGLAGES_PAR_DEFAUT, modeMot: tache.modeMot, habillage: tache.habillage, nbIntrus: tache.nbIntrus, exigerAccents: tache.exigerAccents, entree: ecrite ? 'ecrite' : 'audio', copie: copieSec, ...(lettres ? { construirePlateau: construirePlateauLettres, parLettres: true, digraphes: tache.digraphes || [] } : {}) }
+    reglages: { ...REGLAGES_PAR_DEFAUT, modeMot: tache.modeMot, habillage: tache.habillage, nbIntrus: tache.nbIntrus, exigerAccents: tache.exigerAccents, vitesse: tache.vitesse, syllabes: tache.syllabes, statsAnonymes: tache.statsAnonymes === true, entree: ecrite ? 'ecrite' : 'audio', copie: copieSec, ...(lettres ? { construirePlateau: construirePlateauLettres, parLettres: true, digraphes: tache.digraphes || [] } : {}) }
   }));
   const [message, setMessage] = useState(null);
   const [imagesAbsentes, setImagesAbsentes] = useState({});

@@ -329,6 +329,24 @@ describe('espace enseignant', () => {
     expect(await screen.findByRole('cell', { name: 'E01' })).toBeTruthy();
   });
 
+  it('statistiques anonymes : case réservée au master, niveau obligatoire, enregistrement du réglage', async () => {
+    const client = avecAuth(fauxClient({ tables: classeTables('master') }), { session: { user: USER } });
+    monter(client);
+    await userEvent.click(await screen.findByRole('button', { name: '3P A' }));
+    await userEvent.click(await screen.findByRole('tab', { name: 'Gérer la classe' }));
+    const case_ = await screen.findByRole('checkbox', { name: 'Contribuer aux statistiques anonymes de PhonoActif' });
+    expect(screen.getByText(/sans code élève, sans nom, sans classe, sans date précise/)).toBeInTheDocument();
+    expect(screen.getByText(/hors corpus RISS/)).toBeInTheDocument();
+    await userEvent.click(case_);
+    expect(await screen.findByText('Choisir le niveau de la classe avant d’activer.')).toBeInTheDocument();
+    expect(client.tables.phono_classes[0].stats_anonymes).toBeUndefined();
+    await userEvent.selectOptions(screen.getByLabelText('Niveau de la classe'), 'p2');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Contribuer aux statistiques anonymes de PhonoActif' }));
+    await waitFor(() => expect(client.tables.phono_classes[0]).toMatchObject({ stats_anonymes: true, niveau_classe: 'p2' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Contribuer aux statistiques anonymes de PhonoActif' }));
+    await waitFor(() => expect(client.tables.phono_classes[0].stats_anonymes).toBe(false));
+  });
+
   it('retirer un code : confirmation chiffrée, refus = rien ne change, accord = code et essais supprimés', async () => {
     const client = avecAuth(fauxClient({ tables: { ...classeTables('master'), phono_students: [{ id: 's1', class_id: 'c1', code: 'E01' }, { id: 's2', class_id: 'c1', code: 'E02' }] } }), { session: { user: USER } });
     monter(client);

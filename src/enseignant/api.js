@@ -60,10 +60,21 @@ export async function creerClasse(client, nom, userId) {
 }
 
 export async function lister(client, userId) {
-  const r = await client.from('phono_class_members').select('role, phono_classes(id, name)').eq('user_id', userId);
+  const r = await client.from('phono_class_members').select('role, phono_classes(*)').eq('user_id', userId); // (*) : tolère un serveur sans les colonnes des statistiques anonymes
   verifier(r);
-  return r.data.filter(m => m.phono_classes).map(m => ({ id: m.phono_classes.id, name: m.phono_classes.name, role: m.role }))
+  return r.data.filter(m => m.phono_classes).map(m => ({ id: m.phono_classes.id, name: m.phono_classes.name, role: m.role,
+    ...('stats_anonymes' in m.phono_classes ? { statsAnonymes: m.phono_classes.stats_anonymes === true, niveauClasse: m.phono_classes.niveau_classe ?? null } : {}) }))
     .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+}
+
+// Niveaux de classe proposés pour les statistiques anonymes (décision de JF 2026-12-18) ; mêmes valeurs que la contrainte SQL.
+export const NIVEAUX_CLASSE = [['m1-m2', 'M1-M2'], ['m3', 'M3'], ['p1', 'P1'], ['p2', 'P2'], ['p3', 'P3'], ['p4', 'P4'], ['p5-p6', 'P5-P6'], ['specialise', 'Enseignement spécialisé'], ['autre', 'Autre ou classe multiniveau']];
+
+// Option de classe, réservée au master (garde-fou côté serveur : déclencheur phono_classes_garde_stats). Le niveau est obligatoire pour activer.
+export async function changerStatsClasse(client, classId, { actif, niveau }) {
+  const valide = NIVEAUX_CLASSE.some(n => n[0] === niveau);
+  if (actif && !valide) throw new Error('Choisir le niveau de la classe avant d’activer.');
+  verifier(await client.from('phono_classes').update({ stats_anonymes: !!actif, niveau_classe: valide ? niveau : null }).eq('id', classId));
 }
 
 export async function ajouterEleves(client, classId, codes) {
@@ -116,9 +127,11 @@ export async function creerTache(client, classId, tache, userId, base) {
     ...(tache.niveau === 'maternelle' && tache.felicitation === 'carte' ? { felicitation: 'carte' } : {}), // « page » = valeur par défaut du serveur : rien n'est envoyé (migration 20261129000000)
     ...(tache.niveau === 'maternelle' ? { niveau: 'maternelle' } : {}), // primaire = valeur par défaut du serveur : rien n'est envoyé, donc rien ne casse avant la migration du niveau
     ...(tache.niveau === 'maternelle' && Number.isInteger(tache.graine) ? { serie_graine: tache.graine, serie_nb: Number.isInteger(tache.nb) ? tache.nb : 8 } : {}), // série du TBI et de la feuille (migration 20261124010000)
-    ...(parListes ? { mots, listes_noms: couper(noms, 300) } : {})
+    ...(parListes ? { mots, listes_noms: couper(noms, 300) } : {}),
+    ...(tache.niveau !== 'maternelle' && tache.entree === 'ecrite' ? { entree: 'ecrite', copie: [5, 3, 2].includes(tache.copie) ? tache.copie : 0 } : {}) // audio = valeur par défaut du serveur : rien n'est envoyé (migration 20261218010000)
   }).select('id').single();
   if (r.error && /felicitation/.test(String(r.error.message || ''))) throw new Error('La page de félicitation n’est pas encore activée sur le serveur : choisir « Non » ou prévenir l’administrateur.');
+  if (r.error && /entree|copie/.test(String(r.error.message || ''))) throw new Error('L’entrée « Je copie le mot » n’est pas encore activée sur le serveur : choisir « J’entends le mot » ou prévenir l’administrateur.');
   if (r.error && /niveau|serie_/.test(String(r.error.message || ''))) throw new Error('Le niveau maternelle n’est pas encore activé sur le serveur : prévenir l’administrateur.');
   verifier(r);
   return { id: r.data.id, jeton, lien: lienDeTache(base, jeton), serieGraine: tache.graine, serieNb: tache.nb };
@@ -151,7 +164,7 @@ export async function listerTaches(client, classId, base) {
   verifier(r);
   return [...r.data].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).map(t => ({
     id: t.id, jeton: t.token, pack: t.pack, modeMot: t.mode_mot, habillage: t.habillage, nbIntrus: t.nb_intrus,
-    exigerAccents: t.exiger_accents, syllabes: t.syllabes || 'toujours', vitesse: t.vitesse || 100, vitesseVerrou: !!t.vitesse_verrou, consignes: t.consignes || 'auto', niveau: t.niveau === 'maternelle' ? 'maternelle' : 'primaire', felicitation: t.felicitation === 'carte' ? 'carte' : 'page', serieGraine: Number.isInteger(t.serie_graine) ? t.serie_graine : null, serieNb: Number.isInteger(t.serie_nb) ? t.serie_nb : null, mots: t.mots || [], listesNoms: t.listes_noms || '', revoked: t.revoked, creee: t.created_at, lien: lienDeTache(base, t.token)
+    exigerAccents: t.exiger_accents, syllabes: t.syllabes || 'toujours', vitesse: t.vitesse || 100, vitesseVerrou: !!t.vitesse_verrou, consignes: t.consignes || 'auto', niveau: t.niveau === 'maternelle' ? 'maternelle' : 'primaire', entree: t.entree === 'ecrite' ? 'ecrite' : 'audio', copie: [5, 3, 2].includes(t.copie) ? t.copie : 0, felicitation: t.felicitation === 'carte' ? 'carte' : 'page', serieGraine: Number.isInteger(t.serie_graine) ? t.serie_graine : null, serieNb: Number.isInteger(t.serie_nb) ? t.serie_nb : null, mots: t.mots || [], listesNoms: t.listes_noms || '', revoked: t.revoked, creee: t.created_at, lien: lienDeTache(base, t.token)
   }));
 }
 
@@ -164,6 +177,7 @@ export const resumeTache = t => (t.niveau === 'maternelle'
     t.exigerAccents ? 'accents exigés' : 'accents non exigés',
     { non: 'sans écoute par syllabes', aide: 'syllabes sur difficulté' }[t.syllabes] || 'syllabes toujours proposées',
     ...(t.vitesse && t.vitesse !== 100 ? [`voix à ${t.vitesse} %${t.vitesseVerrou ? ' (verrouillée)' : ''}`] : []),
+    ...(t.entree === 'ecrite' ? ['entrée : copie du mot', ...(t.copie > 0 ? [`mot visible ${t.copie} s par lettre`] : [])] : []),
     ...(t.consignes === 'voix' ? ['consignes vocales'] : t.consignes === 'non' ? ['sans consignes vocales'] : [])
   ]).join(' · ');
 

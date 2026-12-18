@@ -6,10 +6,11 @@ import { fusionnerListes, validerTache, TACHE_MAX } from '../core/liste.js';
 import { listerListes, supprimerListe, dupliquerListe } from './listes.js';
 import ListeEditeur from './ListeEditeur.jsx';
 import ChoixNiveau, { CasesTuiles } from '../app/ChoixNiveau.jsx';
+import ChoixEntree from '../app/ChoixEntree.jsx';
 import { libelleLiaison, syntheseClasse, SYMBOLES, NOMS_ETATS } from './liaison.js';
 import {
   decouperCodes, creerCodesAuto, ajouterEleves, creerTache, listerTaches, resumeTache, revoquerTache, qrDeLien, resultats, inviter, supprimerEleve, liensEleves, nouvelleCleEleve,
-  nouvelleGraine, NB_SERIE_DEFAUT, liensSerie, changerSerie
+  nouvelleGraine, NB_SERIE_DEFAUT, liensSerie, changerSerie, NIVEAUX_CLASSE, changerStatsClasse
 } from './api.js';
 
 const ETAPES = [[1, 'Les mots'], [2, 'Les réglages'], [3, 'Créer']];
@@ -20,7 +21,7 @@ const MODES = [
   ['feuille', 'Sur une feuille à imprimer', 'Image et trois lettres à entourer, avec un corrigé pour vous. Même série de mots que le tableau.'],
   ['tablette', 'Sur tablette, un lien par élève', 'Chaque enfant a son code et son QR-code ; ses résultats arrivent dans le tableau « Résultats ».']
 ];
-const PAS_DE_TACHE = { modeMot: REGLAGES_PAR_DEFAUT.modeMot, habillage: REGLAGES_PAR_DEFAUT.habillage, nbIntrus: REGLAGES_PAR_DEFAUT.nbIntrus, exigerAccents: REGLAGES_PAR_DEFAUT.exigerAccents, syllabes: REGLAGES_PAR_DEFAUT.syllabes, vitesse: REGLAGES_PAR_DEFAUT.vitesse, vitesseVerrou: REGLAGES_PAR_DEFAUT.vitesseVerrou, consignes: 'auto', niveau: 'primaire' };
+const PAS_DE_TACHE = { modeMot: REGLAGES_PAR_DEFAUT.modeMot, habillage: REGLAGES_PAR_DEFAUT.habillage, nbIntrus: REGLAGES_PAR_DEFAUT.nbIntrus, exigerAccents: REGLAGES_PAR_DEFAUT.exigerAccents, syllabes: REGLAGES_PAR_DEFAUT.syllabes, vitesse: REGLAGES_PAR_DEFAUT.vitesse, vitesseVerrou: REGLAGES_PAR_DEFAUT.vitesseVerrou, consignes: 'auto', niveau: 'primaire', entree: 'audio', copie: 0 };
 
 export default function Classe({ client, userId, classe, base, catalogue = [], modeles = [], jouer, onRetour, onSupprimer }) {
   const master = classe.role === 'master';
@@ -40,6 +41,8 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
   const [message, setMessage] = useState('');
   const [onglet, setOnglet] = useState(null); // null = choix automatique : Résultats s'il y a des essais, sinon Élèves et codes
   const [etape, setEtape] = useState(0); // 0 = liste des tâches ; 1 à 3 = assistant « Nouvelle tâche »
+  const [stats, setStats] = useState({ actif: classe.statsAnonymes === true, niveau: classe.niveauClasse || '' }); // statistiques anonymes (option de classe)
+  const [erreurStats, setErreurStats] = useState('');
   const [perso, setPerso] = useState(null); // liens personnels d'une tâche : { tache, items: [{ id, code, lien, qr }] }
 
   const recharger = useCallback(async () => {
@@ -92,6 +95,10 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
   const motsTache = niveau === 'maternelle' ? motsDemandes.filter(utilisableMaternelle) : motsDemandes;
   const nbRetires = motsDemandes.length - motsTache.length;
   const nomsTache = sources.map(x => x.nom).join(' + ');
+  // Entrée « Je copie le mot » : les mots sans états de lecture écrite ne disent rien quand l'élève pose une lettre ; on avertit sans bloquer (ecrit absent = catalogue ancien : pas d'avertissement).
+  const fichesTache = motsTache.map(id => catalogue.find(x => x.id === id)).filter(Boolean);
+  const sansLecture = fichesTache.filter(f => f.ecrit === false).length;
+  const aVerifier = fichesTache.filter(f => f.ecritAVerifier === true).length;
   const erreurTache = motsTache.length > 0 ? validerTache(motsTache).erreurs[0] : (niveau === 'maternelle' && motsDemandes.length > 0 ? 'Aucun de ces mots ne commence par une voyelle (a, é, i, o, u) avec une image : choisir une liste de maternelle.' : '');
   const changerNiveau = n => { setTache({ ...PAS_DE_TACHE, ...REGLAGES_DU_NIVEAU[n], niveau: n, ...(n === 'maternelle' ? { modes: { ...MODES_DEPART } } : {}) }); setChoix([]); };
   const modes = tache.modes || MODES_DEPART;
@@ -128,6 +135,13 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
   useEffect(() => { if (zoneOnglets.current && zoneOnglets.current.scrollIntoView && (etape || perso)) zoneOnglets.current.scrollIntoView({ block: 'start' }); }, [etape, !!perso]); // eslint-disable-line react-hooks/exhaustive-deps
   const changerCle = (t, id) => agir(async () => { await nouvelleCleEleve(client, id); await ouvrirPerso(t); setMessage('Nouvelle clé créée : l’ancien lien de cet élève ne fonctionne plus.'); });
   const revoquer = id => agir(async () => { await revoquerTache(client, id); setMessage('Lien révoqué.'); await rechargerTaches(); });
+  // Statistiques anonymes : la case et le niveau s'enregistrent tout de suite ; sans niveau, la case ne s'active pas.
+  const enregistrerStats = async (actif, niveau) => {
+    setErreurStats('');
+    try { await changerStatsClasse(client, classe.id, { actif, niveau }); setStats({ actif, niveau }); } catch (e) { setErreurStats(e.message); }
+  };
+  const surCaseStats = () => enregistrerStats(!stats.actif, stats.niveau);
+  const surNiveauStats = n => (stats.actif ? enregistrerStats(true, n) : setStats(s => ({ ...s, niveau: n })));
   const inviterCollegue = () => agir(async () => { await inviter(client, classe.id, email); setEmail(''); setMessage('Enseignant invité.'); });
   // Retrait d'un code : action définitive (le code et tous ses essais disparaissent), donc confirmation chiffrée, jamais un clic isolé (audit 2026-11-21).
   const retirer = l => agir(async () => {
@@ -336,12 +350,19 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
               </select>
               <p className="aide">Avec la page : après la bonne lettre, l’enfant entend la lettre puis le mot, et seulement ensuite un écran avec l’image, la lettre, les étoiles et « Bravo ». Le bouton « Suivant » n’y est actif qu’à ce moment. Sans la page : la fête s’affiche sur la carte et « Suivant » est disponible dès la bonne lettre. À essayer avec votre classe : choisissez « Non » si l’écran dérange.</p>
                           </>) : (<>
+            <ChoixEntree tache={tache} onTache={p => setTache(t => ({ ...t, ...p }))} />
+            {tache.entree === 'ecrite' && (sansLecture > 0 || aVerifier > 0) && (
+              <div className="aide" role="status">
+                {sansLecture > 0 && <p>{sansLecture === 1 ? '1 mot de cette tâche n’a pas encore de lecture pour la copie' : `${sansLecture} mots de cette tâche n’ont pas encore de lecture pour la copie`} : la voix ne dira rien quand l’élève pose une lettre. Le mot entier sera dit à la fin.</p>}
+                {aVerifier > 0 && <p>{aVerifier === 1 ? '1 mot à vérifier' : `${aVerifier} mots à vérifier`} : la lecture de leurs lettres est moins sûre. Les écouter avant la séance.</p>}
+              </div>
+            )}
             <label htmlFor="ens-mode">Cartes avec ou sans le mot écrit</label>
             <select id="ens-mode" value={tache.modeMot} onChange={e => setTache(t => ({ ...t, modeMot: e.target.value }))}>
               <option value="sans">sans le mot : l’élève trouve le mot à l’oreille</option>
               <option value="avec">avec le mot : l’élève recopie le modèle</option>
             </select>
-            <p className="aide">Change la face de la carte montrée : l’écriture se travaille de deux façons différentes.</p>
+            <p className="aide">Change la face de la carte montrée : l’écriture se travaille de deux façons différentes. L’entrée dans le mot (entendre ou copier) se choisit juste au-dessus.</p>
             <label htmlFor="ens-habillage">Habillage</label>
             <select id="ens-habillage" value={tache.habillage} onChange={e => setTache(t => ({ ...t, habillage: e.target.value }))}>
               <option value="album">album (P1 à P3)</option>
@@ -489,6 +510,22 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
               <li key={l.id}>{l.code} ({l.essais} essai{l.essais > 1 ? 's' : ''}) <button type="button" className="danger" onClick={() => retirer(l)}>Retirer {l.code}</button></li>
             ))}
           </ul>
+          <h2>Statistiques anonymes (facultatif)</h2>
+          <label htmlFor="ens-stats-niveau">Niveau de la classe</label>
+          <select id="ens-stats-niveau" value={stats.niveau} onChange={e => surNiveauStats(e.target.value)}>
+            <option value="">Choisir un niveau, par exemple P2</option>
+            {NIVEAUX_CLASSE.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          <p className="aide">Le niveau permet de comparer des classes comparables. Choisis « Autre » si ta classe mélange plusieurs niveaux.</p>
+          <label htmlFor="ens-stats-case"><input id="ens-stats-case" type="checkbox" checked={stats.actif} onChange={surCaseStats} /> Contribuer aux statistiques anonymes de PhonoActif</label>
+          <p className="aide">Les erreurs et réussites de ta classe sont comptées par mot et par type d’erreur, sans code élève, sans nom, sans classe, sans date précise. Elles servent à repérer les mots difficiles et les confusions fréquentes, pour améliorer les listes de mots et les aides. Tu peux décocher à tout moment ; ce qui a déjà été envoyé ne peut plus être retiré, car rien ne le relie à ta classe.</p>
+          {erreurStats && <p className="erreur" role="alert">{erreurStats}</p>}
+          <details>
+            <summary>Ce qui est compté, ce qui ne l’est pas</summary>
+            <p className="aide"><strong>Compté :</strong> le mot, l’entrée (audio ou écrite), la vitesse, les syllabes, le numéro de la tentative (1 à 3), juste ou faux, l’aide demandée, le type de la première erreur avec la lettre attendue et la lettre posée, le niveau de la classe, le mois.</p>
+            <p className="aide"><strong>Jamais compté :</strong> le code ou le nom d’un élève, la classe, la tâche, la séance, la date précise, tout lien avec un élève. Seules les tâches enregistrées participent ; le lien rapide n’envoie rien.</p>
+            <p className="aide">Les types d’erreur (accent, découpage, homophone, lettres qui se ressemblent, son voisin, lettre muette, inversion, intrus, autre) sont un choix de conception, hors corpus RISS.</p>
+          </details>
           <h2>Inviter un enseignant</h2>
           <label htmlFor="ens-invite">E-mail de l’enseignant</label>
           <input id="ens-invite" type="email" placeholder="collegue@ecole.be" value={email} onChange={e => setEmail(e.target.value)} />
