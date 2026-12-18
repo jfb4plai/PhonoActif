@@ -77,3 +77,21 @@ Je soussigné(e) …, responsable légal de …, autorise / n'autorise pas l'uti
 | Base en Irlande | `supabase projects list` du 2026-11-14 : « West EU (Ireland) » |
 | Aucune IA, pas de service tiers dans les pages | recherche dans `src/` le 2026-11-14 : aucune URL externe, aucun appel à un service d'IA |
 | Retirer un code supprime ses essais | déduit de la clé étrangère `on delete cascade` (`phono_attempts.student_id`) ; essai du 2026-11-14 : le code retiré a disparu de la liste ; je n'ai pas relu la table pour confirmer la disparition des 4 essais (accès direct interdit à la clé publique) : à contrôler dans le tableau de bord Supabase |
+
+
+---
+
+## 4. Ajout du 2026-12-18 : statistiques anonymes (BROUILLON, rien n'est décidé)
+
+Statut : brouillon rédigé par Claude pour JF (DPO). Les cases `[À DÉCIDER]` restent à trancher. La fonction n'est pas en service tant que la migration `20261218000000_phono_stats_anonymes.sql` n'est pas appliquée.
+
+**Paragraphe à ajouter au courrier (section « Ce qui est enregistré »), si l'enseignant active l'option :**
+
+> En plus du suivi par code décrit ci-dessus, la classe de votre enfant peut contribuer à des statistiques **anonymes** : l'outil compte, par mot, les réussites et les erreurs (par exemple « b » posé à la place de « d »), avec le niveau de la classe et le mois. Ces compteurs ne contiennent ni code, ni nom, ni classe, ni date précise : ils ne permettent pas de retrouver un enfant. Ils servent à améliorer les listes de mots et les aides de l'outil. L'enseignant peut arrêter cet envoi à tout moment. `[À DÉCIDER : mention de l'adresse IP traitée le temps de l'envoi, voir AIPD]`
+
+**Décisions supplémentaires pour le tableau D1 à D8 :**
+
+| # | Décision | Ma recommandation | Pourquoi |
+|---|---|---|---|
+| D9 | Finalité « amélioration de l'outil » à inscrire au registre | Oui, avec la durée « sans limite pour des compteurs anonymes » | `[À DÉCIDER]` : si JF juge le résultat réellement anonyme, le RGPD ne s'applique plus à lui, mais l'envoi lui-même traite brièvement une adresse IP |
+| D10 | Information des représentants légaux pour la contribution anonyme | Paragraphe ci-dessus, sans coupon-réponse | Pas de donnée personnelle conservée ; l'opt-in est celui de l'enseignant |
