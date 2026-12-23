@@ -129,6 +129,12 @@ export default function Accueil({
               </fieldset>
             )}
               {optionVisible(tache, 'entree') && <ChoixEntree tache={tache} onTache={onTache} />}
+              {optionVisible(tache, 'cartes') && (
+              <div className="plai-field">
+                <label className="plai-label" htmlFor="cartes"><input id="cartes" type="checkbox" checked={!!tache.cartes} onChange={e => onTache({ cartes: e.target.checked || undefined })} /> Cartes de consignes</label>
+                <p className="aide">Pour les élèves qui ne lisent pas encore, ou qui perdent la consigne : des photos montrent l’action à faire, au moment où la consigne est donnée. Exemple : au départ, « écouter » puis « poser les lettres ». Sans la voix, les photos s’affichent quand même. Ces cartes n’ont pas encore été essayées avec des élèves.</p>
+              </div>
+              )}
               {lien ? (
                 <div className="actions">
                   <a className="plai-btn" href={`${lien}${modeClasse(tache) ? '' : '&e=ESSAI'}`} target="_blank" rel="noopener noreferrer">Essayer maintenant</a>
@@ -248,12 +254,6 @@ export default function Accueil({
                   <option value="non">Non</option>
                 </select>
                 <p className="aide">Pour P1 à P3 : la voix dit la consigne au départ (« Écoute le mot. Puis pose les lettres dans l’ordre. »), puis, quand le mot est juste, un encouragement tiré au hasard (« Bravo ! », « Super ! », « Bien joué ! »…) ; quand il est faux, une phrase d’aide (« Presque ! On regarde ensemble. »…) puis le mot est rejoué ; enfin « Remplir toutes les cases, puis vérifier. » et « C’est fini. » au bon moment. L’élève qui ne lit pas encore n’a ainsi pas besoin des messages écrits. Les fichiers sont à générer une fois avec la voix (python essai-tts-ipa/generer-bibliotheque.py consignes) ; sans eux, la consigne reste silencieuse et le jeu continue. Ce réglage est dans le lien rapide ; il n’est pas encore dans les tâches enregistrées de l’espace enseignant.</p>
-              </div>
-              )}
-              {optionVisible(tache, 'cartes') && (
-              <div className="plai-field">
-                <label className="plai-label" htmlFor="cartes"><input id="cartes" type="checkbox" checked={!!tache.cartes} onChange={e => onTache({ cartes: e.target.checked || undefined })} /> Cartes de consignes</label>
-                <p className="aide">Pour les élèves qui ne lisent pas encore, ou qui perdent la consigne : des photos montrent l’action à faire, au moment où la consigne est donnée. Exemple : au départ, « écouter » puis « poser les lettres ». Sans la voix, les photos s’affichent quand même. Ces cartes n’ont pas encore été essayées avec des élèves.</p>
               </div>
               )}
               </details>

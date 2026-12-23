@@ -47,6 +47,7 @@ describe('cartes de consignes (assistant de tâche)', () => {
     await versReglages('Liste complète');
     const boite = screen.getByLabelText(/Cartes de consignes/);
     expect(boite).not.toBeChecked();
+    expect(boite.closest('details')).toBeNull(); // visible sans ouvrir un volet
     await userEvent.click(boite);
     await userEvent.click(screen.getByRole('button', { name: 'Suivant →' }));
     await userEvent.click(screen.getByRole('button', { name: /^Créer la tâche/ }));
@@ -59,5 +60,11 @@ describe('cartes de consignes (assistant de tâche)', () => {
     await userEvent.click(await screen.findByRole('radio', { name: /Maternelle/ }));
     await versReglages('Liste maternelle');
     expect(screen.queryByLabelText(/Cartes de consignes/)).toBeNull();
+  });
+
+  it('lien rapide : la case est visible sans ouvrir un volet', async () => {
+    render(<App deps={{ hash: '#/lien?pack=p1-20-images&mode=sans&habillage=album' }} />);
+    const boite = await screen.findByLabelText(/Cartes de consignes/);
+    expect(boite.closest('details')).toBeNull();
   });
 });
