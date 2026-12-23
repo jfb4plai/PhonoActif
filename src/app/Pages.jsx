@@ -80,7 +80,7 @@ export function ModeEmploi({ base = '/' }) {
         <Bloc id="etape5" titre="5. Donner à chaque élève son lien ou son QR-code">
           <p>Les liens des élèves s’affichent juste après la création de la tâche ; plus tard, dans la liste « Tâches de la classe », le bouton <strong>« Liens et QR-codes personnels »</strong> les rouvre. Chaque élève a son propre lien et son propre QR-code, qui contiennent son code et une clé secrète. Imprimer (« Imprimer »), découper, remettre à chaque élève uniquement le sien.</p>
           <p><strong>Pourquoi un lien par élève ?</strong> Sans la clé, un élève qui connaît le code d’un camarade ne peut pas enregistrer de résultats à sa place. Le lien général de la tâche (replié sous les liens des élèves) ouvre bien le jeu, mais les résultats ne sont <strong>pas</strong> enregistrés : l’élève en est averti à l’écran.</p>
-          <p>Un lien perdu, ou donné à quelqu’un d’autre : « Nouvelle clé pour E07 ». L’ancien lien ne fonctionne plus. « Révoquer ce lien » arrête toute une tâche.</p>
+          <p>Un lien perdu, ou donné à quelqu’un d’autre : « Nouvelle clé pour E07 ». L’ancien lien ne fonctionne plus. « Révoquer ce lien » arrête toute une tâche. « Modifier les réglages » change les aides et l’affichage d’une tâche sans changer ses liens ni ses QR-codes ; les mots, eux, ne se modifient pas.</p>
         </Bloc>
 
         <Bloc id="etape6" titre="6. Ce que fait l’élève">

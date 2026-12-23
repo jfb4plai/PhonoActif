@@ -109,6 +109,15 @@ export async function creerCodesAuto(client, classId, prefixe, n) {
   return ajouterEleves(client, classId, codes);
 }
 
+// Colonne absente (migration non appliquée) : message clair au lieu de l'erreur brute.
+function verifierReglages(r) {
+  if (r.error && /cartes_consignes/.test(String(r.error.message || ''))) throw new Error('Les cartes de consignes ne sont pas encore activées sur le serveur : décocher la case ou prévenir l’administrateur.');
+  if (r.error && /felicitation/.test(String(r.error.message || ''))) throw new Error('La page de félicitation n’est pas encore activée sur le serveur : choisir « Non » ou prévenir l’administrateur.');
+  if (r.error && /entree|copie/.test(String(r.error.message || ''))) throw new Error('L’entrée « Je copie le mot » n’est pas encore activée sur le serveur : choisir « J’entends le mot » ou prévenir l’administrateur.');
+  if (r.error && /niveau|serie_/.test(String(r.error.message || ''))) throw new Error('Le niveau maternelle n’est pas encore activé sur le serveur : prévenir l’administrateur.');
+  verifier(r);
+}
+
 export async function creerTache(client, classId, tache, userId, base) {
   // Tâche à listes : `mots` = mots des listes choisies (copiés dans la tâche, doublons retirés) ; sinon ancien mode « un pack ».
   const parListes = Array.isArray(tache.mots);
@@ -131,11 +140,7 @@ export async function creerTache(client, classId, tache, userId, base) {
     ...(parListes ? { mots, listes_noms: couper(noms, 300) } : {}),
     ...(tache.niveau !== 'maternelle' && tache.entree === 'ecrite' ? { entree: 'ecrite', copie: [5, 3, 2].includes(tache.copie) ? tache.copie : 0 } : {}) // audio = valeur par défaut du serveur : rien n'est envoyé (migration 20261218010000)
   }).select('id').single();
-  if (r.error && /cartes_consignes/.test(String(r.error.message || ''))) throw new Error('Les cartes de consignes ne sont pas encore activées sur le serveur : décocher la case ou prévenir l’administrateur.');
-  if (r.error && /felicitation/.test(String(r.error.message || ''))) throw new Error('La page de félicitation n’est pas encore activée sur le serveur : choisir « Non » ou prévenir l’administrateur.');
-  if (r.error && /entree|copie/.test(String(r.error.message || ''))) throw new Error('L’entrée « Je copie le mot » n’est pas encore activée sur le serveur : choisir « J’entends le mot » ou prévenir l’administrateur.');
-  if (r.error && /niveau|serie_/.test(String(r.error.message || ''))) throw new Error('Le niveau maternelle n’est pas encore activé sur le serveur : prévenir l’administrateur.');
-  verifier(r);
+  verifierReglages(r);
   return { id: r.data.id, jeton, lien: lienDeTache(base, jeton), serieGraine: tache.graine, serieNb: tache.nb };
 }
 
@@ -183,6 +188,18 @@ export const resumeTache = t => (t.niveau === 'maternelle'
     ...(t.consignes === 'voix' ? ['consignes vocales'] : t.consignes === 'non' ? ['sans consignes vocales'] : []),
     ...(t.cartes ? ['cartes de consignes'] : [])
   ]).join(' · ');
+
+// Réglages modifiables d'une tâche enregistrée (jamais les mots, le niveau, le jeton ni la série). Clé de l'écran -> colonne.
+const COLONNES_REGLAGES = { modeMot: 'mode_mot', habillage: 'habillage', nbIntrus: 'nb_intrus', exigerAccents: 'exiger_accents', syllabes: 'syllabes', vitesse: 'vitesse', vitesseVerrou: 'vitesse_verrou', consignes: 'consignes', cartes: 'cartes_consignes', entree: 'entree', copie: 'copie', felicitation: 'felicitation' };
+
+// Seules les colonnes changées sont envoyées.
+export async function modifierTache(client, id, avant, apres) {
+  const voulu = apres.entree === 'ecrite' ? apres : { ...apres, copie: 0 }; // la base refuse une durée de copie sans entrée écrite
+  const maj = {};
+  for (const [cle, colonne] of Object.entries(COLONNES_REGLAGES)) if (voulu[cle] !== avant[cle]) maj[colonne] = voulu[cle];
+  if (Object.keys(maj).length === 0) return;
+  verifierReglages(await client.from('phono_tasks').update(maj).eq('id', id));
+}
 
 export async function revoquerTache(client, id) {
   verifier(await client.from('phono_tasks').update({ revoked: true }).eq('id', id));

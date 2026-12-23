@@ -10,7 +10,7 @@ import ChoixEntree from '../app/ChoixEntree.jsx';
 import { libelleLiaison, syntheseClasse, SYMBOLES, NOMS_ETATS } from './liaison.js';
 import {
   decouperCodes, creerCodesAuto, ajouterEleves, creerTache, listerTaches, resumeTache, revoquerTache, qrDeLien, resultats, inviter, supprimerEleve, liensEleves, nouvelleCleEleve,
-  nouvelleGraine, NB_SERIE_DEFAUT, liensSerie, changerSerie, NIVEAUX_CLASSE, changerStatsClasse
+  nouvelleGraine, NB_SERIE_DEFAUT, liensSerie, changerSerie, modifierTache, NIVEAUX_CLASSE, changerStatsClasse
 } from './api.js';
 
 const ETAPES = [[1, 'Les mots'], [2, 'Les réglages'], [3, 'Créer']];
@@ -41,6 +41,7 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
   const [message, setMessage] = useState('');
   const [onglet, setOnglet] = useState(null); // null = choix automatique : Résultats s'il y a des essais, sinon Élèves et codes
   const [etape, setEtape] = useState(0); // 0 = liste des tâches ; 1 à 3 = assistant « Nouvelle tâche »
+  const [edition, setEdition] = useState(null); // tâche dont on modifie les réglages (l'écran de l'étape 2, sans les mots)
   const [stats, setStats] = useState({ actif: classe.statsAnonymes === true, niveau: classe.niveauClasse || '' }); // statistiques anonymes (option de classe)
   const [erreurStats, setErreurStats] = useState('');
   const [perso, setPerso] = useState(null); // liens personnels d'une tâche : { tache, items: [{ id, code, lien, qr }] }
@@ -91,7 +92,7 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
   // Maternelle : seuls les mots dont la première lettre est une voyelle seule et qui ont une image servent à l'exercice ; les autres sont retirés de la tâche.
   const utilisableMaternelle = id => { const e = catalogue.find(x => x.id === id); return !!(e && e.image && lettreInitiale({ cubes: (e.cubes || []).map(g => ({ g })) })); };
   const listesVisibles = niveau === 'maternelle' ? listes.filter(l => l.mots.some(utilisableMaternelle)) : listes; // en maternelle, une liste sans aucun mot utilisable n'est pas proposée
-  const motsDemandes = fusionnerListes(sources.map(x => x.mots));
+  const motsDemandes = edition ? edition.mots : fusionnerListes(sources.map(x => x.mots));
   const motsTache = niveau === 'maternelle' ? motsDemandes.filter(utilisableMaternelle) : motsDemandes;
   const nbRetires = motsDemandes.length - motsTache.length;
   const nomsTache = sources.map(x => x.nom).join(' + ');
@@ -124,6 +125,14 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
     await changerSerie(client, t.id, nouvelleGraine());
     await rechargerTaches();
     setMessage('Nouvelle série enregistrée. Utiliser les liens affichés maintenant.');
+  });
+  const ouvrirReglages = t => { setMessage(''); setChoix([]); setEditeur(null); setTache({ ...PAS_DE_TACHE, ...t }); setEdition(t); setEtape(2); };
+  const fermerReglages = () => { setEdition(null); setTache({ ...PAS_DE_TACHE }); setEtape(0); };
+  const enregistrerReglages = () => agir(async () => {
+    await modifierTache(client, edition.id, edition, tache);
+    await rechargerTaches();
+    fermerReglages();
+    setMessage('Réglages enregistrés. Le lien et les QR-codes ne changent pas : les élèves les reçoivent à la prochaine ouverture.');
   });
   const ouvrirAssistant = () => { setMessage(''); setChoix([]); setTache({ ...PAS_DE_TACHE }); setEditeur(null); setEtape(1); };
   const quitterAssistant = () => { setEditeur(null); setEtape(0); };
@@ -265,8 +274,13 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
         </div>
       ) : etape ? (
         <div className="ens-assistant">
-          <button type="button" onClick={quitterAssistant}>← Annuler et revenir aux tâches</button>
-          <h2>Nouvelle tâche</h2>
+          <button type="button" onClick={edition ? fermerReglages : quitterAssistant}>← Annuler et revenir aux tâches</button>
+          <h2>{edition ? 'Modifier les réglages' : 'Nouvelle tâche'}</h2>
+          {edition ? (<>
+            <p><strong>{edition.listesNoms || edition.pack}</strong></p>
+            <p className="ens-rassure">Les mots ne changent pas : pour d’autres mots, créer une nouvelle tâche. Le lien et les QR-codes restent les mêmes.</p>
+            {niveau !== 'maternelle' && <p className="aide">Changer le mot écrit, les cubes en trop, les accents ou l’entrée dans le mot change la difficulté : les résultats d’avant et d’après ne se comparent pas directement.</p>}
+          </>) : (<>
           <ol className="ens-progression" aria-label="Étapes">
             {ETAPES.map(([n, nomEtape]) => (
               <li key={n} className={n === etape ? 'actuelle' : n < etape ? 'faite' : ''} aria-current={n === etape ? 'step' : undefined}>
@@ -275,6 +289,7 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
             ))}
           </ol>
           <p role="status" className="ens-etape-titre">Étape {etape} sur 3</p>
+          </>)}
 
           {etape === 1 && (<>
             <fieldset className="ens-niveau">
@@ -318,9 +333,12 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
           </>)}
 
           {etape === 2 && (<>
+            {!edition && (<>
             <h3>Comment les élèves vont-ils jouer ? <span className="ens-badge facultatif">facultatif</span></h3>
             <p className="ens-rassure">Les réglages sont déjà bien choisis pour la plupart des classes. Vous pouvez passer directement à l’étape suivante.</p>
+            </>)}
             {niveau === 'maternelle' ? (<>
+            {!edition && (<>
             <p className="ens-rassure">Niveau maternelle : l’application règle seule les lettres en majuscules, les commandes épurées et les trois voyelles proposées. Il reste la façon de répondre, le nombre de mots et la voix.</p>
               <fieldset className="ens-niveau">
                 <legend>Comment les enfants répondent-ils ? <span className="ens-badge">au moins un choix</span></legend>
@@ -335,6 +353,7 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
                 </select>
                 <p className="aide">Une feuille A4 reçoit 8 mots (mise en page calculée, à vérifier à l’impression) ; au-delà, elle passe sur plusieurs pages. Si la liste a moins de mots utilisables, la série est plus courte.</p>
               </>)}
+            </>)}
               <label htmlFor="ens-vitesse">Vitesse de la voix</label>
               <select id="ens-vitesse" value={tache.vitesse} onChange={e => setTache(t => ({ ...t, vitesse: Number(e.target.value) }))}>
                 <option value={100}>Normale (100 %)</option>
@@ -419,10 +438,12 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
           </>)}
 
           <div className="ens-navigation">
+            {edition ? <button type="button" className="principal" onClick={enregistrerReglages}>Enregistrer les réglages</button> : (<>
             {etape === 1 && !editeur && <span className="ens-etat" role="status">{motsTache.length === 0 ? 'Cochez au moins une liste pour continuer.' : `${motsTache.length} mot${motsTache.length > 1 ? 's' : ''} choisi${motsTache.length > 1 ? 's' : ''}.`}</span>}
             {etape > 1 && !editeur && <button type="button" onClick={() => setEtape(etape - 1)}>← Retour</button>}
             {etape < 3 && !editeur && <button type="button" className="principal" disabled={motsTache.length === 0 || !!erreurTache || (etape === 2 && aucunMode)} onClick={() => setEtape(etape + 1)}>Suivant →</button>}
             {etape === 3 && <button type="button" className="principal" onClick={creer} disabled={motsTache.length === 0 || !!erreurTache || aucunMode}>{niveau === 'maternelle' && !modes.tablette ? 'Créer la tâche' : 'Créer la tâche et les liens des élèves'}</button>}
+            </>)}
           </div>
         </div>
       ) : (
@@ -449,6 +470,7 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
                     </span>
                   )}
                   {!t.revoked && <button type="button" className={liensSerie(base, t) ? undefined : 'principal'} onClick={() => ouvrirDepuisListe(t)}>{liensSerie(base, t) ? 'Liens des élèves sur tablette' : 'Liens et QR-codes personnels'}</button>}
+                  {!t.revoked && <button type="button" onClick={() => ouvrirReglages(t)}>Modifier les réglages</button>}
                   {!t.revoked && <button type="button" onClick={() => revoquer(t.id)}>Révoquer ce lien</button>}
                   {!t.revoked && <span className="aide"> Révoquer : les liens de cette tâche cessent de fonctionner.</span>}
                 </li>

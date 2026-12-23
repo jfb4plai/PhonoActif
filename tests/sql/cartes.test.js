@@ -19,3 +19,14 @@ test('tâche sans réglage : pas de cartes ; les autres réglages restent lus', 
 test('tâche avec cartes : lue telle quelle', async () => {
   assert.equal((await lire(', cartes_consignes', ', true')).cartes_consignes, true);
 });
+
+test('réglages modifiés par un membre : le même jeton les rend aux élèves', async () => {
+  const db = await baseDeTest();
+  const m = await creerUtilisateur(db);
+  const c = (await comme(db, 'authenticated', m, () => db.query("insert into phono_classes (name, created_by) values ('2P B', $1) returning id", [m]))).rows[0].id;
+  await comme(db, 'authenticated', m, () => db.query("insert into phono_tasks (class_id, token, pack, mode_mot, habillage, nb_intrus, exiger_accents, created_by) values ($1, $2, 'demo', 'sans', 'album', 0, false, $3)", [c, T, m]));
+  await comme(db, 'authenticated', m, () => db.query('update phono_tasks set cartes_consignes = true, nb_intrus = 2 where token = $1', [T]));
+  const r = await comme(db, 'anon', null, async () => (await db.query('select public.phono_lire_tache($1) as r', [T])).rows[0].r);
+  assert.equal(r.cartes_consignes, true);
+  assert.equal(r.nb_intrus, 2);
+});
