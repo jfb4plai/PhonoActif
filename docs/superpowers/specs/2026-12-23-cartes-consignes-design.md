@@ -54,7 +54,7 @@ Une action, une image, dans l'ordre de la phrase dite.
 En entrée écrite, la voix dit « Écoute le mot. Puis pose les lettres dans l'ordre. » alors que le mot n'est pas dit. Non corrigé ici : cela demande un nouveau texte et un nouveau fichier audio.
 
 ## Ajouts de la réalisation (à contrôler)
-- La place du bandeau est réservée pendant tout le jeu, pour que les lettres ne bougent pas sous le doigt. Sur écran bas (860 px de haut ou moins), les cartes passent à 64 px et le cadre de l'image rétrécit d'autant.
+- (Remplace le bandeau au-dessus de l'image, demande de JF du 2026-12-23) Les cartes sont dans le cadre de l'image, en grand (170 px au plus), avec la phrase écrite en dessous, toujours visible (demande de JF du 2026-12-23). Si le cadre montre aussi l'image du mot ou le mot (entrée « copier », modèle « mot visible », image révélée), elles se rangent à sa gauche (96 px, 72 px sur téléphone). La hauteur du cadre ne change pas.
 - Sans la voix, une erreur montre toujours « recommencer » (avec la voix, la carte suit la phrase tirée).
 - « Réécouter » redit la consigne, puis le mot quand il devait suivre.
 - Une image qui n'a pas chargé est redemandée à la consigne suivante.

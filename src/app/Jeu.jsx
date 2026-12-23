@@ -271,7 +271,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
   }
 
   return (
-    <main className={`jeu${epure ? ' jeu-epure' : ''}${tache.casse === 'majuscules' ? ' jeu-maj' : ''}${tache.cartes ? ' jeu-cartes' : ''}`}>
+    <main className={`jeu${epure ? ' jeu-epure' : ''}${tache.casse === 'majuscules' ? ' jeu-maj' : ''}`}>
       {epure
         ? (
           <div className="barre-haut">
@@ -282,8 +282,8 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
           </div>
         )
         : <p className="compteur">Carte {etat.index + 1} sur {etat.cartes.length}</p>}
-      {tache.cartes && <BandeauCartes key={String(consigne)} cartes={cartes} base={base} onReecouter={voix ? reecouter : null} />}
-      <div className="carte-jeu">
+      <div className={`carte-jeu${cartes.length > 0 && imageAbsente && !(modeAvec && !ecrite) ? ' avec-cartes' : ''}`}>
+        {tache.cartes && <BandeauCartes key={String(consigne)} cartes={cartes} base={base} onReecouter={voix ? reecouter : null} aCote={!imageAbsente || (modeAvec && !ecrite)} />}
         {imageAbsente
           ? (modeAvec && !ecrite ? <p className="image-absente mot-affiche">{carte.mot}</p> : <p className="image-absente">{sansImage || imageCachee ? (epure || ecrite ? '' : 'Écouter le mot, puis le construire.') : 'Image absente'}</p>)
           : <img src={urlImage} alt={ecrite ? 'Image du mot à copier' : modeAvec ? carte.mot : 'Image du mot à écrire'}

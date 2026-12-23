@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import React from 'react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, waitFor, fireEvent, within } from '@testing-library/react';
@@ -48,12 +49,20 @@ describe('cartes de consignes à l’écran', () => {
     expect(screen.queryByText(/Image créée par une IA\./)).toBeNull();
   });
 
-  it('la place du bandeau reste réservée : les lettres ne bougent pas sous le doigt', async () => {
+  it('les cartes sont dans le cadre, avec la consigne écrite ; rien n’est ajouté au-dessus', async () => {
     const { user } = monter('&cartes=1');
     await commencer(user);
+    const cadre = document.querySelector('.carte-jeu');
+    expect(cadre.contains(groupe())).toBe(true);
+    // La phrase écrite reste visible, sous les cartes.
+    expect(cadre.classList.contains('avec-cartes')).toBe(true);
+    expect(cadre.querySelector('.bandeau-cartes ~ .image-absente').textContent).toContain('Écouter le mot');
+    const css = readFileSync('src/app/jeu.css', 'utf8');
+    expect(css).not.toMatch(/image-absente[^{}]*\{[^}]*(display:\s*none|visibility:\s*hidden)/);
+    expect(css).toMatch(/\.carte-jeu\.avec-cartes\s*\{[^}]*flex-direction:\s*column/);
     await lettre(user, 'c');
-    expect(groupe()).toBeNull();
-    expect(document.querySelectorAll('.bandeau-cartes')).toHaveLength(1);
+    expect(document.querySelector('.bandeau-cartes')).toBeNull();
+    expect(cadre.querySelector('.image-absente').textContent).toContain('Écouter le mot');
   });
 
   it('sans réglage : aucune place réservée', async () => {

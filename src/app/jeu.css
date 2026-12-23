@@ -146,17 +146,21 @@ body { font-family: Arial, Helvetica, sans-serif; font-size: 18px; }
 .choix-initiale .cube.choisie { outline: 5px solid var(--acc); outline-offset: 3px; opacity: 1; }
 .choix-initiale .cube:disabled.choisie { opacity: 1; }
 
-/* Cartes de consignes : la phrase dite, en photos, au-dessus de l'image du mot. */
-.bandeau-cartes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; min-height: 88px; margin: 0 0 0.5rem; }
-.bandeau-cartes img { width: 88px; height: 88px; object-fit: cover; border: 1px solid var(--texte); border-radius: var(--rayon); }
-.bandeau-cartes .reecouter { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-@media (max-width: 600px) { .bandeau-cartes { min-height: 64px; } .bandeau-cartes img { width: 64px; height: 64px; } }
-/* Écran bas (tablette en paysage, petit téléphone) : la place prise par les cartes est rendue par le cadre de l'image, pour que les commandes restent visibles. */
-@media (max-height: 860px) {
-  .bandeau-cartes { min-height: 64px; }
-  .bandeau-cartes img { width: 64px; height: 64px; }
-  .jeu-cartes .carte-jeu { height: 184px; }
-  .jeu-cartes .carte-jeu img { max-height: 150px; }
-  .jeu-cartes.jeu-epure .carte-jeu { height: 152px; min-height: 0; }
-  .jeu-cartes.jeu-epure .carte-jeu img { max-height: 120px; }
+/* Cartes de consignes : dans le cadre de l'image (hauteur fixe, rien ne bouge), en grand, avec la phrase écrite en dessous. */
+.carte-jeu.avec-cartes { flex-direction: column; justify-content: center; gap: 8px; }
+.carte-jeu.avec-cartes .bandeau-cartes { flex: 0 0 auto; width: 100%; }
+.carte-jeu.avec-cartes .image-absente { text-align: center; }
+.carte-jeu.avec-cartes .image-absente:empty { display: contents; }
+.bandeau-cartes { display: flex; justify-content: center; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.carte-jeu .bandeau-cartes img { flex: 0 1 170px; min-width: 0; width: 170px; max-height: 170px; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--texte); border-radius: var(--rayon-cube); }
+.app .jeu .bandeau-cartes .reecouter { position: absolute; left: 12px; bottom: 12px; min-width: 48px; min-height: 48px; padding: 0; }
+.jeu-epure .bandeau-cartes:not(.cartes-a-cote) { padding: 0 84px; }
+/* Le cadre montre aussi l'image du mot : les cartes se rangent à sa gauche. */
+.bandeau-cartes.cartes-a-cote { flex: 0 0 auto; flex-direction: column; gap: 8px; margin-right: 12px; }
+.carte-jeu .bandeau-cartes.cartes-a-cote img { flex: none; width: 96px; }
+@media (max-width: 600px) {
+  .jeu-epure .bandeau-cartes:not(.cartes-a-cote) { padding: 0 72px 0 0; }
+  .bandeau-cartes { gap: 8px; }
+  .jeu:not(.jeu-epure) .carte-jeu.avec-cartes .image-absente { padding: 0 52px; }
+  .carte-jeu .bandeau-cartes.cartes-a-cote img { width: 72px; }
 }
