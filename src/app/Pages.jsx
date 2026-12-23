@@ -70,6 +70,7 @@ export function ModeEmploi({ base = '/' }) {
             <li><strong>Exiger les accents</strong> : si la case est vide, « e » est accepté à la place de « é ».</li>
             <li><strong>Écoute par syllabes</strong> : ce réglage <em>ne lit rien tout seul</em>, il rend disponible le bouton « Écouter par syllabes ». « Pour tous les mots » : le bouton est là dès le départ. « Seulement quand l’élève a du mal » : le bouton apparaît sur une carte après une erreur ou après un clic sur « Besoin d’aide ? », donc seulement pour les mots qui posent problème. « Jamais » : pas de bouton.</li>
             <li><strong>Vitesse de la voix</strong> : normale (100 %), lente (75 %) ou très lente (50 %), pour les mots et les sons lus. C’est la vitesse de départ. Case « Verrouiller » vide : l’élève voit trois boutons et peut changer. Case cochée : pas de boutons, tout le monde entend la vitesse choisie. L’écoute par syllabes garde ses réglages propres.</li>
+            <li><strong>Cartes de consignes</strong> (primaire) : pour les élèves qui ne lisent pas encore, ou qui perdent la consigne. Des photos montrent l’action à faire au moment où la consigne est donnée (au départ, « écouter » puis « poser les lettres »), même sans la voix. Case décochée par défaut. Pas encore essayé avec des élèves.</li>
           </ul>
           <p className="important">Les images ont été conçues pour centrer l’attention sur le mot et enlever tout autre distracteur.</p>
           <p>Puis « Créer la tâche et les liens des élèves » : la tâche est créée et le lien et le QR-code de <strong>chaque élève</strong> s’affichent aussitôt en dessous.</p>
@@ -226,6 +227,7 @@ export function APropos({ base = '/' }) {
         <section className="plai-section">
           <h2>Images</h2>
           <p>Les images des mots illustrés sont <strong>créées par une IA</strong> (Canva), dans un style papier découpé, puis relues par l’auteur. Les conditions de Canva s’appliquent à leur usage ; l’usage de cet outil est scolaire et non commercial.</p>
+          <p>Les photos des cartes de consignes sont aussi <strong>créées par une IA</strong> (Nano Banana, par Leonardo.Ai) : les enfants qu’on y voit n’existent pas.</p>
         </section>
         <section className="plai-section">
           <h2>Lexique</h2>

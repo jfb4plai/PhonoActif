@@ -1,6 +1,8 @@
 import { urlFichier } from './urlFichier.js';
 import Icone from './Icones.jsx';
 import { urlConsigne, consignesActives, choisirVariante } from './consignes.js';
+import { cartesPour } from './cartesConsignes.js';
+import BandeauCartes from './BandeauCartes.jsx';
 import React, { useState, useEffect, useRef } from 'react';
 import { classeCube } from '../core/index.js';
 import { demarrerJeu, poser, retirer, vider, verifier, aider, suivant, sonsDuMot } from '../jeu/session.js';
@@ -120,6 +122,10 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
   const jouerConsigne = id => (voix && deps.jouerFichier
     ? Promise.resolve(deps.jouerFichier(urlConsigne(base, id))).catch(() => {})
     : Promise.resolve());
+  // Cartes de consignes : la dernière consigne donnée, montrée en photos (avec ou sans la voix). Elle part dès que l'élève touche aux lettres.
+  const [consigne, setConsigne] = useState(null);
+  const cartes = tache.cartes ? cartesPour(consigne, { ecrite }) : [];
+  const dire = id => { setConsigne(id); return jouerConsigne(id); };
   // Survol d'une icône : la consigne du bouton est dictée après 0,4 s de survol (pas en passant), et coupée si la souris part.
   const minuteur = useRef(null);
   const parle = useRef({ demarrer: id => { geste.current++; clearTimeout(minuteur.current); if (voix) minuteur.current = setTimeout(() => jouerConsigne(id), 400); }, annuler: () => clearTimeout(minuteur.current) }).current;
@@ -127,6 +133,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
   // À l'arrivée d'une carte : consigne de départ (première carte seulement), puis, en commandes épurées, lecture du mot.
   // Le navigateur peut bloquer le son : le bouton haut-parleur sur l'image reste là.
   useEffect(() => {
+    setConsigne(enCours && etat.index === 0 ? 'debut' : null);
     if (!enCours) return;
     const g = geste.current;
     // Silence de 1,5 s entre la consigne et le mot : sinon le mot semble faire partie de la phrase.
@@ -142,7 +149,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
     const apres = poser(etat, piece.id);
     if (apres === etat) return;
     geste.current++;
-    setEtat(apres); setMessage(null);
+    setEtat(apres); setMessage(null); setConsigne(null);
     if (lettres) {
       // Mode A : lecture de ce qui est posé. Chaîne hors du mot (lettre en trop, ordre autre) : lecture en direct, non construite.
       const chaine = apres.poses.map(id => apres.plateau.find(x => x.id === id).g).join('');
@@ -162,21 +169,29 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
       // Entrée écrite : le mot est dit quand il est juste, puis la consigne (« Bravo ») ; sans fichier du mot, la consigne seule.
       const fin = etatFinal(carte);
       const dit = fin && fin.fichier && deps.jouerFichier ? Promise.resolve(deps.jouerFichier(urlFichier(base, pack, fin.fichier), ...optsVitesse)).then(signalerSons).catch(() => {}) : Promise.resolve();
-      dit.then(() => jouerConsigne(varianteDe('juste')));
-    } else if (resultat === 'juste') jouerConsigne(varianteDe('juste'));
+      dit.then(() => dire(varianteDe('juste')));
+    } else if (resultat === 'juste') dire(varianteDe('juste'));
     else if (resultat === 'faux') {
       // Après l'erreur : consigne (« Presque ! … »), pause, puis le mot est rejoué pour que l'élève compare. Un geste de l'élève entre-temps annule le rejeu.
       const g0 = geste.current;
-      jouerConsigne(varianteDe('faux')).then(() => (voix ? new Promise(res => setTimeout(res, 700)) : null)).then(() => { if (voix && geste.current === g0) jouerMot(carte); });
-    } else jouerConsigne(resultat);
+      dire(voix ? varianteDe('faux') : 'faux').then(() => (voix ? new Promise(res => setTimeout(res, 700)) : null)).then(() => { if (voix && geste.current === g0) jouerMot(carte); });
+    } else dire(resultat);
   };
   const surAide = () => {
     const { etat: apres, sons } = aider(etat);
     enregistrer(etat, apres);
     setEtat(apres); setMessage({ type: apres.aide });
     geste.current++;
-    if (apres.aide === 'ecoute') jouerMot(carte); else if (apres.aide === 'revelation') jouerConsigne('revelation'); else jouer(sons);
+    if (apres.aide === 'ecoute') jouerMot(carte); else if (apres.aide === 'revelation') dire('revelation'); else jouer(sons);
   };
+  // « Réécouter » redit la consigne, puis redonne le mot qui la suivait (au départ en commandes épurées, et après une erreur).
+  const reecouter = () => {
+    const g = ++geste.current;
+    const pause = consigne === 'debut' ? (epure && !ecrite ? 1500 : 0) : /^faux/.test(consigne) ? 700 : 0;
+    jouerConsigne(consigne).then(() => (pause ? new Promise(r => setTimeout(r, pause)) : null)).then(() => { if (pause && geste.current === g) jouerMot(carte); });
+  };
+  const retirerUne = () => { setEtat(retirer(etat)); setConsigne(null); };
+  const toutEffacer = () => { setEtat(vider(etat)); setConsigne(null); };
   const paliers = pack.paliers || null; // pack progressif : limites de palier calculées au démarrage (null = jeu ordinaire)
   const [pause, setPause] = useState(false); // fin de palier : l'élève attend, l'adulte choisit
   const surSuivant = () => {
@@ -226,6 +241,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
   const btnPhrase = lettres && phraseDeCarte(carte) && <Commande parle={parle} icone="bulle" texte="Écouter une phrase" label="Écouter le mot dans une phrase" epure={epure} onClick={() => jouerPhrase(carte)} />;
   const btnSyllabes = aideSyllabes && <Commande parle={parle} icone="syllabes" texte="Écouter par syllabes" label="Écouter le mot par syllabes" epure={epure} onClick={() => jouerSyllabes(carte)} />;
 
+  const imageIA = cartes.length > 0 || (!imageAbsente && /\bIA\b/.test(carte.licence || '')); // les photos de consignes sont générées par IA
   if (pause) {
     // Pause de fin de palier : l'élève ne voit aucune commande ; la zone de l'adulte est visible même en commandes épurées ou voix verrouillée.
     const n = numeroDePalier(paliers, etat.index);
@@ -255,7 +271,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
   }
 
   return (
-    <main className={`jeu${epure ? ' jeu-epure' : ''}${tache.casse === 'majuscules' ? ' jeu-maj' : ''}`}>
+    <main className={`jeu${epure ? ' jeu-epure' : ''}${tache.casse === 'majuscules' ? ' jeu-maj' : ''}${tache.cartes ? ' jeu-cartes' : ''}`}>
       {epure
         ? (
           <div className="barre-haut">
@@ -266,6 +282,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
           </div>
         )
         : <p className="compteur">Carte {etat.index + 1} sur {etat.cartes.length}</p>}
+      {tache.cartes && <BandeauCartes key={String(consigne)} cartes={cartes} base={base} onReecouter={voix ? reecouter : null} />}
       <div className="carte-jeu">
         {imageAbsente
           ? (modeAvec && !ecrite ? <p className="image-absente mot-affiche">{carte.mot}</p> : <p className="image-absente">{sansImage || imageCachee ? (epure || ecrite ? '' : 'Écouter le mot, puis le construire.') : 'Image absente'}</p>)
@@ -299,7 +316,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
               <React.Fragment key={p.id}>{coupure ? <span key={`cesure-${i}`} className="cesure" aria-hidden="true" /> : null}
                 <button type="button" className={`cube ${(muets ? pieceMuette({ ...p, debut: i }, muets) : r && r.muet) ? 'm' : classeDe(p.son)}${actif}${k < verrous ? ' verrou' : ''}`}
                   aria-label={k < verrous ? `${p.g} : juste, verrouillé` : `Retirer ${p.g}`}
-                  disabled={!enCours || !derniere || k < verrous} onClick={() => { setEtat(retirer(etat)); setMessage(null); }}>
+                  disabled={!enCours || !derniere || k < verrous} onClick={() => { retirerUne(); setMessage(null); }}>
                   {p.g}{k < verrous && <span className="cadenas"><Icone nom="cadenas" taille={16} /></span>}
                 </button>
               </React.Fragment>);
@@ -342,7 +359,7 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
       {epure ? (
         <>
           <div className="actions actions-principales actions-epure" role="group" aria-label="Actions principales">
-            <Commande parle={parle} icone="retour" texte="Retirer" epure disabled={!retirerPossible} onClick={() => setEtat(retirer(etat))} />
+            <Commande parle={parle} icone="retour" texte="Retirer" epure disabled={!retirerPossible} onClick={retirerUne} />
             {suivantPret
               ? <Commande parle={parle} icone="fleche" texte="Suivant" epure className={`principal${g('suivant')}`} onClick={surSuivant} />
               : <Commande parle={parle} icone="coche" texte="Vérifier" epure className={`principal${toutesCases ? '' : ' attente'}${g('verifier')}`} disabled={!enCours} onClick={surVerifier} />}
@@ -364,8 +381,8 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
           </div>
 
           <div className="actions actions-aides" role="group" aria-label="Aides et corrections">
-            <Commande parle={parle} icone="retour" texte="Retirer" disabled={!retirerPossible} onClick={() => setEtat(retirer(etat))} />
-            <Commande parle={parle} icone="poubelle" texte="Tout effacer" disabled={!retirerPossible} onClick={() => setEtat(vider(etat))} />
+            <Commande parle={parle} icone="retour" texte="Retirer" disabled={!retirerPossible} onClick={retirerUne} />
+            <Commande parle={parle} icone="poubelle" texte="Tout effacer" disabled={!retirerPossible} onClick={toutEffacer} />
             <Commande parle={parle} icone="ampoule" texte="Besoin d’aide ?" className={g('aide').trim()} disabled={!enCours} onClick={surAide} />
             {btnImage}{btnPhrase}{btnSyllabes}
             {lettres && cesures && <button type="button" onClick={() => setCesures(false)}>Masquer les césures</button>}
@@ -382,9 +399,9 @@ export default function Jeu({ pack, tache, code, stockage, deps, base = '/', onF
         </>
       )}
 
-      {(!imageAbsente && /\bIA\b/.test(carte.licence || '')) || lettres
+      {imageIA || lettres
         ? <p className="mention-ia" style={{ fontSize: '0.9rem', margin: '0.5rem 0' }}>
-            {!imageAbsente && /\bIA\b/.test(carte.licence || '') ? 'Image créée par une IA. ' : ''}{lettres ? 'Voix de synthèse (Microsoft Azure).' : ''}
+            {imageIA ? 'Image créée par une IA. ' : ''}{lettres ? 'Voix de synthèse (Microsoft Azure).' : ''}
           </p> : null}
 
       {!epure && <p><button type="button" className="discret" onClick={onAccueil}>Retour à l’accueil</button></p>}

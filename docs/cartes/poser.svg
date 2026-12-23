@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 480 480">
+  <rect width="480" height="480" fill="#fff6dc"/>
+  <!-- zone de construction de l'habillage « album » -->
+  <rect x="20" y="44" width="440" height="224" rx="34" fill="#ffffff" stroke="#ef6c57" stroke-width="8" stroke-dasharray="20 12"/>
+  <!-- consonne posée (bleu) -->
+  <g>
+    <rect x="62" y="80" width="156" height="156" rx="36" fill="#2b2b2b"/>
+    <rect x="54" y="72" width="156" height="156" rx="36" fill="#7cc0f2" stroke="#2b2b2b" stroke-width="7"/>
+    <text x="132" y="186" font-family="Arial-BoldMT, Arial" font-weight="bold" font-size="112" text-anchor="middle" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="6" stroke-linejoin="round">m</text>
+  </g>
+  <!-- case vide -->
+  <rect x="262" y="72" width="156" height="156" rx="36" fill="none" stroke="#ef6c57" stroke-width="7" stroke-dasharray="17 11"/>
+  <!-- voyelle (rose) en train d'être posée -->
+  <g transform="rotate(-7 350 252)">
+    <rect x="280" y="182" width="156" height="156" rx="36" fill="#2b2b2b"/>
+    <rect x="272" y="174" width="156" height="156" rx="36" fill="#ff9c8f" stroke="#2b2b2b" stroke-width="7"/>
+    <text x="350" y="288" font-family="Arial-BoldMT, Arial" font-weight="bold" font-size="112" text-anchor="middle" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="6" stroke-linejoin="round">a</text>
+  </g>
+  <!-- main : index posé sur le cube -->
+  <path d="M 338 316 C 338 296 368 296 368 316 L 368 366 C 372 354 396 354 398 372 C 402 362 424 364 426 382 C 432 374 452 378 452 396 L 452 430 C 452 460 438 480 432 500 L 334 500 C 326 470 296 442 280 420 C 268 402 288 388 304 400 L 338 428 Z"
+        fill="#f6c9a4" stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M 368 366 L 368 402 M 398 372 L 398 406 M 426 382 L 426 410" fill="none" stroke="#2b2b2b" stroke-width="7" stroke-linecap="round"/>
+</svg>

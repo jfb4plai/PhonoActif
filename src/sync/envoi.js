@@ -38,6 +38,7 @@ export async function chargerTache(token, supabase) {
     mots: Array.isArray(j.mots) ? j.mots.filter(m => typeof m === 'string') : [],
     ...(j.niveau === 'maternelle' ? { niveau: 'maternelle' } : {}), // absent ou inconnu = primaire (serveur sans la colonne niveau)
     ...(j.entree === 'ecrite' ? { entree: 'ecrite', copie: [5, 3, 2].includes(j.copie) ? j.copie : 0 } : {}), // absent ou inconnu = audio (serveur sans la migration)
+    ...(j.cartes_consignes === true ? { cartes: true } : {}), // absent = pas de cartes (serveur sans la migration)
     ...(j.stats_anonymes === true ? { statsAnonymes: true } : {}), // option de classe ; absent = désactivé (serveur sans la migration)
     ...(j.felicitation === 'carte' ? { felicitation: 'carte' } : {}), // absent ou inconnu = page (serveur sans la colonne)
     ...(['voix', 'non'].includes(j.consignes) ? { consignes: j.consignes } : {}) }; // serveur sans les champs : comportement d'avant ; « auto » = pas de valeur (la règle automatique s'applique)

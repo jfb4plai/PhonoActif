@@ -10,7 +10,7 @@ export const REGLAGES_DU_NIVEAU = {
 };
 
 // Options qui n'ont pas de sens en maternelle : pas de mot à construire, donc ni cubes en trop, ni accents, ni blocs, ni lettre muette, ni syllabes.
-const MASQUEES_MATERNELLE = new Set(['mode', 'habillage', 'intrus', 'accents', 'blocs', 'muet', 'syllabes', 'commandes', 'consignes', 'entree', 'copie']);
+const MASQUEES_MATERNELLE = new Set(['mode', 'habillage', 'intrus', 'accents', 'blocs', 'muet', 'syllabes', 'commandes', 'consignes', 'cartes', 'entree', 'copie']);
 
 export const niveauDe = tache => (tache && tache.niveau === 'maternelle' ? 'maternelle' : 'primaire');
 // Mode classe : seulement en maternelle, et jamais avec un lien personnel d'élève (code + clé). Une tâche enregistrée peut avoir un lien « tableau » (jeton + classe=1) : mêmes mots, sans code, rien n'est envoyé.

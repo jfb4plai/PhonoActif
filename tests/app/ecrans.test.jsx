@@ -54,7 +54,7 @@ describe('Accueil', () => {
     const { user } = monter({ deps: { hash: '#/lien?pack=essai&mode=sans&habillage=album' } });
     const lien = screen.getByLabelText(/Lien de la tâche/);
     expect(lien.value).toContain('mode=sans');
-    await user.selectOptions(screen.getByLabelText(/Cartes/), 'avec');
+    await user.selectOptions(screen.getByLabelText('Cartes'), 'avec');
     expect(lien.value).toContain('mode=avec');
     await user.selectOptions(screen.getByLabelText(/Habillage/), 'sobre');
     expect(lien.value).toContain('habillage=sobre');

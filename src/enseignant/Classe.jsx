@@ -21,7 +21,7 @@ const MODES = [
   ['feuille', 'Sur une feuille à imprimer', 'Image et trois lettres à entourer, avec un corrigé pour vous. Même série de mots que le tableau.'],
   ['tablette', 'Sur tablette, un lien par élève', 'Chaque enfant a son code et son QR-code ; ses résultats arrivent dans le tableau « Résultats ».']
 ];
-const PAS_DE_TACHE = { modeMot: REGLAGES_PAR_DEFAUT.modeMot, habillage: REGLAGES_PAR_DEFAUT.habillage, nbIntrus: REGLAGES_PAR_DEFAUT.nbIntrus, exigerAccents: REGLAGES_PAR_DEFAUT.exigerAccents, syllabes: REGLAGES_PAR_DEFAUT.syllabes, vitesse: REGLAGES_PAR_DEFAUT.vitesse, vitesseVerrou: REGLAGES_PAR_DEFAUT.vitesseVerrou, consignes: 'auto', niveau: 'primaire', entree: 'audio', copie: 0 };
+const PAS_DE_TACHE = { modeMot: REGLAGES_PAR_DEFAUT.modeMot, habillage: REGLAGES_PAR_DEFAUT.habillage, nbIntrus: REGLAGES_PAR_DEFAUT.nbIntrus, exigerAccents: REGLAGES_PAR_DEFAUT.exigerAccents, syllabes: REGLAGES_PAR_DEFAUT.syllabes, vitesse: REGLAGES_PAR_DEFAUT.vitesse, vitesseVerrou: REGLAGES_PAR_DEFAUT.vitesseVerrou, consignes: 'auto', cartes: false, niveau: 'primaire', entree: 'audio', copie: 0 };
 
 export default function Classe({ client, userId, classe, base, catalogue = [], modeles = [], jouer, onRetour, onSupprimer }) {
   const master = classe.role === 'master';
@@ -400,6 +400,8 @@ export default function Classe({ client, userId, classe, base, catalogue = [], m
                 <option value="non">Non</option>
               </select>
               <p className="aide">Pour P1 à P3, élèves qui ne lisent pas encore : la voix dit la consigne au départ, un encouragement tiré au hasard quand le mot est juste (« Bravo ! », « Super ! »…), une phrase d’aide quand il est faux (« Presque ! On regarde ensemble. ») puis rejoue le mot. Sans ce réglage, l’élève n’entend que le mot et ses lettres : les messages écrits ne sont pas lus. « Automatique » revient à « Non » ici, car les commandes épurées ne sont pas encore réglables dans une tâche enregistrée.</p>
+              <label htmlFor="ens-cartes"><input id="ens-cartes" type="checkbox" checked={!!tache.cartes} onChange={e => setTache(t => ({ ...t, cartes: e.target.checked }))} /> Cartes de consignes</label>
+              <p className="aide">Pour les élèves qui ne lisent pas encore, ou qui perdent la consigne : des photos montrent l’action à faire, au moment où la consigne est donnée. Exemple : au départ, « écouter » puis « poser les lettres ». Sans la voix, les photos s’affichent quand même. Ces cartes n’ont pas encore été essayées avec des élèves.</p>
             </details>
             </>)}
           </>)}

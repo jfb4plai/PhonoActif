@@ -69,6 +69,7 @@ function tacheDepuisRequete(requete) {
   if (VALEURS_COMMANDES.includes(commandes)) tache.commandes = commandes;
   const consignes = p.get('consignes');
   if (VALEURS_CONSIGNES.includes(consignes)) tache.consignes = consignes;
+  if (p.get('cartes') === '1') tache.cartes = true;
   const felicitation = p.get('felicitation');
   if (VALEURS_FELICITATION.includes(felicitation)) tache.felicitation = felicitation;
   const vitesse = Number(p.get('vitesse'));
@@ -122,6 +123,7 @@ export function ecrireAdresse(base, ecran, tache, carte) {
   if (tache.niveau === 'maternelle' && Number.isInteger(tache.nb) && tache.nb >= 1) reglages.push(`nb=${tache.nb}`);
   if (tache.casse === 'majuscules' || (tache.niveau === 'maternelle' && tache.casse === 'minuscules')) reglages.push(`casse=${tache.casse}`); // « minuscules » = défaut, absent de l'adresse sauf en maternelle (où le départ est « majuscules »)
   if (VALEURS_CONSIGNES.includes(tache.consignes)) reglages.push(`consignes=${tache.consignes}`); // absent = automatique
+  if (tache.cartes === true && tache.niveau !== 'maternelle') reglages.push('cartes=1'); // cartes de consignes : désactivées par défaut, absent de l'adresse
   if (tache.niveau === 'maternelle' && tache.felicitation === 'carte') reglages.push('felicitation=carte'); // « page » = défaut, absent de l'adresse
   if (tache.commandes === 'epure') reglages.push('commandes=epure'); // « complet » = défaut, absent de l'adresse
   // Lien « tableau » d'une tâche de maternelle enregistrée : jeton + série, sans code d'élève (les mots viennent de la tâche).

@@ -163,3 +163,9 @@ test('chargerTache : consignes « voix » ou « non » transmises ; « auto », 
   for (const v of ['voix', 'non']) assert.equal((await chargerTache(TOKEN, supa(() => ({ status: 200, corps: { ...base, consignes: v } })))).consignes, v);
   for (const v of ['auto', undefined, 'oui', 7]) assert.ok(!('consignes' in await chargerTache(TOKEN, supa(() => ({ status: 200, corps: { ...base, consignes: v } })))), String(v));
 });
+
+test('chargerTache : cartes_consignes vrai donne cartes ; absent ou autre valeur : champ absent', async () => {
+  const base = { pack: 'demo', mode_mot: 'avec', habillage: 'sobre', nb_intrus: 2, exiger_accents: true };
+  assert.equal((await chargerTache(TOKEN, supa(() => ({ status: 200, corps: { ...base, cartes_consignes: true } })))).cartes, true);
+  for (const v of [false, 'true', 1, undefined]) assert.ok(!('cartes' in await chargerTache(TOKEN, supa(() => ({ status: 200, corps: { ...base, cartes_consignes: v } })))));
+});

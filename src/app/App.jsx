@@ -122,7 +122,7 @@ function AppEleve({ deps, hash, partie }) {
       .then(t => {
         if (!actif) return;
         // Tâche de maternelle : les valeurs de départ du niveau (majuscules, commandes épurées) s'appliquent après celles du serveur.
-        setTache(x => ({ ...x, pack: t.pack, modeMot: t.modeMot, habillage: t.habillage, nbIntrus: t.nbIntrus, exigerAccents: t.exigerAccents, syllabes: t.syllabes, vitesse: t.vitesse, vitesseVerrou: t.vitesseVerrou, mots: t.mots, consignes: t.consignes, ...(t.felicitation ? { felicitation: t.felicitation } : {}), statsAnonymes: t.statsAnonymes === true, entree: t.entree === 'ecrite' ? 'ecrite' : 'audio', copie: t.copie || 0, // tâche en ligne : le serveur fait foi, l'adresse ne change ni l'entrée ni la durée
+        setTache(x => ({ ...x, pack: t.pack, modeMot: t.modeMot, habillage: t.habillage, nbIntrus: t.nbIntrus, exigerAccents: t.exigerAccents, syllabes: t.syllabes, vitesse: t.vitesse, vitesseVerrou: t.vitesseVerrou, mots: t.mots, consignes: t.consignes, ...(t.felicitation ? { felicitation: t.felicitation } : {}), statsAnonymes: t.statsAnonymes === true, entree: t.entree === 'ecrite' ? 'ecrite' : 'audio', copie: t.copie || 0, cartes: t.cartes === true, // tâche en ligne : le serveur fait foi, l'adresse ne change ni l'entrée ni la durée
           ...(t.niveau === 'maternelle' ? { ...REGLAGES_DU_NIVEAU.maternelle, classe: !!(adresse.tache && adresse.tache.classe === true && !adresse.tache.cle && !adresse.tache.codeEleve), niveau: 'maternelle' } : {}) })); // tâche enregistrée : codes d'élèves, sauf lien « tableau » (classe=1 explicite, sans code personnel)
         setEtatTache('ok');
       })

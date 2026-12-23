@@ -145,3 +145,18 @@ body { font-family: Arial, Helvetica, sans-serif; font-size: 18px; }
 .choix-initiale .cube.ecartee { opacity: 0.3; }
 .choix-initiale .cube.choisie { outline: 5px solid var(--acc); outline-offset: 3px; opacity: 1; }
 .choix-initiale .cube:disabled.choisie { opacity: 1; }
+
+/* Cartes de consignes : la phrase dite, en photos, au-dessus de l'image du mot. */
+.bandeau-cartes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; min-height: 88px; margin: 0 0 0.5rem; }
+.bandeau-cartes img { width: 88px; height: 88px; object-fit: cover; border: 1px solid var(--texte); border-radius: var(--rayon); }
+.bandeau-cartes .reecouter { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 600px) { .bandeau-cartes { min-height: 64px; } .bandeau-cartes img { width: 64px; height: 64px; } }
+/* Écran bas (tablette en paysage, petit téléphone) : la place prise par les cartes est rendue par le cadre de l'image, pour que les commandes restent visibles. */
+@media (max-height: 860px) {
+  .bandeau-cartes { min-height: 64px; }
+  .bandeau-cartes img { width: 64px; height: 64px; }
+  .jeu-cartes .carte-jeu { height: 184px; }
+  .jeu-cartes .carte-jeu img { max-height: 150px; }
+  .jeu-cartes.jeu-epure .carte-jeu { height: 152px; min-height: 0; }
+  .jeu-cartes.jeu-epure .carte-jeu img { max-height: 120px; }
+}

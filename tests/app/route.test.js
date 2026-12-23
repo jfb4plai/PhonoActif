@@ -207,3 +207,12 @@ test('entrée écrite : absente de l\'adresse par défaut, aller-retour avec la 
   const hors = lireAdresse('#/jeu?pack=x&entree=autre&copie=7').tache;
   assert.equal(hors.entree, undefined); assert.equal(hors.copie, undefined);
 });
+
+test('cartes de consignes : écrites seulement si activées, jamais en maternelle, autres valeurs ignorées', () => {
+  const url = ecrireAdresse('https://exemple.test/', 'jeu', { ...TACHE, cartes: true });
+  assert.ok(url.includes('&cartes=1'));
+  assert.equal(lireAdresse(hashDe(url)).tache.cartes, true);
+  assert.ok(!ecrireAdresse('https://exemple.test/', 'jeu', TACHE).includes('cartes'));
+  assert.ok(!ecrireAdresse('https://exemple.test/', 'jeu', { ...TACHE, cartes: true, niveau: 'maternelle' }).includes('cartes'));
+  for (const v of ['0', 'x']) assert.ok(!('cartes' in lireAdresse(`#/jeu?pack=p&cartes=${v}`).tache), v);
+});
