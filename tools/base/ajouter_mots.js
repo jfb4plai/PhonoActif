@@ -26,10 +26,11 @@ const ecrire = (f, d) => writeFile(f, JSON.stringify(d, null, 1) + '\n', 'utf8')
 const SOURCE = "Canva (génération d'images par IA, compte éducation), style papier découpé, fond bleu ciel";
 const LICENCE = "Image générée par IA (Canva, compte éducation), usage scolaire non commercial";
 
-const fichiersDeFiche = f => [f.image_sans_mot, f.phraseAudio, ...(f.etats || []).map(e => e.fichier), ...(f.syllabes || []).map(s => s.fichier)].filter(Boolean);
+const fichiersDeFiche = f => [f.image_sans_mot, f.phraseAudio, ...(f.etats || []).map(e => e.fichier), ...(f.etatsEcrit || []).map(e => e.fichier), ...(f.syllabes || []).map(s => s.fichier)].filter(Boolean);
 
 async function ajouter(chemin) {
   const lot = await lire(chemin);
+  const SRC = lot.source || SOURCE, LIC = lot.licence || LICENCE;   // un lot peut déclarer sa propre provenance (ex. Leonardo)
   const fiches = await lire(path.join(base, 'fiches.json'));
   const existants = new Map(fiches.map(f => [f.id, f]));
   const lexique = await chargerLexique(path.join(racine, 'data', 'lexique.json'));
@@ -39,7 +40,7 @@ async function ajouter(chemin) {
     nom: lot.nom, titre: lot.titre || lot.nom, visibilite: 'commun',
     // les fichiers de génération (a-generer, phrases) couvrent TOUT le lot, même les mots déjà ajoutés : on peut relancer l'outil sans perdre la liste d'audio
     // mot sans « image » dans le fichier de lot (mot abstrait, décision de JF) : fiche sans image, comme moi ou pour
-    cartes: lot.mots.map(m => ({ mot: m.mot, niveau: m.niveau || lot.niveau, ...(m.image ? { image: `images/${identifiantCarte(m.mot)}.png`, source: SOURCE, licence: LICENCE } : {}), phrase: m.phrase || '' }))
+    cartes: lot.mots.map(m => ({ mot: m.mot, niveau: m.niveau || lot.niveau, ...(m.image ? { image: `images/${identifiantCarte(m.mot)}.png`, source: SRC, licence: LIC } : {}), phrase: m.phrase || '' }))
   };
   const r = construirePackLettres({ pack, lexique, corrections });
   const parMot = new Map(lot.mots.map(m => [m.mot, m]));
@@ -72,7 +73,7 @@ async function ajouter(chemin) {
     if (!f) { rattachees.push(`${e.mot} : fiche introuvable`); continue; }
     const src = path.resolve(racine, e.image);
     if (!existsSync(src)) throw new Error(`Image introuvable pour « ${e.mot} » : ${src}`);
-    f.image_sans_mot = `images/${f.id}.png`; f.source = f.source || SOURCE; f.licence = f.licence || LICENCE;
+    f.image_sans_mot = `images/${f.id}.png`; f.source = lot.source || f.source || SOURCE; f.licence = lot.licence || f.licence || LICENCE;
     await copyFile(src, path.join(base, 'assets', f.image_sans_mot));
     rattachees.push(`${e.mot} : image rattachée`);
   }

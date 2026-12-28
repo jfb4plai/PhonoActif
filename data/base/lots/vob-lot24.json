@@ -1,0 +1,214 @@
+{
+ "nom": "vob-lot24",
+ "titre": "VOB : 29 mots dont l'image existait déjà",
+ "niveau": "P3",
+ "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+ "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+ "mots": [
+  {
+   "mot": "niche",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot24/200/niche.png",
+   "phrase": "La niche est orange.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "rose",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot24/200/rose.png",
+   "phrase": "La rose sent bon.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "soupe",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot24/200/soupe.png",
+   "phrase": "La soupe est chaude.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "tarte",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot24/200/tarte.png",
+   "phrase": "Je coupe la tarte.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "tasse",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot24/200/tasse.png",
+   "phrase": "La tasse est orange.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "abeille",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/abeille.png",
+   "phrase": "L'abeille vole.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "baignoire",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/baignoire.png",
+   "phrase": "La baignoire est blanche.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "banc",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/banc.png",
+   "phrase": "Le banc est en bois.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "barque",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/barque.png",
+   "phrase": "La barque est sur l'eau.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "bol",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/bol.png",
+   "phrase": "Le bol est vide.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "bonbon",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/bonbon.png",
+   "phrase": "Je mange un bonbon.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "botte",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/botte.png",
+   "phrase": "La botte est jaune.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "carotte",
+   "niveau": "P4",
+   "image": "docs/images-leonardo/lot24/200/carotte.png",
+   "phrase": "La carotte est orange.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "cerise",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/cerise.png",
+   "phrase": "La cerise est rouge.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "cloche",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/cloche.png",
+   "phrase": "La cloche sonne.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "clou",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/clou.png",
+   "phrase": "Le clou est pointu.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "collier",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/collier.png",
+   "phrase": "Le collier est rouge.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "corde",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/corde.png",
+   "phrase": "La corde est enroulée.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "dent",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/dent.png",
+   "phrase": "La dent est blanche.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "escalier",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/escalier.png",
+   "phrase": "Je monte l'escalier.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "été",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/ete.png",
+   "phrase": "En été, il fait chaud.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "grenouille",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/grenouille.png",
+   "phrase": "La grenouille est verte.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "lunette",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/lunette.png",
+   "phrase": "La lunette est rouge.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "magasin",
+   "niveau": "P4",
+   "image": "docs/images-leonardo/lot24/200/magasin.png",
+   "phrase": "Le magasin est ouvert.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "nuage",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/nuage.png",
+   "phrase": "Le nuage est blanc.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "oignon",
+   "niveau": "P6",
+   "image": "docs/images-leonardo/lot24/200/oignon.png",
+   "phrase": "Je coupe un oignon.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "parapluie",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/parapluie.png",
+   "phrase": "Le parapluie est rouge.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "pont",
+   "niveau": "P4",
+   "image": "docs/images-leonardo/lot24/200/pont.png",
+   "phrase": "Le pont passe sur l'eau.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "ruche",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot24/200/ruche.png",
+   "phrase": "La ruche est jaune.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  }
+ ],
+ "images_existantes": [],
+ "phrases_existantes": []
+}

@@ -1,0 +1,14 @@
+{
+ "nom": "vob-leonardo-serie9",
+ "titre": "VOB P1 : 3 mots illustrés avec Leonardo (série 9)",
+ "niveau": "P1",
+ "source": "Leonardo.Ai (nano-banana-2-lite, génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé par tools/fond_bleu.py",
+ "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+ "mots": [
+  { "mot": "corde", "niveau": "P1", "image": "docs/images-leonardo/serie-vob-9/corde.png", "phrase": "La corde est enroulée.", "commentaire": "série 9 Leonardo ; phrase proposée d'après l'image, à valider" },
+  { "mot": "lunette", "niveau": "P1", "image": "docs/images-leonardo/serie-vob-9/lunette.png", "phrase": "La lunette est rouge.", "commentaire": "série 9 Leonardo ; l'image montre une paire de lunettes, le mot est au singulier : à trancher ; phrase à valider" },
+  { "mot": "ruche", "niveau": "P1", "image": "docs/images-leonardo/serie-vob-9/ruche.png", "phrase": "La ruche est jaune.", "commentaire": "série 9 Leonardo ; phrase proposée d'après l'image, à valider" }
+ ],
+ "images_existantes": [],
+ "phrases_existantes": []
+}
