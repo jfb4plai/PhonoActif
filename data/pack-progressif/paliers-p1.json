@@ -1,5 +1,5 @@
 {
- "_note": "Source unique des mots du pack progressif P1 (apport de Virginie). Toute modification de mots (demandée ou non) : éditer ce fichier puis lancer python -I -X utf8 tools/mots_par_pack_xlsx.py (met à jour docs/mots-par-pack-v2.xlsx). Règle de JF, 2026-11-23. Mis à jour le 2026-11-23 : lot 19 validé par JF (bain, soleil, chou, cochon, chien, jouet, robinet, poulet ; sein, sain, chéri, fichu, léché, volet, minet, sujet sortis ; conseils de Virginie contrôlés par tools/pack_progressif_controle.py). 2026-11-23 : lot 20 validé par JF (moto, lièvre, clé, lavabo, kimono, caméra, pâté entrent ; ici, vivre, avril, safari, révolu, déjà, cela sortent ; lot 21 à part). 2026-11-23 : pâté remplacé par salade (palier F) à la demande de JF (image pâté non lisible). 2026-11-23 : lot 21 validé par JF, option B (tomate, cabane, vase, manège à la place de canapé, pavé, pédalo, mécano).",
+ "_note": "Source unique des mots du pack progressif P1 (apport de Virginie). Toute modification de mots (demandée ou non) : éditer ce fichier puis lancer python -I -X utf8 tools/mots_par_pack_xlsx.py (met à jour docs/mots-par-pack-v2.xlsx). Règle de JF, 2026-11-23. Mis à jour le 2026-11-23 : lot 19 validé par JF (bain, soleil, chou, cochon, chien, jouet, robinet, poulet ; sein, sain, chéri, fichu, léché, volet, minet, sujet sortis ; conseils de Virginie contrôlés par tools/pack_progressif_controle.py). 2026-11-23 : lot 20 validé par JF (moto, lièvre, clé, lavabo, kimono, caméra, pâté entrent ; ici, vivre, avril, safari, révolu, déjà, cela sortent ; lot 21 à part). 2026-11-23 : pâté remplacé par salade (palier F) à la demande de JF (image pâté non lisible). 2026-11-23 : lot 21 validé par JF, option B (tomate, cabane, vase, manège à la place de canapé, pavé, pédalo, mécano). 2026-12-28 : 10 mots déjà illustrés ajoutés à la demande de JF (6a souris ; 6b avion, lion ; 6d lapin, sapin ; 6e poire, étoile ; 8 chat, chapeau, bouche).",
  "paliers": [
   {
    "id": "1",
@@ -83,7 +83,8 @@
    "mots": [
     "fou",
     "mou",
-    "filou"
+    "filou",
+    "souris"
    ],
    "annonce": "Le son « ou » (fou, mou, filou)."
   },
@@ -93,7 +94,9 @@
    "mots": [
     "savon",
     "salon",
-    "melon"
+    "melon",
+    "avion",
+    "lion"
    ],
    "annonce": "Le son « on » (savon, salon, melon)."
   },
@@ -112,7 +115,9 @@
    "mots": [
     "fin",
     "vin",
-    "marin"
+    "marin",
+    "lapin",
+    "sapin"
    ],
    "annonce": "Le son « in » (fin, vin, marin)."
   },
@@ -122,7 +127,9 @@
    "mots": [
     "roi",
     "moi",
-    "foi"
+    "foi",
+    "poire",
+    "étoile"
    ],
    "annonce": "Le son « oi » (roi, moi, foi)."
   },
@@ -156,7 +163,10 @@
    "mots": [
     "chou",
     "cochon",
-    "chien"
+    "chien",
+    "chat",
+    "chapeau",
+    "bouche"
    ],
    "annonce": "Le son « ch » (chou, cochon, chien)."
   },

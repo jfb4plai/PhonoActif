@@ -8,11 +8,11 @@ import { construirePack } from '../../tools/base/ajouter_pack_progressif.js';
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const source = JSON.parse(await readFile(path.join(RACINE, 'data', 'pack-progressif', 'paliers-p1.json'), 'utf8'));
 
-test('pack progressif : 18 paliers, 93 mots distincts, annonces sans jargon', () => {
+test('pack progressif : 18 paliers, 103 mots distincts, annonces sans jargon', () => {
   assert.deepEqual(source.paliers.map(p => p.id), ['1', '2', '3', '4', '5', '6a', '6b', '6c', '6d', '6e', '6f', '7', '8', '9', '10', '11', '12', 'F']);
   const mots = source.paliers.flatMap(p => p.mots);
-  assert.equal(mots.length, 93);
-  assert.equal(new Set(mots).size, 93);
+  assert.equal(mots.length, 103);
+  assert.equal(new Set(mots).size, 103);
   for (const p of source.paliers) {
     assert.ok(p.annonce && p.annonce.length > 5, `annonce du palier ${p.id}`);
     assert.doesNotMatch(p.annonce, /CVC|décision/i);

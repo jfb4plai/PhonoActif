@@ -279,12 +279,12 @@
   "id": "pack-progressif-p1",
   "entree": {
    "id": "pack-progressif-p1",
-   "label": "Pack progressif P1 (93 mots, 18 paliers)"
+   "label": "Pack progressif P1 (103 mots, 18 paliers)"
   },
   "manifeste": {
    "nom": "pack-progressif-p1",
    "mode": "lettres",
-   "titre": "Pack progressif P1 (93 mots, 18 paliers)",
+   "titre": "Pack progressif P1 (103 mots, 18 paliers)",
    "paliers": [
     {
      "id": "1",
@@ -369,7 +369,8 @@
      "mots": [
       "fou",
       "mou",
-      "filou"
+      "filou",
+      "souris"
      ]
     },
     {
@@ -379,7 +380,9 @@
      "mots": [
       "savon",
       "salon",
-      "melon"
+      "melon",
+      "avion",
+      "lion"
      ]
     },
     {
@@ -398,7 +401,9 @@
      "mots": [
       "fin",
       "vin",
-      "marin"
+      "marin",
+      "lapin",
+      "sapin"
      ]
     },
     {
@@ -408,7 +413,9 @@
      "mots": [
       "roi",
       "moi",
-      "foi"
+      "foi",
+      "poire",
+      "etoile"
      ]
     },
     {
@@ -442,7 +449,10 @@
      "mots": [
       "chou",
       "cochon",
-      "chien"
+      "chien",
+      "chat",
+      "chapeau",
+      "bouche"
      ]
     },
     {
@@ -553,17 +563,24 @@
    "fou",
    "mou",
    "filou",
+   "souris",
    "savon",
    "salon",
    "melon",
+   "avion",
+   "lion",
    "maman",
    "an",
    "fin",
    "vin",
    "marin",
+   "lapin",
+   "sapin",
    "roi",
    "moi",
    "foi",
+   "poire",
+   "etoile",
    "feu",
    "jeu",
    "eau",
@@ -577,6 +594,9 @@
    "chou",
    "cochon",
    "chien",
+   "chat",
+   "chapeau",
+   "bouche",
    "nez",
    "jet",
    "jouet",

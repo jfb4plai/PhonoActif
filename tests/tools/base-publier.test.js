@@ -41,7 +41,7 @@ test('publier sur la vraie base : au moins 156 mots triés, fiches < 600 Ko, tou
   const catalogue = await lire(path.join(sortie, 'catalogue.json'));
   assert.deepEqual(catalogue.map(c => c.mot), [...catalogue.map(c => c.mot)].sort((a, b) => a.localeCompare(b, 'fr')));
   const chat = catalogue.find(c => c.id === 'chat');
-  assert.deepEqual({ ...chat, packs: undefined }, { id: 'chat', mot: 'chat', ipa: 'ʃa', nbSyllabes: 1, cubes: ['ch', 'a', 't'], sons: ['ch', 'a'], image: true, phrase: true, syllabes: true, audio: chat.audio, packs: undefined, ecrit: false, ecritAVerifier: false });
+  assert.deepEqual({ ...chat, packs: undefined }, { id: 'chat', mot: 'chat', ipa: 'ʃa', nbSyllabes: 1, cubes: ['ch', 'a', 't'], sons: ['ch', 'a'], image: true, phrase: true, syllabes: true, audio: chat.audio, packs: undefined, ecrit: true, ecritAVerifier: false });
   assert.match(chat.audio, /^audio\/.+\.mp3$/); // fichier du mot entier (dernier état), pour le bouton « Écouter » du catalogue
   assert.ok((await stat(path.join(sortie, 'fiches.json'))).size < 600 * 1024);
   const fiches = await lire(path.join(sortie, 'fiches.json'));

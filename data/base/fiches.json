@@ -1028,6 +1028,24 @@
   "origine": [
    "p1-100",
    "p1-20-images"
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3"
+   },
+   {
+    "lettres": "ch",
+    "fichier": "audio/283_0.mp3"
+   },
+   {
+    "lettres": "cha",
+    "fichier": "audio/283_61_-30.mp3"
+   },
+   {
+    "lettres": "chat",
+    "fichier": "audio/283_61_-30.mp3"
+   }
   ]
  },
  {
@@ -5414,6 +5432,32 @@
   "origine": [
    "p1-100",
    "p1-20-images"
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "s",
+    "fichier": "audio/73_0.mp3"
+   },
+   {
+    "lettres": "so",
+    "fichier": "audio/73_6f_-30.mp3"
+   },
+   {
+    "lettres": "sou",
+    "fichier": "audio/73_75_-30.mp3"
+   },
+   {
+    "lettres": "sour",
+    "fichier": "audio/73_75_281_-30.mp3"
+   },
+   {
+    "lettres": "souri",
+    "fichier": "audio/73_75_281_69_-30.mp3"
+   },
+   {
+    "lettres": "souris",
+    "fichier": "audio/73_75_281_69_-30.mp3"
+   }
   ]
  },
  {
@@ -6796,7 +6840,30 @@
   "statut": "valide",
   "origine": [
    "p1-illustre-2"
-  ]
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "l",
+    "fichier": "audio/6c_0.mp3"
+   },
+   {
+    "lettres": "la",
+    "fichier": "audio/6c_61_-30.mp3"
+   },
+   {
+    "lettres": "lap",
+    "fichier": "audio/6c_61_-30.mp3"
+   },
+   {
+    "lettres": "lapi",
+    "fichier": "audio/6c_61_70_69_-30.mp3"
+   },
+   {
+    "lettres": "lapin",
+    "fichier": "audio/6c_61_70_25b_303_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true
  },
  {
   "id": "fenetre",
@@ -7062,7 +7129,38 @@
   "statut": "valide",
   "origine": [
    "p1-illustre-2"
-  ]
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3"
+   },
+   {
+    "lettres": "ch",
+    "fichier": "audio/283_0.mp3"
+   },
+   {
+    "lettres": "cha",
+    "fichier": "audio/283_61_-30.mp3"
+   },
+   {
+    "lettres": "chap",
+    "fichier": "audio/283_61_-30.mp3"
+   },
+   {
+    "lettres": "chape",
+    "fichier": "audio/283_61_70_-30.mp3"
+   },
+   {
+    "lettres": "chapea",
+    "fichier": "audio/283_61_70_61_-30.mp3"
+   },
+   {
+    "lettres": "chapeau",
+    "fichier": "audio/283_61_70_6f_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true
  },
  {
   "id": "chateau",
@@ -7504,6 +7602,28 @@
   "statut": "valide",
   "origine": [
    "p1-illustre-2"
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "a",
+    "fichier": "audio/61_0.mp3"
+   },
+   {
+    "lettres": "av",
+    "fichier": "audio/61_76_-30.mp3"
+   },
+   {
+    "lettres": "avi",
+    "fichier": "audio/61_76_69_-30.mp3"
+   },
+   {
+    "lettres": "avio",
+    "fichier": "audio/61_76_6a_6f_-30.mp3"
+   },
+   {
+    "lettres": "avion",
+    "fichier": "audio/61_76_6a_254_303_-30.mp3"
+   }
   ]
  },
  {
@@ -7726,7 +7846,30 @@
   "statut": "valide",
   "origine": [
    "p1-illustre-3"
-  ]
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "s",
+    "fichier": "audio/73_0.mp3"
+   },
+   {
+    "lettres": "sa",
+    "fichier": "audio/73_61_-30.mp3"
+   },
+   {
+    "lettres": "sap",
+    "fichier": "audio/73_61_-30.mp3"
+   },
+   {
+    "lettres": "sapi",
+    "fichier": "audio/73_61_70_69_-30.mp3"
+   },
+   {
+    "lettres": "sapin",
+    "fichier": "audio/73_61_70_25b_303_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true
  },
  {
   "id": "ballon",
@@ -7946,6 +8089,24 @@
   "statut": "valide",
   "origine": [
    "p1-illustre-3"
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "l",
+    "fichier": "audio/6c_0.mp3"
+   },
+   {
+    "lettres": "li",
+    "fichier": "audio/6c_69_-30.mp3"
+   },
+   {
+    "lettres": "lio",
+    "fichier": "audio/6c_6a_6f_-30.mp3"
+   },
+   {
+    "lettres": "lion",
+    "fichier": "audio/6c_6a_254_303_-30.mp3"
+   }
   ]
  },
  {
@@ -8783,7 +8944,34 @@
   "statut": "valide",
   "origine": [
    "p1-illustre-4"
-  ]
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "é",
+    "fichier": "audio/65_0.mp3"
+   },
+   {
+    "lettres": "ét",
+    "fichier": "audio/65_0.mp3"
+   },
+   {
+    "lettres": "éto",
+    "fichier": "audio/65_74_6f_-30.mp3"
+   },
+   {
+    "lettres": "étoi",
+    "fichier": "audio/65_74_77_61_-30.mp3"
+   },
+   {
+    "lettres": "étoil",
+    "fichier": "audio/65_74_77_61_6c_-30.mp3"
+   },
+   {
+    "lettres": "étoile",
+    "fichier": "audio/65_74_77_61_6c_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true
  },
  {
   "id": "mouton",
@@ -10389,6 +10577,28 @@
   "statut": "valide",
   "origine": [
    "p1-illustre-5"
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "p",
+    "fichier": "audio/70_0.mp3"
+   },
+   {
+    "lettres": "po",
+    "fichier": "audio/70_6f_-30.mp3"
+   },
+   {
+    "lettres": "poi",
+    "fichier": "audio/70_77_61_-30.mp3"
+   },
+   {
+    "lettres": "poir",
+    "fichier": "audio/70_77_61_281_-30.mp3"
+   },
+   {
+    "lettres": "poire",
+    "fichier": "audio/70_77_61_281_-30.mp3"
+   }
   ]
  },
  {
@@ -13168,6 +13378,32 @@
   "statut": "valide",
   "origine": [
    "vob-lot14"
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "b",
+    "fichier": "audio/62_0.mp3"
+   },
+   {
+    "lettres": "bo",
+    "fichier": "audio/62_6f_-30.mp3"
+   },
+   {
+    "lettres": "bou",
+    "fichier": "audio/62_75_-30.mp3"
+   },
+   {
+    "lettres": "bouc",
+    "fichier": "audio/62_75_6b_-30.mp3"
+   },
+   {
+    "lettres": "bouch",
+    "fichier": "audio/62_75_283_-30.mp3"
+   },
+   {
+    "lettres": "bouche",
+    "fichier": "audio/62_75_283_-30.mp3"
+   }
   ]
  },
  {
@@ -21140,6 +21376,254 @@
   "statut": "valide",
   "origine": [
    "maternelle-initiale-lot21"
+  ]
+ },
+ {
+  "id": "corde",
+  "mot": "corde",
+  "lettres": [
+   "c",
+   "o",
+   "r",
+   "d",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "c",
+    "son": "k"
+   },
+   {
+    "g": "o",
+    "son": "o_ouvert"
+   },
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "d",
+    "son": "d"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "co",
+    "fichier": "audio/6b_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cor",
+    "fichier": "audio/6b_254_281_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cord",
+    "fichier": "audio/6b_254_281_64_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "corde",
+    "fichier": "audio/6b_254_281_64_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "kɔʁd",
+    "fichier": "audio/6b_254_281_64_-30.mp3",
+    "cubes": 5
+   }
+  ],
+  "niveau": "P1",
+  "image_sans_mot": "images/corde.png",
+  "source": "Leonardo.Ai (nano-banana-2-lite, génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé par tools/fond_bleu.py",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La corde est enroulée.",
+  "phraseAudio": "audio/phrase-corde.mp3",
+  "statut": "brouillon",
+  "origine": [
+   "vob-leonardo-serie9"
+  ]
+ },
+ {
+  "id": "lunette",
+  "mot": "lunette",
+  "lettres": [
+   "l",
+   "u",
+   "n",
+   "e",
+   "t",
+   "t",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "l",
+    "son": "l"
+   },
+   {
+    "g": "u",
+    "son": "u"
+   },
+   {
+    "g": "n",
+    "son": "n"
+   },
+   {
+    "g": "e",
+    "son": "e_ouvert"
+   },
+   {
+    "g": "tt",
+    "son": "t"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "l",
+    "fichier": "audio/6c_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "lu",
+    "fichier": "audio/6c_79_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "lun",
+    "fichier": "audio/6c_79_6e_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "lune",
+    "fichier": "audio/6c_79_6e_25b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "lunet",
+    "fichier": "audio/6c_79_6e_25b_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "lunett",
+    "fichier": "audio/6c_79_6e_25b_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "lunette",
+    "fichier": "audio/6c_79_6e_25b_74_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ly",
+    "fichier": "audio/6c_79_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "nɛt",
+    "fichier": "audio/6e_25b_74_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "niveau": "P1",
+  "image_sans_mot": "images/lunette.png",
+  "source": "Leonardo.Ai (nano-banana-2-lite, génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé par tools/fond_bleu.py",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La lunette est rouge.",
+  "phraseAudio": "audio/phrase-lunette.mp3",
+  "statut": "brouillon",
+  "origine": [
+   "vob-leonardo-serie9"
+  ]
+ },
+ {
+  "id": "ruche",
+  "mot": "ruche",
+  "lettres": [
+   "r",
+   "u",
+   "c",
+   "h",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "u",
+    "son": "u"
+   },
+   {
+    "g": "ch",
+    "son": "ch"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "r",
+    "fichier": "audio/281_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ru",
+    "fichier": "audio/281_79_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ruc",
+    "fichier": "audio/281_79_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ruch",
+    "fichier": "audio/281_79_283_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ruche",
+    "fichier": "audio/281_79_283_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ʁyʃ",
+    "fichier": "audio/281_79_283_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "niveau": "P1",
+  "image_sans_mot": "images/ruche.png",
+  "source": "Leonardo.Ai (nano-banana-2-lite, génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé par tools/fond_bleu.py",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La ruche est jaune.",
+  "phraseAudio": "audio/phrase-ruche.mp3",
+  "statut": "brouillon",
+  "origine": [
+   "vob-leonardo-serie9"
   ]
  }
 ]
