@@ -279,12 +279,12 @@
   "id": "pack-progressif-p1",
   "entree": {
    "id": "pack-progressif-p1",
-   "label": "Pack progressif P1 (103 mots, 18 paliers)"
+   "label": "Pack progressif P1 (107 mots, 18 paliers)"
   },
   "manifeste": {
    "nom": "pack-progressif-p1",
    "mode": "lettres",
-   "titre": "Pack progressif P1 (103 mots, 18 paliers)",
+   "titre": "Pack progressif P1 (107 mots, 18 paliers)",
    "paliers": [
     {
      "id": "1",
@@ -370,7 +370,9 @@
       "fou",
       "mou",
       "filou",
-      "souris"
+      "souris",
+      "roue",
+      "joue"
      ]
     },
     {
@@ -391,7 +393,9 @@
      "annonce": "Le son « an » (maman, an).",
      "mots": [
       "maman",
-      "an"
+      "an",
+      "ruban",
+      "danse"
      ]
     },
     {
@@ -564,6 +568,8 @@
    "mou",
    "filou",
    "souris",
+   "roue",
+   "joue",
    "savon",
    "salon",
    "melon",
@@ -571,6 +577,8 @@
    "lion",
    "maman",
    "an",
+   "ruban",
+   "danse",
    "fin",
    "vin",
    "marin",

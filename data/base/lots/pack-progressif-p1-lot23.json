@@ -1,0 +1,39 @@
+{
+ "nom": "pack-progressif-p1-lot23",
+ "titre": "Pack progressif P1, lot 23 : roue, joue, ruban, danse",
+ "niveau": "P1",
+ "source": "Leonardo.Ai (nano-banana-2-lite, génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé par tools/fond_bleu.py",
+ "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+ "mots": [
+  {
+   "mot": "roue",
+   "niveau": "P1",
+   "image": "docs/images-leonardo/serie-vob-10/200/roue.png",
+   "phrase": "La roue est en bois.",
+   "commentaire": "image et phrase validées par JF le 2026-12-28"
+  },
+  {
+   "mot": "joue",
+   "niveau": "P1",
+   "image": "docs/images-leonardo/serie-vob-10/200/joue.png",
+   "phrase": "Je touche ma joue.",
+   "commentaire": "image et phrase validées par JF le 2026-12-28"
+  },
+  {
+   "mot": "ruban",
+   "niveau": "P1",
+   "image": "docs/images-leonardo/serie-vob-10/200/ruban.png",
+   "phrase": "Le ruban est rouge.",
+   "commentaire": "image et phrase validées par JF le 2026-12-28"
+  },
+  {
+   "mot": "danse",
+   "niveau": "P1",
+   "image": "docs/images-leonardo/serie-vob-10/200/danse.png",
+   "phrase": "La fille danse.",
+   "commentaire": "image et phrase validées par JF le 2026-12-28"
+  }
+ ],
+ "images_existantes": [],
+ "phrases_existantes": []
+}

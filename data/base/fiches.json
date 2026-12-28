@@ -21625,5 +21625,363 @@
   "origine": [
    "vob-leonardo-serie9"
   ]
+ },
+ {
+  "id": "roue",
+  "mot": "roue",
+  "lettres": [
+   "r",
+   "o",
+   "u",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "ou",
+    "son": "ou"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "r",
+    "fichier": "audio/281_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ro",
+    "fichier": "audio/281_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "rou",
+    "fichier": "audio/281_75_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "roue",
+    "fichier": "audio/281_75_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ʁu",
+    "fichier": "audio/281_75_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "r",
+    "fichier": "audio/281_0.mp3"
+   },
+   {
+    "lettres": "ro",
+    "fichier": "audio/281_6f_-30.mp3"
+   },
+   {
+    "lettres": "rou",
+    "fichier": "audio/281_75_-30.mp3"
+   },
+   {
+    "lettres": "roue",
+    "fichier": "audio/281_75_-30.mp3"
+   }
+  ],
+  "niveau": "P1",
+  "image_sans_mot": "images/roue.png",
+  "source": "Leonardo.Ai (nano-banana-2-lite, génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé par tools/fond_bleu.py",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La roue est en bois.",
+  "phraseAudio": "audio/phrase-roue.mp3",
+  "statut": "valide",
+  "origine": [
+   "pack-progressif-p1-lot23"
+  ]
+ },
+ {
+  "id": "joue",
+  "mot": "joue",
+  "lettres": [
+   "j",
+   "o",
+   "u",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "j",
+    "son": "j"
+   },
+   {
+    "g": "ou",
+    "son": "ou"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "j",
+    "fichier": "audio/292_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "jo",
+    "fichier": "audio/292_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "jou",
+    "fichier": "audio/292_75_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "joue",
+    "fichier": "audio/292_75_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ʒu",
+    "fichier": "audio/292_75_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "j",
+    "fichier": "audio/292_0.mp3"
+   },
+   {
+    "lettres": "jo",
+    "fichier": "audio/292_6f_-30.mp3"
+   },
+   {
+    "lettres": "jou",
+    "fichier": "audio/292_75_-30.mp3"
+   },
+   {
+    "lettres": "joue",
+    "fichier": "audio/292_75_-30.mp3"
+   }
+  ],
+  "niveau": "P1",
+  "image_sans_mot": "images/joue.png",
+  "source": "Leonardo.Ai (nano-banana-2-lite, génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé par tools/fond_bleu.py",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Je touche ma joue.",
+  "phraseAudio": "audio/phrase-joue.mp3",
+  "statut": "valide",
+  "origine": [
+   "pack-progressif-p1-lot23"
+  ]
+ },
+ {
+  "id": "ruban",
+  "mot": "ruban",
+  "lettres": [
+   "r",
+   "u",
+   "b",
+   "a",
+   "n"
+  ],
+  "cubes": [
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "u",
+    "son": "u"
+   },
+   {
+    "g": "b",
+    "son": "b"
+   },
+   {
+    "g": "an",
+    "son": "an"
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "r",
+    "fichier": "audio/281_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ru",
+    "fichier": "audio/281_79_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "rub",
+    "fichier": "audio/281_79_62_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ruba",
+    "fichier": "audio/281_79_62_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ruban",
+    "fichier": "audio/281_79_62_251_303_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ʁy",
+    "fichier": "audio/281_79_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "bɑ̃",
+    "fichier": "audio/62_251_303_-30.mp3",
+    "cubes": 2
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "r",
+    "fichier": "audio/281_0.mp3"
+   },
+   {
+    "lettres": "ru",
+    "fichier": "audio/281_79_-30.mp3"
+   },
+   {
+    "lettres": "rub",
+    "fichier": "audio/281_79_62_-30.mp3"
+   },
+   {
+    "lettres": "ruba",
+    "fichier": "audio/281_79_62_61_-30.mp3"
+   },
+   {
+    "lettres": "ruban",
+    "fichier": "audio/281_79_62_251_303_-30.mp3"
+   }
+  ],
+  "niveau": "P1",
+  "image_sans_mot": "images/ruban.png",
+  "source": "Leonardo.Ai (nano-banana-2-lite, génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé par tools/fond_bleu.py",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le ruban est rouge.",
+  "phraseAudio": "audio/phrase-ruban.mp3",
+  "statut": "valide",
+  "origine": [
+   "pack-progressif-p1-lot23"
+  ]
+ },
+ {
+  "id": "danse",
+  "mot": "danse",
+  "lettres": [
+   "d",
+   "a",
+   "n",
+   "s",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "d",
+    "son": "d"
+   },
+   {
+    "g": "an",
+    "son": "an"
+   },
+   {
+    "g": "s",
+    "son": "s"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "d",
+    "fichier": "audio/64_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "da",
+    "fichier": "audio/64_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "dan",
+    "fichier": "audio/64_251_303_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "dans",
+    "fichier": "audio/64_251_303_73_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "danse",
+    "fichier": "audio/64_251_303_73_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "dɑ̃s",
+    "fichier": "audio/64_251_303_73_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "d",
+    "fichier": "audio/64_0.mp3"
+   },
+   {
+    "lettres": "da",
+    "fichier": "audio/64_61_-30.mp3"
+   },
+   {
+    "lettres": "dan",
+    "fichier": "audio/64_251_303_-30.mp3"
+   },
+   {
+    "lettres": "dans",
+    "fichier": "audio/64_251_303_-30.mp3"
+   },
+   {
+    "lettres": "danse",
+    "fichier": "audio/64_251_303_73_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P1",
+  "image_sans_mot": "images/danse.png",
+  "source": "Leonardo.Ai (nano-banana-2-lite, génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé par tools/fond_bleu.py",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La fille danse.",
+  "phraseAudio": "audio/phrase-danse.mp3",
+  "statut": "valide",
+  "origine": [
+   "pack-progressif-p1-lot23"
+  ]
  }
 ]
