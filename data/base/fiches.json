@@ -1555,14 +1555,13 @@
    },
    {
     "lettres": "pap",
-    "fichier": "audio/70_61_-30.mp3"
+    "fichier": "audio/70_61_70_-30.mp3"
    },
    {
     "lettres": "papa",
     "fichier": "audio/70_61_70_61_-30.mp3"
    }
-  ],
-  "ecritAVerifier": true
+  ]
  },
  {
   "id": "deux",
@@ -6852,7 +6851,7 @@
    },
    {
     "lettres": "lap",
-    "fichier": "audio/6c_61_-30.mp3"
+    "fichier": "audio/6c_61_70_-30.mp3"
    },
    {
     "lettres": "lapi",
@@ -6862,8 +6861,7 @@
     "lettres": "lapin",
     "fichier": "audio/6c_61_70_25b_303_-30.mp3"
    }
-  ],
-  "ecritAVerifier": true
+  ]
  },
  {
   "id": "fenetre",
@@ -7145,7 +7143,7 @@
    },
    {
     "lettres": "chap",
-    "fichier": "audio/283_61_-30.mp3"
+    "fichier": "audio/283_61_70_-30.mp3"
    },
    {
     "lettres": "chape",
@@ -7858,7 +7856,7 @@
    },
    {
     "lettres": "sap",
-    "fichier": "audio/73_61_-30.mp3"
+    "fichier": "audio/73_61_70_-30.mp3"
    },
    {
     "lettres": "sapi",
@@ -7868,8 +7866,7 @@
     "lettres": "sapin",
     "fichier": "audio/73_61_70_25b_303_-30.mp3"
    }
-  ],
-  "ecritAVerifier": true
+  ]
  },
  {
   "id": "ballon",
@@ -14235,14 +14232,13 @@
    },
    {
     "lettres": "ép",
-    "fichier": "audio/65_0.mp3"
+    "fichier": "audio/65_70_-30.mp3"
    },
    {
     "lettres": "épi",
     "fichier": "audio/65_70_69_-30.mp3"
    }
-  ],
-  "ecritAVerifier": true
+  ]
  },
  {
   "id": "midi",
@@ -22245,14 +22241,13 @@
    },
    {
     "lettres": "soup",
-    "fichier": "audio/73_75_-30.mp3"
+    "fichier": "audio/73_75_70_-30.mp3"
    },
    {
     "lettres": "soupe",
     "fichier": "audio/73_75_70_-30.mp3"
    }
   ],
-  "ecritAVerifier": true,
   "niveau": "P2",
   "image_sans_mot": "images/soupe.png",
   "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",

@@ -52,6 +52,16 @@ export function etatsDuMot(mot, lexique, options = {}) {
   return etats;
 }
 
+/* Troisième voie (JF, 2026-12-28) : un « p » en fin de chaîne posée se dit, sauf s'il est muet dans le mot visé (« sap » de sapin se dit sap,
+   « sep » de sept reste sè) ou s'il suit un m (« comp »). `dansLeMot` = cubes du même état en entrée audio : son dernier cube dit ce que
+   devient ce p dans le mot visé. Seule exception à « sans tenir compte de la suite » ; t, d, s, x restent muets en fin de chaîne. */
+function direLeP(cubes, dansLeMot, posees) {
+  const dernier = cubes[cubes.length - 1], vise = dansLeMot[dansLeMot.length - 1];
+  if (!dernier || dernier.g !== 'p' || dernier.son !== '' || posees.endsWith('mp') || !vise || vise.g !== 'p' || vise.son !== 'p') return;
+  dernier.son = 'p';
+  delete dernier.ambigu;
+}
+
 /* Entrée écrite (JF, 2026-12-17) : l'élève copie un mot qu'il voit ; chaque dépôt est lu comme si la chaîne posée était un mot COMPLET,
    sans tenir compte de la lettre suivante (« mai » et « mais » se disent /mɛ/, « maiso » /mɛzo/). Lecture par règles (lireRegles) pour tous les
    états sauf le dernier : le mot entier garde sa vraie lecture (ManuLemme et corrections), car il est dit quand le mot est juste.
@@ -66,6 +76,7 @@ export function etatsEcritsDuMot(mot, lexique, options = {}) {
     if (k === lettres.length - 1) return { ...dernier, cubes: dernier.cubes.map(c => ({ ...c })) };
     const posees = lettres.slice(0, k + 1);
     const cubes = lireRegles(posees);
+    direLeP(cubes, mixtes[k].cubes, posees);
     return { lettres: posees, cubes, source: 'regles', aVerifier: cubes.some(c => c.ambigu === true), ecartAvecRegles: false };
   });
 }
