@@ -24422,5 +24422,3278 @@
   "origine": [
    "vob-lot24"
   ]
+ },
+ {
+  "id": "astronaute",
+  "mot": "astronaute",
+  "lettres": [
+   "a",
+   "s",
+   "t",
+   "r",
+   "o",
+   "n",
+   "a",
+   "u",
+   "t",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "a",
+    "son": "a"
+   },
+   {
+    "g": "s",
+    "son": "s"
+   },
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "o",
+    "son": "o_ouvert"
+   },
+   {
+    "g": "n",
+    "son": "n"
+   },
+   {
+    "g": "au",
+    "son": "o_ferme"
+   },
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "a",
+    "fichier": "audio/61_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "as",
+    "fichier": "audio/61_73_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ast",
+    "fichier": "audio/61_73_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "astr",
+    "fichier": "audio/61_73_74_281_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "astro",
+    "fichier": "audio/61_73_74_281_254_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "astron",
+    "fichier": "audio/61_73_74_281_254_6e_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "astrona",
+    "fichier": "audio/61_73_74_281_254_6e_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "astronau",
+    "fichier": "audio/61_73_74_281_254_6e_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "astronaut",
+    "fichier": "audio/61_73_74_281_254_6e_6f_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "astronaute",
+    "fichier": "audio/61_73_74_281_254_6e_6f_74_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "as",
+    "fichier": "audio/61_73_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "tʁɔ",
+    "fichier": "audio/74_281_254_-30.mp3",
+    "cubes": 3
+   },
+   {
+    "ipa": "not",
+    "fichier": "audio/6e_6f_74_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "a",
+    "fichier": "audio/61_0.mp3"
+   },
+   {
+    "lettres": "as",
+    "fichier": "audio/61_0.mp3"
+   },
+   {
+    "lettres": "ast",
+    "fichier": "audio/61_73_-30.mp3"
+   },
+   {
+    "lettres": "astr",
+    "fichier": "audio/61_73_74_281_-30.mp3"
+   },
+   {
+    "lettres": "astro",
+    "fichier": "audio/61_73_74_281_6f_-30.mp3"
+   },
+   {
+    "lettres": "astron",
+    "fichier": "audio/61_73_74_281_254_303_-30.mp3"
+   },
+   {
+    "lettres": "astrona",
+    "fichier": "audio/61_73_74_281_254_6e_61_-30.mp3"
+   },
+   {
+    "lettres": "astronau",
+    "fichier": "audio/61_73_74_281_254_6e_6f_-30.mp3"
+   },
+   {
+    "lettres": "astronaut",
+    "fichier": "audio/61_73_74_281_254_6e_6f_-30.mp3"
+   },
+   {
+    "lettres": "astronaute",
+    "fichier": "audio/61_73_74_281_254_6e_6f_74_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P2",
+  "image_sans_mot": "images/astronaute.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "L'astronaute est en blanc.",
+  "phraseAudio": "audio/phrase-astronaute.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "ferme",
+  "mot": "ferme",
+  "lettres": [
+   "f",
+   "e",
+   "r",
+   "m",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "f",
+    "son": "f"
+   },
+   {
+    "g": "e",
+    "son": "e_ouvert"
+   },
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "m",
+    "son": "m"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "f",
+    "fichier": "audio/66_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fe",
+    "fichier": "audio/66_25b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fer",
+    "fichier": "audio/66_25b_281_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ferm",
+    "fichier": "audio/66_25b_281_6d_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ferme",
+    "fichier": "audio/66_25b_281_6d_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "fɛʁm",
+    "fichier": "audio/66_25b_281_6d_-30.mp3",
+    "cubes": 5
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "f",
+    "fichier": "audio/66_0.mp3"
+   },
+   {
+    "lettres": "fe",
+    "fichier": "audio/66_259_-30.mp3"
+   },
+   {
+    "lettres": "fer",
+    "fichier": "audio/66_25b_281_-30.mp3"
+   },
+   {
+    "lettres": "ferm",
+    "fichier": "audio/66_25b_281_6d_-30.mp3"
+   },
+   {
+    "lettres": "ferme",
+    "fichier": "audio/66_25b_281_6d_-30.mp3"
+   }
+  ],
+  "niveau": "P2",
+  "image_sans_mot": "images/ferme.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La ferme est rouge.",
+  "phraseAudio": "audio/phrase-ferme.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "fermier",
+  "mot": "fermier",
+  "lettres": [
+   "f",
+   "e",
+   "r",
+   "m",
+   "i",
+   "e",
+   "r"
+  ],
+  "cubes": [
+   {
+    "g": "f",
+    "son": "f"
+   },
+   {
+    "g": "e",
+    "son": "e_ouvert"
+   },
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "m",
+    "son": "m"
+   },
+   {
+    "g": "i",
+    "son": "yod"
+   },
+   {
+    "g": "er",
+    "son": "e_ferme"
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "f",
+    "fichier": "audio/66_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fe",
+    "fichier": "audio/66_25b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fer",
+    "fichier": "audio/66_25b_281_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ferm",
+    "fichier": "audio/66_25b_281_6d_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fermi",
+    "fichier": "audio/66_25b_281_6d_6a_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fermie",
+    "fichier": "audio/66_25b_281_6d_6a_259_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fermier",
+    "fichier": "audio/66_25b_281_6d_6a_65_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "fɛʁ",
+    "fichier": "audio/66_25b_281_-30.mp3",
+    "cubes": 3
+   },
+   {
+    "ipa": "mje",
+    "fichier": "audio/6d_6a_65_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "f",
+    "fichier": "audio/66_0.mp3"
+   },
+   {
+    "lettres": "fe",
+    "fichier": "audio/66_259_-30.mp3"
+   },
+   {
+    "lettres": "fer",
+    "fichier": "audio/66_25b_281_-30.mp3"
+   },
+   {
+    "lettres": "ferm",
+    "fichier": "audio/66_25b_281_6d_-30.mp3"
+   },
+   {
+    "lettres": "fermi",
+    "fichier": "audio/66_25b_281_6d_69_-30.mp3"
+   },
+   {
+    "lettres": "fermie",
+    "fichier": "audio/66_25b_281_6d_69_-30.mp3"
+   },
+   {
+    "lettres": "fermier",
+    "fichier": "audio/66_25b_281_6d_6a_65_-30.mp3"
+   }
+  ],
+  "niveau": "P2",
+  "image_sans_mot": "images/fermier.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le fermier a un chapeau.",
+  "phraseAudio": "audio/phrase-fermier.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "prince",
+  "mot": "prince",
+  "lettres": [
+   "p",
+   "r",
+   "i",
+   "n",
+   "c",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "p",
+    "son": "p"
+   },
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "in",
+    "son": "in"
+   },
+   {
+    "g": "c",
+    "son": "s"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "p",
+    "fichier": "audio/70_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "pr",
+    "fichier": "audio/70_281_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "pri",
+    "fichier": "audio/70_281_69_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "prin",
+    "fichier": "audio/70_281_25b_303_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "princ",
+    "fichier": "audio/70_281_25b_303_73_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "prince",
+    "fichier": "audio/70_281_25b_303_73_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "pʁɛ̃s",
+    "fichier": "audio/70_281_25b_303_73_-30.mp3",
+    "cubes": 5
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "p",
+    "fichier": "audio/70_0.mp3"
+   },
+   {
+    "lettres": "pr",
+    "fichier": "audio/70_281_-30.mp3"
+   },
+   {
+    "lettres": "pri",
+    "fichier": "audio/70_281_69_-30.mp3"
+   },
+   {
+    "lettres": "prin",
+    "fichier": "audio/70_281_25b_303_-30.mp3"
+   },
+   {
+    "lettres": "princ",
+    "fichier": "audio/70_281_25b_303_-30.mp3"
+   },
+   {
+    "lettres": "prince",
+    "fichier": "audio/70_281_25b_303_73_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P2",
+  "image_sans_mot": "images/prince.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le prince a une cape rouge.",
+  "phraseAudio": "audio/phrase-prince.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "reine",
+  "mot": "reine",
+  "lettres": [
+   "r",
+   "e",
+   "i",
+   "n",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "ei",
+    "son": "e_ouvert"
+   },
+   {
+    "g": "n",
+    "son": "n"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "r",
+    "fichier": "audio/281_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "re",
+    "fichier": "audio/281_259_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "rei",
+    "fichier": "audio/281_25b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "rein",
+    "fichier": "audio/281_25b_6e_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "reine",
+    "fichier": "audio/281_25b_6e_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ʁɛn",
+    "fichier": "audio/281_25b_6e_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "r",
+    "fichier": "audio/281_0.mp3"
+   },
+   {
+    "lettres": "re",
+    "fichier": "audio/281_259_-30.mp3"
+   },
+   {
+    "lettres": "rei",
+    "fichier": "audio/281_25b_-30.mp3"
+   },
+   {
+    "lettres": "rein",
+    "fichier": "audio/281_25b_303_-30.mp3"
+   },
+   {
+    "lettres": "reine",
+    "fichier": "audio/281_25b_6e_-30.mp3"
+   }
+  ],
+  "niveau": "P2",
+  "image_sans_mot": "images/reine.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La reine est en mauve.",
+  "phraseAudio": "audio/phrase-reine.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "statue",
+  "mot": "statue",
+  "lettres": [
+   "s",
+   "t",
+   "a",
+   "t",
+   "u",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "s",
+    "son": "s"
+   },
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "a",
+    "son": "a"
+   },
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "u",
+    "son": "u"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "s",
+    "fichier": "audio/73_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "st",
+    "fichier": "audio/73_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "sta",
+    "fichier": "audio/73_74_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "stat",
+    "fichier": "audio/73_74_61_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "statu",
+    "fichier": "audio/73_74_61_74_79_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "statue",
+    "fichier": "audio/73_74_61_74_79_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "sta",
+    "fichier": "audio/73_74_61_-30.mp3",
+    "cubes": 3
+   },
+   {
+    "ipa": "ty",
+    "fichier": "audio/74_79_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "s",
+    "fichier": "audio/73_0.mp3"
+   },
+   {
+    "lettres": "st",
+    "fichier": "audio/73_0.mp3"
+   },
+   {
+    "lettres": "sta",
+    "fichier": "audio/73_74_61_-30.mp3"
+   },
+   {
+    "lettres": "stat",
+    "fichier": "audio/73_74_61_-30.mp3"
+   },
+   {
+    "lettres": "statu",
+    "fichier": "audio/73_74_61_74_79_-30.mp3"
+   },
+   {
+    "lettres": "statue",
+    "fichier": "audio/73_74_61_74_79_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P2",
+  "image_sans_mot": "images/statue.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La statue est en pierre.",
+  "phraseAudio": "audio/phrase-statue.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "usine",
+  "mot": "usine",
+  "lettres": [
+   "u",
+   "s",
+   "i",
+   "n",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "u",
+    "son": "u"
+   },
+   {
+    "g": "s",
+    "son": "z"
+   },
+   {
+    "g": "i",
+    "son": "i"
+   },
+   {
+    "g": "n",
+    "son": "n"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "u",
+    "fichier": "audio/79_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "us",
+    "fichier": "audio/79_7a_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "usi",
+    "fichier": "audio/79_7a_69_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "usin",
+    "fichier": "audio/79_7a_69_6e_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "usine",
+    "fichier": "audio/79_7a_69_6e_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "y",
+    "fichier": "audio/79_0.mp3",
+    "cubes": 1
+   },
+   {
+    "ipa": "zin",
+    "fichier": "audio/7a_69_6e_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "u",
+    "fichier": "audio/79_0.mp3"
+   },
+   {
+    "lettres": "us",
+    "fichier": "audio/79_73_-30.mp3"
+   },
+   {
+    "lettres": "usi",
+    "fichier": "audio/79_7a_69_-30.mp3"
+   },
+   {
+    "lettres": "usin",
+    "fichier": "audio/79_7a_25b_303_-30.mp3"
+   },
+   {
+    "lettres": "usine",
+    "fichier": "audio/79_7a_69_6e_-30.mp3"
+   }
+  ],
+  "niveau": "P2",
+  "image_sans_mot": "images/usine.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "L'usine fume.",
+  "phraseAudio": "audio/phrase-usine.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "moustache",
+  "mot": "moustache",
+  "lettres": [
+   "m",
+   "o",
+   "u",
+   "s",
+   "t",
+   "a",
+   "c",
+   "h",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "m",
+    "son": "m"
+   },
+   {
+    "g": "ou",
+    "son": "ou"
+   },
+   {
+    "g": "s",
+    "son": "s"
+   },
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "a",
+    "son": "a"
+   },
+   {
+    "g": "ch",
+    "son": "ch"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "m",
+    "fichier": "audio/6d_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mo",
+    "fichier": "audio/6d_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mou",
+    "fichier": "audio/6d_75_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mous",
+    "fichier": "audio/6d_75_73_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "moust",
+    "fichier": "audio/6d_75_73_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mousta",
+    "fichier": "audio/6d_75_73_74_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "moustac",
+    "fichier": "audio/6d_75_73_74_61_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "moustach",
+    "fichier": "audio/6d_75_73_74_61_283_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "moustache",
+    "fichier": "audio/6d_75_73_74_61_283_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "mus",
+    "fichier": "audio/6d_75_73_-30.mp3",
+    "cubes": 3
+   },
+   {
+    "ipa": "taʃ",
+    "fichier": "audio/74_61_283_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "m",
+    "fichier": "audio/6d_0.mp3"
+   },
+   {
+    "lettres": "mo",
+    "fichier": "audio/6d_6f_-30.mp3"
+   },
+   {
+    "lettres": "mou",
+    "fichier": "audio/6d_75_-30.mp3"
+   },
+   {
+    "lettres": "mous",
+    "fichier": "audio/6d_75_-30.mp3"
+   },
+   {
+    "lettres": "moust",
+    "fichier": "audio/6d_75_73_-30.mp3"
+   },
+   {
+    "lettres": "mousta",
+    "fichier": "audio/6d_75_73_74_61_-30.mp3"
+   },
+   {
+    "lettres": "moustac",
+    "fichier": "audio/6d_75_73_74_61_6b_-30.mp3"
+   },
+   {
+    "lettres": "moustach",
+    "fichier": "audio/6d_75_73_74_61_283_-30.mp3"
+   },
+   {
+    "lettres": "moustache",
+    "fichier": "audio/6d_75_73_74_61_283_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P2",
+  "image_sans_mot": "images/moustache.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La moustache est brune.",
+  "phraseAudio": "audio/phrase-moustache.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "poche",
+  "mot": "poche",
+  "lettres": [
+   "p",
+   "o",
+   "c",
+   "h",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "p",
+    "son": "p"
+   },
+   {
+    "g": "o",
+    "son": "o_ouvert"
+   },
+   {
+    "g": "ch",
+    "son": "ch"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "p",
+    "fichier": "audio/70_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "po",
+    "fichier": "audio/70_254_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "poc",
+    "fichier": "audio/70_254_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "poch",
+    "fichier": "audio/70_254_283_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "poche",
+    "fichier": "audio/70_254_283_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "pɔʃ",
+    "fichier": "audio/70_254_283_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "p",
+    "fichier": "audio/70_0.mp3"
+   },
+   {
+    "lettres": "po",
+    "fichier": "audio/70_6f_-30.mp3"
+   },
+   {
+    "lettres": "poc",
+    "fichier": "audio/70_254_6b_-30.mp3"
+   },
+   {
+    "lettres": "poch",
+    "fichier": "audio/70_254_283_-30.mp3"
+   },
+   {
+    "lettres": "poche",
+    "fichier": "audio/70_254_283_-30.mp3"
+   }
+  ],
+  "niveau": "P2",
+  "image_sans_mot": "images/poche.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "J'ai la main dans la poche.",
+  "phraseAudio": "audio/phrase-poche.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "coude",
+  "mot": "coude",
+  "lettres": [
+   "c",
+   "o",
+   "u",
+   "d",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "c",
+    "son": "k"
+   },
+   {
+    "g": "ou",
+    "son": "ou"
+   },
+   {
+    "g": "d",
+    "son": "d"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "co",
+    "fichier": "audio/6b_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cou",
+    "fichier": "audio/6b_75_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "coud",
+    "fichier": "audio/6b_75_64_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "coude",
+    "fichier": "audio/6b_75_64_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "kud",
+    "fichier": "audio/6b_75_64_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3"
+   },
+   {
+    "lettres": "co",
+    "fichier": "audio/6b_6f_-30.mp3"
+   },
+   {
+    "lettres": "cou",
+    "fichier": "audio/6b_75_-30.mp3"
+   },
+   {
+    "lettres": "coud",
+    "fichier": "audio/6b_75_-30.mp3"
+   },
+   {
+    "lettres": "coude",
+    "fichier": "audio/6b_75_64_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P2",
+  "image_sans_mot": "images/coude.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La flèche montre le coude.",
+  "phraseAudio": "audio/phrase-coude.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "balcon",
+  "mot": "balcon",
+  "lettres": [
+   "b",
+   "a",
+   "l",
+   "c",
+   "o",
+   "n"
+  ],
+  "cubes": [
+   {
+    "g": "b",
+    "son": "b"
+   },
+   {
+    "g": "a",
+    "son": "a"
+   },
+   {
+    "g": "l",
+    "son": "l"
+   },
+   {
+    "g": "c",
+    "son": "k"
+   },
+   {
+    "g": "on",
+    "son": "on"
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "b",
+    "fichier": "audio/62_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ba",
+    "fichier": "audio/62_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bal",
+    "fichier": "audio/62_61_6c_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "balc",
+    "fichier": "audio/62_61_6c_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "balco",
+    "fichier": "audio/62_61_6c_6b_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "balcon",
+    "fichier": "audio/62_61_6c_6b_254_303_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "bal",
+    "fichier": "audio/62_61_6c_-30.mp3",
+    "cubes": 3
+   },
+   {
+    "ipa": "kɔ̃",
+    "fichier": "audio/6b_254_303_-30.mp3",
+    "cubes": 2
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "b",
+    "fichier": "audio/62_0.mp3"
+   },
+   {
+    "lettres": "ba",
+    "fichier": "audio/62_61_-30.mp3"
+   },
+   {
+    "lettres": "bal",
+    "fichier": "audio/62_61_6c_-30.mp3"
+   },
+   {
+    "lettres": "balc",
+    "fichier": "audio/62_61_6c_6b_-30.mp3"
+   },
+   {
+    "lettres": "balco",
+    "fichier": "audio/62_61_6c_6b_6f_-30.mp3"
+   },
+   {
+    "lettres": "balcon",
+    "fichier": "audio/62_61_6c_6b_254_303_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/balcon.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le balcon a un pot.",
+  "phraseAudio": "audio/phrase-balcon.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "bille",
+  "mot": "bille",
+  "lettres": [
+   "b",
+   "i",
+   "l",
+   "l",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "b",
+    "son": "b"
+   },
+   {
+    "g": "ill",
+    "son": "ij"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "b",
+    "fichier": "audio/62_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bi",
+    "fichier": "audio/62_69_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bil",
+    "fichier": "audio/62_69_6c_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bill",
+    "fichier": "audio/62_69_6a_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bille",
+    "fichier": "audio/62_69_6a_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "bij",
+    "fichier": "audio/62_69_6a_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "b",
+    "fichier": "audio/62_0.mp3"
+   },
+   {
+    "lettres": "bi",
+    "fichier": "audio/62_69_-30.mp3"
+   },
+   {
+    "lettres": "bil",
+    "fichier": "audio/62_69_6c_-30.mp3"
+   },
+   {
+    "lettres": "bill",
+    "fichier": "audio/62_69_6a_-30.mp3"
+   },
+   {
+    "lettres": "bille",
+    "fichier": "audio/62_69_6a_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/bille.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La bille bleue est grosse.",
+  "phraseAudio": "audio/phrase-bille.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "bouquet",
+  "mot": "bouquet",
+  "lettres": [
+   "b",
+   "o",
+   "u",
+   "q",
+   "u",
+   "e",
+   "t"
+  ],
+  "cubes": [
+   {
+    "g": "b",
+    "son": "b"
+   },
+   {
+    "g": "ou",
+    "son": "ou"
+   },
+   {
+    "g": "qu",
+    "son": "k"
+   },
+   {
+    "g": "et",
+    "son": "e_ouvert"
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "b",
+    "fichier": "audio/62_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bo",
+    "fichier": "audio/62_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bou",
+    "fichier": "audio/62_75_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bouq",
+    "fichier": "audio/62_75_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bouqu",
+    "fichier": "audio/62_75_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bouque",
+    "fichier": "audio/62_75_6b_259_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "bouquet",
+    "fichier": "audio/62_75_6b_25b_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "bu",
+    "fichier": "audio/62_75_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "kɛ",
+    "fichier": "audio/6b_25b_-30.mp3",
+    "cubes": 2
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "b",
+    "fichier": "audio/62_0.mp3"
+   },
+   {
+    "lettres": "bo",
+    "fichier": "audio/62_6f_-30.mp3"
+   },
+   {
+    "lettres": "bou",
+    "fichier": "audio/62_75_-30.mp3"
+   },
+   {
+    "lettres": "bouq",
+    "fichier": "audio/62_75_6b_-30.mp3"
+   },
+   {
+    "lettres": "bouqu",
+    "fichier": "audio/62_75_6b_-30.mp3"
+   },
+   {
+    "lettres": "bouque",
+    "fichier": "audio/62_75_6b_-30.mp3"
+   },
+   {
+    "lettres": "bouquet",
+    "fichier": "audio/62_75_6b_25b_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/bouquet.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le bouquet sent bon.",
+  "phraseAudio": "audio/phrase-bouquet.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "chevalier",
+  "mot": "chevalier",
+  "lettres": [
+   "c",
+   "h",
+   "e",
+   "v",
+   "a",
+   "l",
+   "i",
+   "e",
+   "r"
+  ],
+  "cubes": [
+   {
+    "g": "ch",
+    "son": "ch"
+   },
+   {
+    "g": "e",
+    "son": "schwa"
+   },
+   {
+    "g": "v",
+    "son": "v"
+   },
+   {
+    "g": "a",
+    "son": "a"
+   },
+   {
+    "g": "l",
+    "son": "l"
+   },
+   {
+    "g": "i",
+    "son": "yod"
+   },
+   {
+    "g": "er",
+    "son": "e_ferme"
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ch",
+    "fichier": "audio/283_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "che",
+    "fichier": "audio/283_259_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "chev",
+    "fichier": "audio/283_259_76_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cheva",
+    "fichier": "audio/283_259_76_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cheval",
+    "fichier": "audio/283_259_76_61_6c_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "chevali",
+    "fichier": "audio/283_259_76_61_6c_6a_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "chevalie",
+    "fichier": "audio/283_259_76_61_6c_6a_259_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "chevalier",
+    "fichier": "audio/283_259_76_61_6c_6a_65_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ʃə",
+    "fichier": "audio/283_259_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "va",
+    "fichier": "audio/76_61_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "lje",
+    "fichier": "audio/6c_6a_65_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3"
+   },
+   {
+    "lettres": "ch",
+    "fichier": "audio/283_0.mp3"
+   },
+   {
+    "lettres": "che",
+    "fichier": "audio/283_259_-30.mp3"
+   },
+   {
+    "lettres": "chev",
+    "fichier": "audio/283_25b_76_-30.mp3"
+   },
+   {
+    "lettres": "cheva",
+    "fichier": "audio/283_259_76_61_-30.mp3"
+   },
+   {
+    "lettres": "cheval",
+    "fichier": "audio/283_259_76_61_6c_-30.mp3"
+   },
+   {
+    "lettres": "chevali",
+    "fichier": "audio/283_259_76_61_6c_69_-30.mp3"
+   },
+   {
+    "lettres": "chevalie",
+    "fichier": "audio/283_259_76_61_6c_69_-30.mp3"
+   },
+   {
+    "lettres": "chevalier",
+    "fichier": "audio/283_259_76_61_6c_6a_65_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P3",
+  "image_sans_mot": "images/chevalier.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le chevalier a une épée.",
+  "phraseAudio": "audio/phrase-chevalier.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "chocolat",
+  "mot": "chocolat",
+  "lettres": [
+   "c",
+   "h",
+   "o",
+   "c",
+   "o",
+   "l",
+   "a",
+   "t"
+  ],
+  "cubes": [
+   {
+    "g": "ch",
+    "son": "ch"
+   },
+   {
+    "g": "o",
+    "son": "o_ouvert"
+   },
+   {
+    "g": "c",
+    "son": "k"
+   },
+   {
+    "g": "o",
+    "son": "o_ouvert"
+   },
+   {
+    "g": "l",
+    "son": "l"
+   },
+   {
+    "g": "a",
+    "son": "a"
+   },
+   {
+    "g": "t",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ch",
+    "fichier": "audio/283_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cho",
+    "fichier": "audio/283_254_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "choc",
+    "fichier": "audio/283_254_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "choco",
+    "fichier": "audio/283_254_6b_254_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "chocol",
+    "fichier": "audio/283_254_6b_254_6c_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "chocola",
+    "fichier": "audio/283_254_6b_254_6c_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "chocolat",
+    "fichier": "audio/283_254_6b_254_6c_61_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ʃɔ",
+    "fichier": "audio/283_254_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "ko",
+    "fichier": "audio/6b_6f_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "la",
+    "fichier": "audio/6c_61_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3"
+   },
+   {
+    "lettres": "ch",
+    "fichier": "audio/283_0.mp3"
+   },
+   {
+    "lettres": "cho",
+    "fichier": "audio/283_6f_-30.mp3"
+   },
+   {
+    "lettres": "choc",
+    "fichier": "audio/283_254_6b_-30.mp3"
+   },
+   {
+    "lettres": "choco",
+    "fichier": "audio/283_254_6b_6f_-30.mp3"
+   },
+   {
+    "lettres": "chocol",
+    "fichier": "audio/283_254_6b_254_6c_-30.mp3"
+   },
+   {
+    "lettres": "chocola",
+    "fichier": "audio/283_254_6b_254_6c_61_-30.mp3"
+   },
+   {
+    "lettres": "chocolat",
+    "fichier": "audio/283_254_6b_254_6c_61_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/chocolat.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Je croque le chocolat.",
+  "phraseAudio": "audio/phrase-chocolat.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "cirque",
+  "mot": "cirque",
+  "lettres": [
+   "c",
+   "i",
+   "r",
+   "q",
+   "u",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "c",
+    "son": "s"
+   },
+   {
+    "g": "i",
+    "son": "i"
+   },
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "qu",
+    "son": "k"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "c",
+    "fichier": "audio/73_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ci",
+    "fichier": "audio/73_69_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cir",
+    "fichier": "audio/73_69_281_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cirq",
+    "fichier": "audio/73_69_281_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cirqu",
+    "fichier": "audio/73_69_281_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "cirque",
+    "fichier": "audio/73_69_281_6b_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "siʁk",
+    "fichier": "audio/73_69_281_6b_-30.mp3",
+    "cubes": 5
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "c",
+    "fichier": "audio/6b_0.mp3"
+   },
+   {
+    "lettres": "ci",
+    "fichier": "audio/73_69_-30.mp3"
+   },
+   {
+    "lettres": "cir",
+    "fichier": "audio/73_69_281_-30.mp3"
+   },
+   {
+    "lettres": "cirq",
+    "fichier": "audio/73_69_281_6b_-30.mp3"
+   },
+   {
+    "lettres": "cirqu",
+    "fichier": "audio/73_69_281_6b_-30.mp3"
+   },
+   {
+    "lettres": "cirque",
+    "fichier": "audio/73_69_281_6b_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/cirque.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le cirque est arrivé.",
+  "phraseAudio": "audio/phrase-cirque.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "eponge",
+  "mot": "éponge",
+  "lettres": [
+   "é",
+   "p",
+   "o",
+   "n",
+   "g",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "é",
+    "son": "e_ferme"
+   },
+   {
+    "g": "p",
+    "son": "p"
+   },
+   {
+    "g": "on",
+    "son": "on"
+   },
+   {
+    "g": "g",
+    "son": "j"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "é",
+    "fichier": "audio/65_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ép",
+    "fichier": "audio/65_70_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "épo",
+    "fichier": "audio/65_70_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "épon",
+    "fichier": "audio/65_70_254_303_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "épong",
+    "fichier": "audio/65_70_254_303_292_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "éponge",
+    "fichier": "audio/65_70_254_303_292_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "e",
+    "fichier": "audio/65_0.mp3",
+    "cubes": 1
+   },
+   {
+    "ipa": "pɔ̃ʒ",
+    "fichier": "audio/70_254_303_292_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "é",
+    "fichier": "audio/65_0.mp3"
+   },
+   {
+    "lettres": "ép",
+    "fichier": "audio/65_70_-30.mp3"
+   },
+   {
+    "lettres": "épo",
+    "fichier": "audio/65_70_6f_-30.mp3"
+   },
+   {
+    "lettres": "épon",
+    "fichier": "audio/65_70_254_303_-30.mp3"
+   },
+   {
+    "lettres": "épong",
+    "fichier": "audio/65_70_254_303_-30.mp3"
+   },
+   {
+    "lettres": "éponge",
+    "fichier": "audio/65_70_254_303_292_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P3",
+  "image_sans_mot": "images/eponge.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "L'éponge est jaune.",
+  "phraseAudio": "audio/phrase-eponge.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "fontaine",
+  "mot": "fontaine",
+  "lettres": [
+   "f",
+   "o",
+   "n",
+   "t",
+   "a",
+   "i",
+   "n",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "f",
+    "son": "f"
+   },
+   {
+    "g": "on",
+    "son": "on"
+   },
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "ai",
+    "son": "e_ouvert"
+   },
+   {
+    "g": "n",
+    "son": "n"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "f",
+    "fichier": "audio/66_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fo",
+    "fichier": "audio/66_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fon",
+    "fichier": "audio/66_254_303_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "font",
+    "fichier": "audio/66_254_303_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fonta",
+    "fichier": "audio/66_254_303_74_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fontai",
+    "fichier": "audio/66_254_303_74_25b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fontain",
+    "fichier": "audio/66_254_303_74_25b_6e_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fontaine",
+    "fichier": "audio/66_254_303_74_25b_6e_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "fɔ̃",
+    "fichier": "audio/66_254_303_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "tɛn",
+    "fichier": "audio/74_25b_6e_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "f",
+    "fichier": "audio/66_0.mp3"
+   },
+   {
+    "lettres": "fo",
+    "fichier": "audio/66_6f_-30.mp3"
+   },
+   {
+    "lettres": "fon",
+    "fichier": "audio/66_254_303_-30.mp3"
+   },
+   {
+    "lettres": "font",
+    "fichier": "audio/66_254_303_-30.mp3"
+   },
+   {
+    "lettres": "fonta",
+    "fichier": "audio/66_254_303_74_61_-30.mp3"
+   },
+   {
+    "lettres": "fontai",
+    "fichier": "audio/66_254_303_74_25b_-30.mp3"
+   },
+   {
+    "lettres": "fontain",
+    "fichier": "audio/66_254_303_74_25b_303_-30.mp3"
+   },
+   {
+    "lettres": "fontaine",
+    "fichier": "audio/66_254_303_74_25b_6e_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P3",
+  "image_sans_mot": "images/fontaine.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "L'eau coule dans la fontaine.",
+  "phraseAudio": "audio/phrase-fontaine.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "frite",
+  "mot": "frite",
+  "lettres": [
+   "f",
+   "r",
+   "i",
+   "t",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "f",
+    "son": "f"
+   },
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "i",
+    "son": "i"
+   },
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "f",
+    "fichier": "audio/66_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fr",
+    "fichier": "audio/66_281_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "fri",
+    "fichier": "audio/66_281_69_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "frit",
+    "fichier": "audio/66_281_69_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "frite",
+    "fichier": "audio/66_281_69_74_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "fʁit",
+    "fichier": "audio/66_281_69_74_-30.mp3",
+    "cubes": 5
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "f",
+    "fichier": "audio/66_0.mp3"
+   },
+   {
+    "lettres": "fr",
+    "fichier": "audio/66_281_-30.mp3"
+   },
+   {
+    "lettres": "fri",
+    "fichier": "audio/66_281_69_-30.mp3"
+   },
+   {
+    "lettres": "frit",
+    "fichier": "audio/66_281_69_-30.mp3"
+   },
+   {
+    "lettres": "frite",
+    "fichier": "audio/66_281_69_74_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P3",
+  "image_sans_mot": "images/frite.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Je goûte une frite.",
+  "phraseAudio": "audio/phrase-frite.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "gare",
+  "mot": "gare",
+  "lettres": [
+   "g",
+   "a",
+   "r",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "g",
+    "son": "g"
+   },
+   {
+    "g": "a",
+    "son": "a"
+   },
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "g",
+    "fichier": "audio/261_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ga",
+    "fichier": "audio/261_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "gar",
+    "fichier": "audio/261_61_281_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "gare",
+    "fichier": "audio/261_61_281_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ɡaʁ",
+    "fichier": "audio/261_61_281_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "g",
+    "fichier": "audio/261_0.mp3"
+   },
+   {
+    "lettres": "ga",
+    "fichier": "audio/261_61_-30.mp3"
+   },
+   {
+    "lettres": "gar",
+    "fichier": "audio/261_61_281_-30.mp3"
+   },
+   {
+    "lettres": "gare",
+    "fichier": "audio/261_61_281_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/gare.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le train est à la gare.",
+  "phraseAudio": "audio/phrase-gare.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "grue",
+  "mot": "grue",
+  "lettres": [
+   "g",
+   "r",
+   "u",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "g",
+    "son": "g"
+   },
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "u",
+    "son": "u"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "g",
+    "fichier": "audio/261_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "gr",
+    "fichier": "audio/261_281_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "gru",
+    "fichier": "audio/261_281_79_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "grue",
+    "fichier": "audio/261_281_79_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ɡʁy",
+    "fichier": "audio/261_281_79_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "g",
+    "fichier": "audio/261_0.mp3"
+   },
+   {
+    "lettres": "gr",
+    "fichier": "audio/261_281_-30.mp3"
+   },
+   {
+    "lettres": "gru",
+    "fichier": "audio/261_281_79_-30.mp3"
+   },
+   {
+    "lettres": "grue",
+    "fichier": "audio/261_281_79_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/grue.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La grue est très haute.",
+  "phraseAudio": "audio/phrase-grue.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "lait",
+  "mot": "lait",
+  "lettres": [
+   "l",
+   "a",
+   "i",
+   "t"
+  ],
+  "cubes": [
+   {
+    "g": "l",
+    "son": "l"
+   },
+   {
+    "g": "ai",
+    "son": "e_ouvert"
+   },
+   {
+    "g": "t",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "l",
+    "fichier": "audio/6c_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "la",
+    "fichier": "audio/6c_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "lai",
+    "fichier": "audio/6c_25b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "lait",
+    "fichier": "audio/6c_25b_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "lɛ",
+    "fichier": "audio/6c_25b_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "l",
+    "fichier": "audio/6c_0.mp3"
+   },
+   {
+    "lettres": "la",
+    "fichier": "audio/6c_61_-30.mp3"
+   },
+   {
+    "lettres": "lai",
+    "fichier": "audio/6c_25b_-30.mp3"
+   },
+   {
+    "lettres": "lait",
+    "fichier": "audio/6c_25b_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/lait.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Je verse le lait.",
+  "phraseAudio": "audio/phrase-lait.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "miel",
+  "mot": "miel",
+  "lettres": [
+   "m",
+   "i",
+   "e",
+   "l"
+  ],
+  "cubes": [
+   {
+    "g": "m",
+    "son": "m"
+   },
+   {
+    "g": "i",
+    "son": "yod"
+   },
+   {
+    "g": "e",
+    "son": "e_ouvert"
+   },
+   {
+    "g": "l",
+    "son": "l"
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "m",
+    "fichier": "audio/6d_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mi",
+    "fichier": "audio/6d_6a_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mie",
+    "fichier": "audio/6d_6a_25b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "miel",
+    "fichier": "audio/6d_6a_25b_6c_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "mjɛl",
+    "fichier": "audio/6d_6a_25b_6c_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "m",
+    "fichier": "audio/6d_0.mp3"
+   },
+   {
+    "lettres": "mi",
+    "fichier": "audio/6d_69_-30.mp3"
+   },
+   {
+    "lettres": "mie",
+    "fichier": "audio/6d_69_-30.mp3"
+   },
+   {
+    "lettres": "miel",
+    "fichier": "audio/6d_6a_25b_6c_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/miel.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le miel est sucré.",
+  "phraseAudio": "audio/phrase-miel.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "mouche",
+  "mot": "mouche",
+  "lettres": [
+   "m",
+   "o",
+   "u",
+   "c",
+   "h",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "m",
+    "son": "m"
+   },
+   {
+    "g": "ou",
+    "son": "ou"
+   },
+   {
+    "g": "ch",
+    "son": "ch"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "m",
+    "fichier": "audio/6d_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mo",
+    "fichier": "audio/6d_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mou",
+    "fichier": "audio/6d_75_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mouc",
+    "fichier": "audio/6d_75_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mouch",
+    "fichier": "audio/6d_75_283_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mouche",
+    "fichier": "audio/6d_75_283_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "muʃ",
+    "fichier": "audio/6d_75_283_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "m",
+    "fichier": "audio/6d_0.mp3"
+   },
+   {
+    "lettres": "mo",
+    "fichier": "audio/6d_6f_-30.mp3"
+   },
+   {
+    "lettres": "mou",
+    "fichier": "audio/6d_75_-30.mp3"
+   },
+   {
+    "lettres": "mouc",
+    "fichier": "audio/6d_75_6b_-30.mp3"
+   },
+   {
+    "lettres": "mouch",
+    "fichier": "audio/6d_75_283_-30.mp3"
+   },
+   {
+    "lettres": "mouche",
+    "fichier": "audio/6d_75_283_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/mouche.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "La mouche a des ailes.",
+  "phraseAudio": "audio/phrase-mouche.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "moineau",
+  "mot": "moineau",
+  "lettres": [
+   "m",
+   "o",
+   "i",
+   "n",
+   "e",
+   "a",
+   "u"
+  ],
+  "cubes": [
+   {
+    "g": "m",
+    "son": "m"
+   },
+   {
+    "g": "oi",
+    "son": "oi"
+   },
+   {
+    "g": "n",
+    "son": "n"
+   },
+   {
+    "g": "eau",
+    "son": "o_ferme"
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "m",
+    "fichier": "audio/6d_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "mo",
+    "fichier": "audio/6d_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "moi",
+    "fichier": "audio/6d_77_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "moin",
+    "fichier": "audio/6d_77_61_6e_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "moine",
+    "fichier": "audio/6d_77_61_6e_259_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "moinea",
+    "fichier": "audio/6d_77_61_6e_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "moineau",
+    "fichier": "audio/6d_77_61_6e_6f_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "mwa",
+    "fichier": "audio/6d_77_61_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "no",
+    "fichier": "audio/6e_6f_-30.mp3",
+    "cubes": 2
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "m",
+    "fichier": "audio/6d_0.mp3"
+   },
+   {
+    "lettres": "mo",
+    "fichier": "audio/6d_6f_-30.mp3"
+   },
+   {
+    "lettres": "moi",
+    "fichier": "audio/6d_77_61_-30.mp3"
+   },
+   {
+    "lettres": "moin",
+    "fichier": "audio/6d_77_25b_303_-30.mp3"
+   },
+   {
+    "lettres": "moine",
+    "fichier": "audio/6d_77_61_6e_-30.mp3"
+   },
+   {
+    "lettres": "moinea",
+    "fichier": "audio/6d_77_61_6e_61_-30.mp3"
+   },
+   {
+    "lettres": "moineau",
+    "fichier": "audio/6d_77_61_6e_6f_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P3",
+  "image_sans_mot": "images/moineau.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le moineau est petit.",
+  "phraseAudio": "audio/phrase-moineau.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "pied",
+  "mot": "pied",
+  "lettres": [
+   "p",
+   "i",
+   "e",
+   "d"
+  ],
+  "cubes": [
+   {
+    "g": "p",
+    "son": "p"
+   },
+   {
+    "g": "i",
+    "son": "yod"
+   },
+   {
+    "g": "e",
+    "son": "e_ferme"
+   },
+   {
+    "g": "d",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "p",
+    "fichier": "audio/70_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "pi",
+    "fichier": "audio/70_6a_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "pie",
+    "fichier": "audio/70_6a_65_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "pied",
+    "fichier": "audio/70_6a_65_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "pje",
+    "fichier": "audio/70_6a_65_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "p",
+    "fichier": "audio/70_0.mp3"
+   },
+   {
+    "lettres": "pi",
+    "fichier": "audio/70_69_-30.mp3"
+   },
+   {
+    "lettres": "pie",
+    "fichier": "audio/70_69_-30.mp3"
+   },
+   {
+    "lettres": "pied",
+    "fichier": "audio/70_6a_65_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/pied.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Mon pied a des orteils.",
+  "phraseAudio": "audio/phrase-pied.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "rocher",
+  "mot": "rocher",
+  "lettres": [
+   "r",
+   "o",
+   "c",
+   "h",
+   "e",
+   "r"
+  ],
+  "cubes": [
+   {
+    "g": "r",
+    "son": "r"
+   },
+   {
+    "g": "o",
+    "son": "o_ouvert"
+   },
+   {
+    "g": "ch",
+    "son": "ch"
+   },
+   {
+    "g": "er",
+    "son": "e_ferme"
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "r",
+    "fichier": "audio/281_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ro",
+    "fichier": "audio/281_254_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "roc",
+    "fichier": "audio/281_254_6b_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "roch",
+    "fichier": "audio/281_254_283_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "roche",
+    "fichier": "audio/281_254_283_259_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "rocher",
+    "fichier": "audio/281_254_283_65_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "ʁɔ",
+    "fichier": "audio/281_254_-30.mp3",
+    "cubes": 2
+   },
+   {
+    "ipa": "ʃe",
+    "fichier": "audio/283_65_-30.mp3",
+    "cubes": 2
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "r",
+    "fichier": "audio/281_0.mp3"
+   },
+   {
+    "lettres": "ro",
+    "fichier": "audio/281_6f_-30.mp3"
+   },
+   {
+    "lettres": "roc",
+    "fichier": "audio/281_254_6b_-30.mp3"
+   },
+   {
+    "lettres": "roch",
+    "fichier": "audio/281_254_283_-30.mp3"
+   },
+   {
+    "lettres": "roche",
+    "fichier": "audio/281_254_283_-30.mp3"
+   },
+   {
+    "lettres": "rocher",
+    "fichier": "audio/281_254_283_65_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/rocher.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le rocher est gris.",
+  "phraseAudio": "audio/phrase-rocher.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "tente",
+  "mot": "tente",
+  "lettres": [
+   "t",
+   "e",
+   "n",
+   "t",
+   "e"
+  ],
+  "cubes": [
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "en",
+    "son": "an"
+   },
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "e",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "t",
+    "fichier": "audio/74_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "te",
+    "fichier": "audio/74_259_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "ten",
+    "fichier": "audio/74_251_303_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "tent",
+    "fichier": "audio/74_251_303_74_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "tente",
+    "fichier": "audio/74_251_303_74_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "tɑ̃t",
+    "fichier": "audio/74_251_303_74_-30.mp3",
+    "cubes": 4
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "t",
+    "fichier": "audio/74_0.mp3"
+   },
+   {
+    "lettres": "te",
+    "fichier": "audio/74_259_-30.mp3"
+   },
+   {
+    "lettres": "ten",
+    "fichier": "audio/74_251_303_-30.mp3"
+   },
+   {
+    "lettres": "tent",
+    "fichier": "audio/74_251_303_-30.mp3"
+   },
+   {
+    "lettres": "tente",
+    "fichier": "audio/74_251_303_74_-30.mp3"
+   }
+  ],
+  "ecritAVerifier": true,
+  "niveau": "P3",
+  "image_sans_mot": "images/tente.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Je dors dans la tente.",
+  "phraseAudio": "audio/phrase-tente.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "toit",
+  "mot": "toit",
+  "lettres": [
+   "t",
+   "o",
+   "i",
+   "t"
+  ],
+  "cubes": [
+   {
+    "g": "t",
+    "son": "t"
+   },
+   {
+    "g": "oi",
+    "son": "oi"
+   },
+   {
+    "g": "t",
+    "son": ""
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "t",
+    "fichier": "audio/74_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "to",
+    "fichier": "audio/74_6f_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "toi",
+    "fichier": "audio/74_77_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "toit",
+    "fichier": "audio/74_77_61_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "twa",
+    "fichier": "audio/74_77_61_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "t",
+    "fichier": "audio/74_0.mp3"
+   },
+   {
+    "lettres": "to",
+    "fichier": "audio/74_6f_-30.mp3"
+   },
+   {
+    "lettres": "toi",
+    "fichier": "audio/74_77_61_-30.mp3"
+   },
+   {
+    "lettres": "toit",
+    "fichier": "audio/74_77_61_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/toit.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le toit est rouge.",
+  "phraseAudio": "audio/phrase-toit.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
+ },
+ {
+  "id": "lac",
+  "mot": "lac",
+  "lettres": [
+   "l",
+   "a",
+   "c"
+  ],
+  "cubes": [
+   {
+    "g": "l",
+    "son": "l"
+   },
+   {
+    "g": "a",
+    "son": "a"
+   },
+   {
+    "g": "c",
+    "son": "k"
+   }
+  ],
+  "etats": [
+   {
+    "lettres": "l",
+    "fichier": "audio/6c_0.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "la",
+    "fichier": "audio/6c_61_-30.mp3",
+    "ecartAvecRegles": false
+   },
+   {
+    "lettres": "lac",
+    "fichier": "audio/6c_61_6b_-30.mp3",
+    "ecartAvecRegles": false
+   }
+  ],
+  "syllabes": [
+   {
+    "ipa": "lak",
+    "fichier": "audio/6c_61_6b_-30.mp3",
+    "cubes": 3
+   }
+  ],
+  "etatsEcrit": [
+   {
+    "lettres": "l",
+    "fichier": "audio/6c_0.mp3"
+   },
+   {
+    "lettres": "la",
+    "fichier": "audio/6c_61_-30.mp3"
+   },
+   {
+    "lettres": "lac",
+    "fichier": "audio/6c_61_6b_-30.mp3"
+   }
+  ],
+  "niveau": "P3",
+  "image_sans_mot": "images/lac.png",
+  "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+  "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+  "phrase": "Le lac est calme.",
+  "phraseAudio": "audio/phrase-lac.mp3",
+  "statut": "valide",
+  "origine": [
+   "vob-lot25"
+  ]
  }
 ]

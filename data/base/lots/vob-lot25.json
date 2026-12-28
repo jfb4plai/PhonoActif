@@ -1,0 +1,219 @@
+{
+ "nom": "vob-lot25",
+ "titre": "VOB : 30 mots pour P2 et P3",
+ "niveau": "P3",
+ "source": "Leonardo.Ai (génération d'images par IA), style papier découpé, fond bleu ciel #e3f2fd imposé en local",
+ "licence": "Image générée par IA (Leonardo.Ai) ; droits d'usage dans une app diffusée aux écoles non vérifiés",
+ "mots": [
+  {
+   "mot": "astronaute",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/astronaute.png",
+   "phrase": "L'astronaute est en blanc.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "ferme",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/ferme.png",
+   "phrase": "La ferme est rouge.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "fermier",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/fermier.png",
+   "phrase": "Le fermier a un chapeau.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "prince",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/prince.png",
+   "phrase": "Le prince a une cape rouge.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "reine",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/reine.png",
+   "phrase": "La reine est en mauve.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "statue",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/statue.png",
+   "phrase": "La statue est en pierre.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "usine",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/usine.png",
+   "phrase": "L'usine fume.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "moustache",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/moustache.png",
+   "phrase": "La moustache est brune.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "poche",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/poche.png",
+   "phrase": "J'ai la main dans la poche.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "coude",
+   "niveau": "P2",
+   "image": "docs/images-leonardo/lot25/200/coude.png",
+   "phrase": "La flèche montre le coude.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "balcon",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/balcon.png",
+   "phrase": "Le balcon a un pot.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "bille",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/bille.png",
+   "phrase": "La bille bleue est grosse.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "bouquet",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/bouquet.png",
+   "phrase": "Le bouquet sent bon.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "chevalier",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/chevalier.png",
+   "phrase": "Le chevalier a une épée.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "chocolat",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/chocolat.png",
+   "phrase": "Je croque le chocolat.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "cirque",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/cirque.png",
+   "phrase": "Le cirque est arrivé.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "éponge",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/eponge.png",
+   "phrase": "L'éponge est jaune.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "fontaine",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/fontaine.png",
+   "phrase": "L'eau coule dans la fontaine.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "frite",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/frite.png",
+   "phrase": "Je goûte une frite.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "gare",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/gare.png",
+   "phrase": "Le train est à la gare.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "grue",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/grue.png",
+   "phrase": "La grue est très haute.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "lait",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/lait.png",
+   "phrase": "Je verse le lait.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "miel",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/miel.png",
+   "phrase": "Le miel est sucré.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "mouche",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/mouche.png",
+   "phrase": "La mouche a des ailes.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "moineau",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/moineau.png",
+   "phrase": "Le moineau est petit.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "pied",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/pied.png",
+   "phrase": "Mon pied a des orteils.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "rocher",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/rocher.png",
+   "phrase": "Le rocher est gris.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "tente",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/tente.png",
+   "phrase": "Je dors dans la tente.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "toit",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/toit.png",
+   "phrase": "Le toit est rouge.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  },
+  {
+   "mot": "lac",
+   "niveau": "P3",
+   "image": "docs/images-leonardo/lot25/200/lac.png",
+   "phrase": "Le lac est calme.",
+   "commentaire": "phrase proposée d'après l'image, à valider par JF"
+  }
+ ]
+}
